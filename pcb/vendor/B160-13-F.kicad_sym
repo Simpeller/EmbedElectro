@@ -1,0 +1,13 @@
+(kicad_symbol_lib (version 20211014) (generator "embedr-project-local")
+ (symbol "B160-13-F" (in_bom yes) (on_board yes)
+  (property "Reference" "D" (id 0) (at 0 8 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "B160-13-F" (id 1) (at 0 -8 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Diode_SMD:D_SMA" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Datasheet" "https://www.diodes.com/assets/Datasheets/B120_B-B160_B.pdf" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "B160-13-F_0_1" (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "B160-13-F_1_1"
+   (pin passive line (at -10.16 1.27 0) (length 5.08) (name "K" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+   (pin passive line (at -10.16 -1.27 0) (length 5.08) (name "A" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+  )
+ )
+)

@@ -1,0 +1,34 @@
+"""Canonical Embedr wrapper for Microchip AT24C256C-SSHL-T 256-Kbit I2C EEPROM."""
+
+A0 = io("A0", Net)
+A1 = io("A1", Net)
+A2 = io("A2", Net)
+GND = io("GND", Ground)
+SDA = io("SDA", Net)
+SCL = io("SCL", Net)
+WP = io("WP", Net)
+VCC = io("VCC", Power)
+
+Component(
+    name="AT24C256C_SSHL_T",
+    prefix="U",
+    description="Microchip AT24C256C-SSHL-T is a 256-Kbit I2C-compatible serial EEPROM in an 8-lead SOIC package, organized as 32,768 x 8 bits with 1.7 V to 5.5 V operation, address pins A0/A1/A2, write protect, and Fast Mode Plus support up to 1 MHz at 2.5 V to 5.5 V.",
+    symbol=Symbol(
+        library="./assets/AT24C256C.kicad_sym",
+        name="AT24C256C",
+    ),
+    footprint=File("./assets/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod"),
+    part=Part(mpn="AT24C256C-SSHL-T", manufacturer="Microchip Technology"),
+    datasheet="https://cdn.embedr.app/components/at24c256c-sshl-t/datasheet_pdf/AT24C256C-DS20006042C.pdf",
+    pins={
+        "A0": A0,
+        "A1": A1,
+        "A2": A2,
+        "GND": GND,
+        "SDA": SDA,
+        "SCL": SCL,
+        "WP": WP,
+        "VCC": VCC,
+    },
+    properties={"package": "8-SOIC (3.90 mm body, 1.27 mm pitch)"},
+)

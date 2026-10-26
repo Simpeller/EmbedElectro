@@ -1,0 +1,22 @@
+"""onsemi 2N7002LT1G SOT-23 N-channel MOSFET for low-side/open-drain switching."""
+
+GATE = io(Net, help="Gate drive input. Keep VGS within +/-20 V.")
+SOURCE = io(Ground, help="Source return, usually circuit ground for low-side switching.")
+DRAIN = io(Net("OPEN_DRAIN"), help="Drain/open-drain switched node.")
+
+Component(
+    name="Q_2N7002",
+    prefix="Q",
+    symbol=Symbol(
+        library="../assets/2n7002-q_nmos_gsd.kicad_sym",
+        name="Q_NMOS_GSD",
+    ),
+    footprint=File("../assets/SOT-23-9.0.3.kicad_mod"),
+    part=Part(mpn="2N7002LT1G", manufacturer="onsemi"),
+    datasheet="https://www.onsemi.com/download/data-sheet/pdf/2n7002l-d.pdf",
+    pins={
+        "G": GATE,
+        "S": SOURCE,
+        "D": DRAIN,
+    },
+)

@@ -1,0 +1,30 @@
+"""Phoenix Contact 1715734 / MKDS 1,5/ 3-5,08 screw terminal block."""
+
+PIN_1 = io(Net("PIN_1"))
+PIN_2 = io(Net("PIN_2"))
+PIN_3 = io(Net("PIN_3"))
+
+Component(
+    name="J_TERMINAL",
+    prefix="J",
+    description="Phoenix Contact 1715734 3-position 5.08 mm PCB screw terminal block",
+    symbol=Symbol(
+        library="../assets/Conn_01x03_Pin.kicad_sym",
+        name="Conn_01x03_Pin",
+    ),
+    footprint=File("../assets/TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal.kicad_mod"),
+    part=Part(mpn="1715734", manufacturer="Phoenix Contact"),
+    datasheet="https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-15-3-508-1715734",
+    pins={
+        "Pin_1": PIN_1,
+        "Pin_2": PIN_2,
+        "Pin_3": PIN_3,
+    },
+    properties={
+        "pitch": "5.08 mm",
+        "positions": "3",
+        "current_nominal": "17.5 A",
+        "voltage_nominal": "400 V",
+        "connection_method": "screw connection with tension sleeve",
+    },
+)

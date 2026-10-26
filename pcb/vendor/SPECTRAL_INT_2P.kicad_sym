@@ -1,0 +1,13 @@
+(kicad_symbol_lib (version 20211014) (generator "embedr-project-local")
+ (symbol "SPECTRAL_INT_2P" (in_bom yes) (on_board yes)
+  (property "Reference" "J" (id 0) (at 0 8 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "1715721" (id 1) (at 0 -8 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Datasheet" "https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-15-2-508-1715721" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "SPECTRAL_INT_2P_0_1" (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "SPECTRAL_INT_2P_1_1"
+   (pin passive line (at -10.16 1.27 0) (length 5.08) (name "INT" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+   (pin passive line (at -10.16 -1.27 0) (length 5.08) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+  )
+ )
+)

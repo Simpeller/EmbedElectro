@@ -1,0 +1,81 @@
+manifest_version: 1
+name: controller
+version: 0.1.0
+project:
+  kind: electronics
+  id: 6d64ac86-733b-4f50-bcd9-a892c12c1b38
+components: []
+connections: []
+datasheets:
+  - id: ds_0f0b422f21b81fc2e434
+    name: Compute Module 4 datasheet
+    originalFilename: RP-008168-DS-cm4-datasheet.pdf
+    pageUrl: https://www.embedr.app/datasheets/ds_0f0b422f21b81fc2e434
+    markdownUrl: https://www.embedr.app/api/datasheets/ds_0f0b422f21b81fc2e434/markdown
+    searchUrl: https://www.embedr.app/api/datasheets/ds_0f0b422f21b81fc2e434/search
+    chunkCount: 70
+    imageCount: 26
+    processedAt: 2026-10-25T17:53:11.221Z
+  - id: ds_caf07a7eddd3a3c79d33
+    name: Industrial Conductivity Probe K 1.0
+    originalFilename: IEC_probe-K1.0.pdf
+    pageUrl: https://www.embedr.app/datasheets/ds_caf07a7eddd3a3c79d33
+    markdownUrl: https://www.embedr.app/api/datasheets/ds_caf07a7eddd3a3c79d33/markdown
+    searchUrl: https://www.embedr.app/api/datasheets/ds_caf07a7eddd3a3c79d33/search
+    chunkCount: 7
+    imageCount: 23
+    processedAt: 2026-10-25T18:32:46.931Z
+  - id: ds_6f33b0cd0e6ca8dc2b22
+    name: TU 8525.090
+    originalFilename: lm3pvgsuzoxo6un6oxpc.pdf
+    pageUrl: https://www.embedr.app/datasheets/ds_6f33b0cd0e6ca8dc2b22
+    markdownUrl: https://www.embedr.app/api/datasheets/ds_6f33b0cd0e6ca8dc2b22/markdown
+    searchUrl: https://www.embedr.app/api/datasheets/ds_6f33b0cd0e6ca8dc2b22/search
+    chunkCount: 9
+    imageCount: 4
+    processedAt: 2026-10-25T18:33:22.885Z
+  - id: ds_1f204e72bd4ead44313d
+    name: TDS Measurement System for Water Quality Monitoring
+    originalFilename: CN0411.pdf
+    pageUrl: https://www.embedr.app/datasheets/ds_1f204e72bd4ead44313d
+    markdownUrl: https://www.embedr.app/api/datasheets/ds_1f204e72bd4ead44313d/markdown
+    searchUrl: https://www.embedr.app/api/datasheets/ds_1f204e72bd4ead44313d/search
+    chunkCount: 65
+    imageCount: 46
+    processedAt: 2026-10-25T18:38:34.112Z
+  - id: ds_5530e52ae8f9a59d1755
+    name: REC3-RW(Z)
+    originalFilename: REC3-RW.pdf
+    pageUrl: https://www.embedr.app/datasheets/ds_5530e52ae8f9a59d1755
+    markdownUrl: https://www.embedr.app/api/datasheets/ds_5530e52ae8f9a59d1755/markdown
+    searchUrl: https://www.embedr.app/api/datasheets/ds_5530e52ae8f9a59d1755/search
+    chunkCount: 46
+    imageCount: 58
+    processedAt: 2026-10-25T21:11:53.934Z
+  - id: ds_e2ce149ab99928dd3e40
+    name: TLP291
+    originalFilename: TLP291-SE.pdf
+    pageUrl: https://www.embedr.app/datasheets/ds_e2ce149ab99928dd3e40
+    markdownUrl: https://www.embedr.app/api/datasheets/ds_e2ce149ab99928dd3e40/markdown
+    searchUrl: https://www.embedr.app/api/datasheets/ds_e2ce149ab99928dd3e40/search
+    chunkCount: 41
+    imageCount: 42
+    processedAt: 2026-10-25T21:14:31.516Z
+  - id: ds_acece477f68e74d411cd
+    name: TPD4EUSB30
+    originalFilename: tpd.pdf
+    pageUrl: https://www.embedr.app/datasheets/ds_acece477f68e74d411cd
+    markdownUrl: https://www.embedr.app/api/datasheets/ds_acece477f68e74d411cd/markdown
+    searchUrl: https://www.embedr.app/api/datasheets/ds_acece477f68e74d411cd/search
+    chunkCount: 48
+    imageCount: 51
+    processedAt: 2026-10-25T22:16:16.352Z
+  - id: ds_ecf2d4d9b1b8c671f848
+    name: TMP102
+    originalFilename: tmp102.pdf
+    pageUrl: https://www.embedr.app/datasheets/ds_ecf2d4d9b1b8c671f848
+    markdownUrl: https://www.embedr.app/api/datasheets/ds_ecf2d4d9b1b8c671f848/markdown
+    searchUrl: https://www.embedr.app/api/datasheets/ds_ecf2d4d9b1b8c671f848/search
+    chunkCount: 102
+    imageCount: 60
+    processedAt: 2026-10-26T10:35:26.646Z

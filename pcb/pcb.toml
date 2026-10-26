@@ -1,0 +1,8 @@
+[workspace]
+repository = "github.com/embedr/controller"
+pcb-version = "0.4"
+
+[board]
+name = "main"
+path = "main.zen"
+description = "Embedr electronics workspace"

@@ -1,0 +1,105 @@
+"""SW-EAC SBC-side *local analytics* foundation. Does not control SSRs.
+
+No cloud issuer, MCU serial driver, secure-key provisioner or production OTA backend
+is delivered here. Live commands must remain DISABLED until those are built and
+validated on the actual PCB; this module can emit only advisory results.
+"""
+from collections import deque
+from dataclasses import dataclass
+from hashlib import sha256
+import hmac
+import json
+import math
+import struct
+import sys
+from typing import Deque
+
+
+@dataclass(frozen=True)
+class Reading:
+    timestamp_ms: int
+    turbidity_ntu: float
+    conductivity_us_cm: float
+    temperature_c: float
+
+
+class AnomalyEngine:
+    """Baseline trends/outliers, not a trained ML model or safety interlock."""
+
+    def __init__(self, max_age_ms: int = 1000) -> None:
+        self.history: Deque[Reading] = deque(maxlen=32)
+        self.max_age_ms = max_age_ms
+
+    def observe(self, reading: Reading, now_ms: int) -> dict:
+        reasons: list[str] = []
+        values = (reading.turbidity_ntu, reading.conductivity_us_cm,
+                  reading.temperature_c)
+        if any(not math.isfinite(v) for v in values):
+            return {"safe_for_decisions": False, "advice": ["nonfinite_sensor"]}
+        if reading.timestamp_ms < 0 or now_ms < 0 or reading.timestamp_ms > now_ms or now_ms - reading.timestamp_ms > self.max_age_ms:
+            return {"safe_for_decisions": False, "advice": ["stale_sensor"]}
+        if self.history and reading.timestamp_ms <= self.history[-1].timestamp_ms:
+            return {"safe_for_decisions": False, "advice": ["nonmonotonic_sample"]}
+        # Provisional probe operating domains, not user-approved site setpoints.
+        if not 0 <= values[0] <= 400:
+            reasons.append("turbidity_out_of_probe_range")
+        if not 5 <= values[1] <= 200_000:
+            reasons.append("conductivity_out_of_probe_range")
+        # Atlas conductivity probe specifies 0..100 C; the turbidity probe's
+        # published operating environment ends at 50 C. Use their overlap.
+        if not 0 <= values[2] <= 50:
+            reasons.append("temperature_out_of_probe_range")
+        if len(self.history) >= 8:
+            previous = [r.turbidity_ntu for r in self.history]
+            avg = sum(previous) / len(previous)
+            variance = sum((x - avg) ** 2 for x in previous) / len(previous)
+            if abs(values[0] - avg) > max(5.0, 5.0 * math.sqrt(variance)):
+                reasons.append("turbidity_outlier")
+            if (self.history[-1].timestamp_ms - self.history[0].timestamp_ms > 0 and
+                    previous[-1] - previous[0] > 20):
+                reasons.append("rising_turbidity_trend")
+        self.history.append(reading)
+        return {"safe_for_decisions": not reasons, "advice": reasons,
+                "sample_count": len(self.history)}
+
+
+def prototype_grant_mac(key: bytes, boot_nonce: bytes, seq: int,
+                        lease_ms: int, mask: int) -> bytes:
+    """Compatibility fixture for portable C policy engine; NOT a token issuer.
+
+    Security review must replace this prototype shared-key authorization with a
+    provisioned issuer/Microcontroller trust anchor before field deployment.
+    """
+    if (len(key) != 32 or len(boot_nonce) != 16 or boot_nonce == bytes(16)
+            or not 0 <= seq < 2**32 or not 0 < lease_ms <= 500
+            or not 0 <= mask <= 15):
+        raise ValueError("invalid grant parameters")
+    body = b"\x01" + boot_nonce + struct.pack(">IHB", seq, lease_ms, mask)
+    return hmac.new(key, body, sha256).digest()
+
+
+def run_advisory_stream(source, log) -> None:
+    engine = AnomalyEngine()
+    for line in source:
+        try:
+            payload = json.loads(line)
+            reading = Reading(**payload["reading"])
+            now_ms = int(payload["now_ms"])
+            analysis = engine.observe(reading, now_ms)
+            report = {"reading": payload["reading"] if all(math.isfinite(v) for v in
+                      (reading.turbidity_ntu, reading.conductivity_us_cm,
+                       reading.temperature_c)) else None,
+                      "analysis": analysis,
+                      "output_mask": 0, "actuation_enabled": False}
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+            report = {"error": str(exc), "output_mask": 0,
+                      "actuation_enabled": False}
+        text = json.dumps(report, separators=(",", ":"), allow_nan=False)
+        print(text, file=log, flush=True)
+
+
+if __name__ == "__main__":
+    # Input JSON line: {"now_ms": 1, "reading": {"timestamp_ms":1,
+    # "turbidity_ntu":1, "conductivity_us_cm":200, "temperature_c":20}}
+    # Errors and anomalies are logged; this process NEVER writes an SSR output.
+    run_advisory_stream(sys.stdin, sys.stdout)
