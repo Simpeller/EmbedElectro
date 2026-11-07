@@ -7,7 +7,8 @@
 /* Portable policy engine only. The MCU HAL MUST default output enable OFF in
  * reset/brownout, provide monotonic milliseconds and call step at least each 10ms.
  * No cloud/network work is performed in this function. */
-#define SWEAC_CHANNELS 4
+#define SWEAC_CHANNELS 5
+#define SWEAC_OUTPUT_MASK ((uint8_t)((1u << SWEAC_CHANNELS) - 1u))
 #define SWEAC_LEASE_MAX_MS 500u
 #define SWEAC_HEARTBEAT_MAX_MS 300u
 
@@ -25,6 +26,8 @@ typedef struct {
     uint64_t last_heartbeat_ms, lease_deadline_ms;
     uint32_t last_seq;
     uint8_t approved_mask;
+    /* MCU-local demand; defaults OFF. CM4 analytics must never set it. */
+    uint8_t local_request_mask;
     uint8_t boot_nonce[16];
     bool rng_ready, had_heartbeat, had_grant;
 } sweac_state;
@@ -42,6 +45,9 @@ void sweac_init(sweac_state *s, const uint8_t boot_nonce[16]);
  * channels in the final hardware integration. */
 void sweac_heartbeat(sweac_state *s, uint64_t now_ms, bool sbc_ok,
                      bool network_ok);
+/* Only trusted MCU-local process/physical-manual arbitration may change
+ * demand. Any change revokes the old grant; zero requests safe OFF. */
+void sweac_local_request(sweac_state *s, uint8_t mask);
 /* Reject unknown key, invalid/replayed grant or lease > 500ms. */
 bool sweac_authorize(sweac_state *s, const sweac_grant *g,
                      const uint8_t key[32], uint64_t now_ms);

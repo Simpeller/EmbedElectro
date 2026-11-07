@@ -1,0 +1,49 @@
+"""Canonical Embedr wrapper for the Texas Instruments LMP91200MTX/NOPB configurable pH-sensor analog front end, TSSOP-16 (PW)."""
+
+# Supply, pins 1 and 14. VS = VDD - GND = 1.8 V to 5.5 V (SNAS571E 6.3); 6 V absolute maximum (6.1).
+# Bypass pin 1 with 10 uF, 1 uF and 0.1 uF close to the pin; an LDO rail is recommended (section 9).
+VDD = io(Power(voltage="1.8V to 5.5V"))
+# Analog ground, pins 10, 13, 15 and 16.
+GND = io(Ground)
+# Reference input, pin 9 (500 kohm typ to GND through the internal divider). The common mode VCM/VCMHI/VOCM is VREF / 2.
+# Tie to VDD, or to the ADC reference for a ratiometric measurement; keep it at or below VDD (6.1).
+VREF = io(Net)
+# pH electrode sensing (glass) electrode, pin 5: unity-gain buffer input, +/-125 fA max bias at 25 C (6.5).
+INP = io(Net)
+# Buffered common-mode output, pin 8: connect the electrode reference terminal here; the electrode voltage is VOUT - VCM.
+VCM = io(Net)
+# pH buffer output, pin 12, to the ADC input.
+VOUT = io(Net)
+# Copy of the buffered common mode, pin 11, for a differential ADC input or ADC reference. Optional.
+VOCM = io(Net, optional=True)
+# Unbuffered divider midpoint, pin 7 (250 kohm output impedance), for filtering or monitoring only. Optional.
+VCMHI = io(Net, optional=True)
+# Active guard outputs, pins 4 and 6, at the INP potential. Drive the guard ring around INP on both PCB sides and the
+# triax inner shield (section 10.1). Optional: leave open when no guard is used.
+GUARD1 = io(Net, optional=True)
+GUARD2 = io(Net, optional=True)
+
+Component(
+    name="LMP91200MTX",
+    prefix="U",
+    description="Texas Instruments LMP91200 configurable AFE for pH sensors: femtoampere-bias pH buffer with active guard pins, buffered VREF/2 common mode, 1.8 V to 5.5 V, 50 uA, TSSOP-16",
+    symbol=Symbol(
+        library="./assets/LMP91200MTX.kicad_sym",
+        name="LMP91200MTX",
+    ),
+    footprint=File("./assets/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod"),
+    part=Part(mpn="LMP91200MTX/NOPB", manufacturer="Texas Instruments"),
+    pins={
+        "VDD": VDD,
+        "GND": GND,
+        "VREF": VREF,
+        "INP": INP,
+        "VCM": VCM,
+        "VOUT": VOUT,
+        "VOCM": VOCM,
+        "VCMHI": VCMHI,
+        "GUARD1": GUARD1,
+        "GUARD2": GUARD2,
+    },
+    properties={"package": "TSSOP-16 (TI PW0016A), 0.65 mm pitch, 5.0 x 4.4 mm body, 1.2 mm max height"},
+)

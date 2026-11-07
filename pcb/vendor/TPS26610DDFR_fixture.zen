@@ -1,0 +1,17 @@
+# Standalone symbol/footprint binding fixture ONLY; not a completed safety circuit.
+# Build this file explicitly; never lay out or synchronize the main board from it.
+LOOP_IN = Net()
+LOOP_OUT = Net()
+GND = Ground()
+BIAS_3V3 = Power(voltage="3.3V")
+Component(
+    name="U_TPS26610_FIXTURE",
+    part=Part(mpn="TPS26610DDFR", manufacturer="Texas Instruments"),
+    symbol=Symbol(library="TPS26610DDFR.kicad_sym", name="TPS26610DDFR"),
+    footprint=File("./TPS26610.pretty/TI_DDF0008A.kicad_mod"),
+    prefix="U",
+    pins={"GND": GND, "MODE": GND, "-Vs": GND, "IN": LOOP_IN,
+          "OUT": LOOP_OUT, "+Vs": BIAS_3V3,
+          "VSNS": NotConnected(), "SGOOD": NotConnected()},
+)
+Board(name="tps26610_fixture", layout_path="vendor/TPS26610_fixture_layout", layers=2)

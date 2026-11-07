@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "parts": [
+    {
+      "id": "compute-module-4",
+      "name": "Wireless Compute Module 4, 2 GB RAM, 16 GB eMMC",
+      "category": "external_module",
+      "quantity": 1,
+      "manufacturer": "Raspberry Pi",
+      "mpn": "CM4102016",
+      "sourceUrl": "https://www.raspberrypi.com/products/compute-module-4/",
+      "note": "J10 composite footprint represents two separately purchased Hirose DF40C-100DS-0.4V(51) board sockets. Antenna/height/5 V budget unqualified."
+    },
+    {
+      "id": "emitter-housing",
+      "name": "Mating 8-circuit Micro-Fit 3.0 housing",
+      "category": "accessory",
+      "quantity": 1,
+      "manufacturer": "Molex",
+      "mpn": "43025-0800",
+      "sourceUrl": "https://www.molex.com/en-us/products/part-detail/430250800",
+      "note": "For SOURCE-ONLY LED header J13 43045-0800, not compatible with the unsynchronized physical board's old 2-pin J13/J14. Do not purchase a full cable until head, wiring, length and pin face are validated."
+    },
+    {
+      "id": "emitter-contacts",
+      "name": "Micro-Fit 3.0 female crimp contacts, tin, for four emitter pairs",
+      "category": "accessory",
+      "quantity": 8,
+      "manufacturer": "Molex",
+      "mpn": "43030-0001",
+      "sourceUrl": "https://www.molex.com/en-us/products/part-detail/430300001",
+      "note": "Candidate 20\u201324 AWG contacts; verify cable wire insulation OD, mating family and derating for four populated pairs, crimp tools, strain relief, hood and field environment before assembly."
+    },
+    {
+      "id": "optical-head",
+      "name": "External four-source optical head with four raw detectors",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "Four individually driven source/return conductors; 385 nm UV-A and 850 nm NIR positions retained, remaining two visible/source MPNs and wavelengths open; four separate low-leakage detector/shield paths; UV must be contained",
+      "note": "Source has four 20 mA provisional TPS92612-Q1 channels and grouped J13. PCB still has only two circuits and two screw terminals. Head, Vf/current/temperature, photodiode package, shielding, safety and harness are unselected."
+    },
+    {
+      "id": "camera",
+      "name": "CSI0 camera and correctly oriented 22-way FPC",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "Two-lane CSI0, J11 22 contacts at 0.5 mm pitch, protected 3.3 V",
+      "note": "Exact camera/FPC and both contact faces unselected; installed FH12 is bottom-contact and may need reverse-contact cable."
+    },
+    {
+      "id": "spectral-module",
+      "name": "External 3.3 V spectral sensor and matching I2C cable",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "SOURCE J33 GND/3.3 V/SDA/SCL; J32 INT/GND; verify selected breakout orientation",
+      "note": "AS7341 is only a candidate. Do not claim generic Qwiic cable compatibility."
+    },
+    {
+      "id": "ph-electrode",
+      "name": "BNC-terminated combination pH electrode",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "Mates SOURCE J36 Amphenol RF 031-5431-1010 isolated-shell BNC: centre contact = glass/measuring half-cell, shell = reference half-cell driven at 1.65 V by the LMP91200 VCM output",
+      "note": "Source now has the full pH chain: J36 BNC -> LMP91200MTX/NOPB buffer with driven guard -> 1k/100nF differential filter -> AD7124 AIN6/AIN7. OPEN: exact electrode MPN; no BNC electrode found documents the 10 bar gauge envelope (best candidate 6 bar); shell-to-body insulation resistance not published; cable capacitance and wet-side ESD protection unqualified. Never tie the shell to logic GND or a metal panel."
+    },
+    {
+      "id": "ec-cell",
+      "name": "Four-electrode conductivity cell with three-wire Pt1000",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "Candidate JUMO 202931 BlackLine CR 4P, M12 8-pole, provisional cable 00528699: NOT selected for 10 bar because published process rating is only 6 bar at 80 C",
+      "note": "Seek a documented 10 bar-capable option or pressure-reduced sample loop; JUMO 202930 needs order-code, actual pressure at 40 C, connector and pin mapping verification. Four electrodes/three Pt1000 wires require qualified mating and AC excitation/readout. Source J29 is only a 2-wire RTD prototype."
+    },
+    {
+      "id": "turbidity-transmitter",
+      "name": "ISO 7027 direct RS-485/Modbus turbidity probe, exact variant pending",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "TriOS TTurb-1000 manufacturer-documented male 8-pin M12 fixed cable: 1 A, 2 B, 3\u20136 Ethernet, 7 power/serial return, 8 12\u201324 V power; M12 coding, exact order code, maximum load/inrush and mating female unknown",
+      "note": "SOURCE J27 is RS-485 A/B/isolated reference only, NO protected probe power. Physical unsynchronized board J28 is RS-485. Do not wire M12 or order until coding and female pin-to-harness mapping verified."
+    },
+    {
+      "id": "pressure-transmitter",
+      "name": "Clean-freshwater gauge pressure sensor up to 10 bar",
+      "category": "external_module",
+      "quantity": 1,
+      "note": "KELLER PR-33X digital RS-485 candidate; exact seal, process connection, static/proof pressure and order code not selected. Matching protected powered bus interface absent."
+    },
+    {
+      "id": "dp-transmitter",
+      "name": "Clean-freshwater differential-pressure transmitter up to 3 bar DP",
+      "category": "external_module",
+      "quantity": 1,
+      "note": "KELLER PD-33X digital RS-485 candidate; static line/proof pressure, seals, process connection and order code remain unknown. Matching field supply/interface absent."
+    },
+    {
+      "id": "flow-sensor",
+      "name": "Flow pulse transducer with documented supply, levels and connector",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "SOURCE J1 3.3 V-only D2; use only a qualified native-3.3 V sensor unless a new protected supply and level converter are added",
+      "note": "Candidate Gems FT-110 requires 5\u201324 V and cannot be connected to current J1 without circuit changes."
+    },
+    {
+      "id": "level-sensor",
+      "name": "Level sensor, independent protected channel",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "SOURCE J14 1 limited 3.3 V, 2 LEVEL_CONTACT_FIELD, 3 logic GND; no disconnected NO cable detection",
+      "note": "Physical unsynchronized board has J15 for level. Exact sensor and failure policy pending."
+    },
+    {
+      "id": "leak-sensor",
+      "name": "Independent leak sensor",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "J2 1 limited 3.3 V, 2 AUX_D3_FIELD, 3 logic GND",
+      "note": "Select actual contact or matched protected sensor and disconnected-sensor fault behavior."
+    },
+    {
+      "id": "servo-actuator",
+      "name": "Required separate 12 V servo, function and model pending",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "SOURCE J30 1 eFuse-limited 12 V, 2 GND, 3 PWM; SOURCE J31 independent nominal 12 V input",
+      "note": "User confirms servo required, but mechanism purpose/model, stall current, PWM timing, mounting, cable and eFuse qualification are open. Physical board still uses J31/J32."
+    },
+    {
+      "id": "pump-ssr",
+      "name": "External normally-open DC-output pump SSR, conditional candidate",
+      "category": "external_module",
+      "quantity": 3,
+      "manufacturer": "Sensata/Crydom",
+      "mpn": "CN100D05",
+      "sourceUrl": "https://www.sensata.com/sites/default/files/a/sensata-cn-series-plug-in-pcb-mount-ssr-datasheet.pdf",
+      "specification": "Candidate input 3\u201312 V DC, 450 ohm nominal; external load switching only. SOURCE J24/J25/J26 each 1 independently 680-ohm-limited always-on isolated +12 V auxiliary, 2 switched limited SSR command positive, 3 SSR_RETURN. Actual physical board J25/J26/J27 until sync.",
+      "note": "CONDITIONAL ONLY: nominal input impedance does not guarantee 3 V must-ON through 680 ohm at all rail/load tolerances. Motor commutation/load supply external. Never connect motor phases to these pins or pin 1 to enable."
+    },
+    {
+      "id": "valve-ssr",
+      "name": "External DC-output valve SSR, exact input/coil rating pending",
+      "category": "external_module",
+      "quantity": 2,
+      "specification": "SOURCE J34/J35 pin 1 switched command, pin 2 SSR_RETURN; current physical board J35/J36. Load power external.",
+      "note": "Valve coil, SSR input threshold/polarity, inductive protection and harness unqualified; do not procure or energize."
+    },
+    {
+      "id": "swd-debug-cable",
+      "name": "Keyed Cortex 10-pin 1.27 mm SWD ribbon (probe to J15)",
+      "category": "cable",
+      "quantity": 1,
+      "manufacturer": "Samtec",
+      "mpn": "FFSD-05-D-06.00-01-N",
+      "sourceUrl": "https://www.samtec.com/products/ffsd",
+      "note": "Service tool, one per workshop not per unit. Probe: ST-LINK V3 (ARM10 adapter), J-Link (9-pin Cortex-M adapter) or CMSIS-DAP. Stock and keying match to FTSH-105-01-L-DV-K -K option to be confirmed before purchase."
+    }
+  ],
+  "interfaces": [
+    {
+      "partId": "compute-module-4",
+      "boardReferences": [
+        "J10"
+      ],
+      "note": "Two DF40C board sockets. Verify stack and RF clearance."
+    },
+    {
+      "partId": "emitter-housing",
+      "boardReferences": [
+        "J13"
+      ],
+      "note": "SOURCE-only 8-way Molex header: check 1\u20134 anodes and 5\u20138 paired GND returns at both mating faces. Physical board is NOT synced."
+    },
+    {
+      "partId": "emitter-contacts",
+      "boardReferences": [
+        "J13"
+      ],
+      "note": "8 matched crimp contacts; harness and head not released."
+    },
+    {
+      "partId": "optical-head",
+      "boardReferences": [
+        "J13",
+        "J16",
+        "J18",
+        "J20",
+        "J22"
+      ],
+      "note": "FOUR_EMITTER_HEAD is source-only. Four raw detector screw blocks are unqualified and need replacement by shielded low-leakage interfaces."
+    },
+    {
+      "partId": "camera",
+      "boardReferences": [
+        "J11"
+      ],
+      "note": "Exact 22-way FPC contact-side and camera still open."
+    },
+    {
+      "partId": "spectral-module",
+      "boardReferences": [
+        "J32",
+        "J33"
+      ],
+      "note": "J32 interrupt/GND, J33 4-way I2C, not generic Qwiic by label alone."
+    },
+    {
+      "partId": "flow-sensor",
+      "boardReferences": [
+        "J1"
+      ]
+    },
+    {
+      "partId": "level-sensor",
+      "boardReferences": [
+        "J14"
+      ],
+      "note": "Pins 1/2/3; not source J15 (which is SWD)."
+    },
+    {
+      "partId": "leak-sensor",
+      "boardReferences": [
+        "J2"
+      ]
+    },
+    {
+      "partId": "turbidity-transmitter",
+      "boardReferences": [
+        "J27"
+      ],
+      "note": "Only A/B/RS485_ISOGND present; no probe supply. Not wire-qualified."
+    },
+    {
+      "partId": "servo-actuator",
+      "boardReferences": [
+        "J30",
+        "J31"
+      ],
+      "note": "J30 output, J31 separate input; physical board J31/J32 until sync."
+    },
+    {
+      "partId": "pump-ssr",
+      "boardReferences": [
+        "J24",
+        "J25",
+        "J26"
+      ],
+      "note": "Only pin 2/3 SSR input; pin 1 is always-on limited auxiliary. Physical board J25/J26/J27 until sync."
+    },
+    {
+      "partId": "valve-ssr",
+      "boardReferences": [
+        "J34",
+        "J35"
+      ],
+      "note": "Physical board J35/J36 until sync."
+    },
+    {
+      "partId": "ph-electrode",
+      "boardReferences": [
+        "J36"
+      ],
+      "note": "SOURCE-only isolated-shell BNC. Not on the physical PCB. Shell is the reference electrode at VREF/2, never logic GND."
+    },
+    {
+      "partId": "swd-debug-cable",
+      "boardReferences": [
+        "J15"
+      ],
+      "note": "Arm Cortex Debug pinout: 1 VTref(V3V3 sense), 2 SWDIO, 3/5/9 GND, 4 SWCLK, 6 SWO NC, 7 key, 8 NC, 10 nRESET. Probe must not power the board."
+    }
+  ]
+}

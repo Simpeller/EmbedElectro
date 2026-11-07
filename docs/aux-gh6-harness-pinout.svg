@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" viewBox="0 0 960 570" role="img" aria-label="Provisional six-port AUX GH6 wiring and safe mode table">
+<rect width="960" height="570" fill="#ffffff"/><g font-family="Arial,sans-serif" fill="#182337">
+<text x="30" y="36" font-size="24" font-weight="bold">AUX1–AUX6 (J1–J6): PROVISIONAL HARNESS / INACTIVE HARDWARE</text>
+<text x="30" y="61" font-size="14" fill="#a02626">Cavity orientation and crimp insertion NOT verified. Do not fabricate or power this cable yet.</text>
+<rect x="42" y="95" width="218" height="343" rx="12" fill="#e9edf2" stroke="#596b81" stroke-width="2"/>
+<text x="57" y="122" font-size="17" font-weight="bold">GH6 board J1–J6</text>
+<text x="57" y="145" font-size="13">BM06B-GHS-TBT(LF)(SN)</text>
+<text x="57" y="165" font-size="13">mate: GHR-06V-S</text>
+<text x="57" y="186" font-size="13">contacts: SSHL-002T-P0.2</text>
+<g font-size="15" font-weight="bold">
+<circle cx="77" cy="222" r="15" fill="#333333"/><text x="72" y="227" fill="white">1</text><text x="105" y="227">GND — black</text>
+<circle cx="77" cy="265" r="15" fill="#ce3535"/><text x="72" y="270" fill="white">2</text><text x="105" y="270">VSEL — red</text>
+<circle cx="77" cy="308" r="15" fill="#333333"/><text x="72" y="313" fill="white">3</text><text x="105" y="313">GND — black</text>
+<circle cx="77" cy="351" r="15" fill="#f3f3ee" stroke="#333"/><text x="72" y="356">4</text><text x="105" y="356">SIG — white</text>
+<circle cx="77" cy="394" r="15" fill="#246baf"/><text x="72" y="399" fill="white">5</text><text x="105" y="399">DATA_A — blue</text>
+<circle cx="77" cy="433" r="15" fill="#edd747"/><text x="72" y="438">6</text><text x="105" y="438">DATA_B — yellow</text></g>
+<text x="292" y="109" font-size="17" font-weight="bold">Per-sensor wiring — common board GND at pin 1 or 3</text>
+<g font-size="15"><text x="292" y="146">OFF: all paths disconnected; VSEL OFF. Only currently supported state.</text>
+<text x="292" y="183">Contact / open collector: SIG → switch → GND; optional VSEL.</text>
+<text x="292" y="220">Pulse / 0–12 V logic: sensor OUT → SIG; GND common.</text>
+<text x="292" y="257">Voltage 0–10 V: sensor OUT → SIG; GND common.</text>
+<text x="292" y="294">4–20 mA: external supply → transmitter → SIG; GND common.</text>
+<text x="292" y="331">UART: sensor TX → DATA_A; sensor RX ← DATA_B; GND.</text>
+<text x="292" y="368">I²C: SDA ↔ DATA_A; SCL ↔ DATA_B; GND.</text>
+<text x="292" y="405">Sensor power: selected VSEL → pin 2 only; NEVER to SIG/DATA.</text>
+<text x="292" y="442" fill="#a02626">All modes except OFF REQUIRE future qualified onboard circuitry.</text></g>
+<rect x="42" y="464" width="876" height="83" fill="#fff4e6" stroke="#b9771d"/>
+<text x="57" y="488" font-size="15">J34 service uses PH 2.00 mm / PHR-6 (not GH 1.25 mm). Do not intermate. Dedicated CAN and RS-485 stay separate.</text>
+<text x="57" y="513" font-size="14">Color convention is an engineering choice, NOT a purchased harness specification. 3.3/5/12 V pin 2 and 4–20 mA</text>
+<text x="57" y="534" font-size="14">performance, 100 mA limit, and 1 m cable compatibility are unvalidated until circuit / PCB / hardware tests pass.</text>
+</g></svg>

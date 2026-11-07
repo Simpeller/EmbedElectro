@@ -73,13 +73,24 @@ void sweac_init(sweac_state *s,const uint8_t boot_nonce[16]) {
     if(aggregate) {memcpy(s->boot_nonce,boot_nonce,16);s->rng_ready=true;}
 }
 void sweac_heartbeat(sweac_state *s,uint64_t now_ms,bool sbc_ok,bool network_ok) {
+    if(!s)return;
     if (sbc_ok && network_ok) {s->last_heartbeat_ms=now_ms;s->had_heartbeat=true;}
     else {s->had_heartbeat=false;s->had_grant=false;s->approved_mask=0;}
+}
+void sweac_local_request(sweac_state *s,uint8_t mask) {
+    if(!s)return;
+    /* Invalid output bits are a fault, never silently truncated to 0x1f. */
+    if(mask&(uint8_t)~SWEAC_OUTPUT_MASK)mask=0;
+    if(mask!=s->local_request_mask) {
+        s->had_grant=false;s->approved_mask=0;
+    }
+    s->local_request_mask=mask;
 }
 bool sweac_authorize(sweac_state *s,const sweac_grant *g,const uint8_t key[32],uint64_t now_ms) {
     if(!s||!g||!key||!s->rng_ready||!s->had_heartbeat||g->seq<=s->last_seq||
        !g->lease_ms||g->lease_ms>SWEAC_LEASE_MAX_MS||
-       (g->requested_mask&~0x0fu)||now_ms<s->last_heartbeat_ms||
+       !s->local_request_mask||g->requested_mask!=s->local_request_mask||
+       (g->requested_mask&(uint8_t)~SWEAC_OUTPUT_MASK)||now_ms<s->last_heartbeat_ms||
        now_ms-s->last_heartbeat_ms>SWEAC_HEARTBEAT_MAX_MS) return false;
     uint8_t calculated[32];sweac_grant_mac(key,g,s->boot_nonce,calculated);
     unsigned difference=0;for(unsigned j=0;j<32;j++)difference|=calculated[j]^g->mac[j];
@@ -97,5 +108,5 @@ uint8_t sweac_step(sweac_state *s,const sweac_interlocks *i,uint64_t now_ms) {
        now_ms>=s->lease_deadline_ms) {
         s->had_grant=false;s->approved_mask=0;return 0;
     }
-    return s->approved_mask&0x0f;
+    return s->approved_mask&s->local_request_mask&SWEAC_OUTPUT_MASK;
 }

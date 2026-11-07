@@ -1,81 +1,527 @@
 manifest_version: 1
 name: controller
 version: 0.1.0
+board:
+  platform: atmelavr
+  board: uno
+  framework: arduino
+build:
+  build_flags:
+  - -DSWEAC_STM32G474_HAL
+  - -DUSE_HAL_DRIVER
+  lib_deps: []
+  upload_protocol: stlink
+  monitor_speed: 115200
+  debug_tool: stlink
 project:
-  kind: electronics
   id: 6d64ac86-733b-4f50-bcd9-a892c12c1b38
+  kind: electronics
+capabilities:
+  firmware:
+    enabled: true
+    provider: embedr-cli
+    target_id: uno
+    environment: sweac_g474
+    active_target: uno
+    targets:
+      uno:
+        label: Arduino Uno
+        provider: embedr-cli
+        target_id: uno
+        environment: sweac_g474
+        board:
+          platform: atmelavr
+          board: uno
+          framework: arduino
+        build:
+          build_flags:
+          - -DSWEAC_STM32G474_HAL
+          - -DUSE_HAL_DRIVER
+          lib_deps: []
+          upload_protocol: stlink
+          monitor_speed: 115200
+          debug_tool: stlink
+        actions: {}
+    actions: {}
 components: []
 connections: []
 datasheets:
-  - id: ds_0f0b422f21b81fc2e434
-    name: Compute Module 4 datasheet
-    originalFilename: RP-008168-DS-cm4-datasheet.pdf
-    pageUrl: https://www.embedr.app/datasheets/ds_0f0b422f21b81fc2e434
-    markdownUrl: https://www.embedr.app/api/datasheets/ds_0f0b422f21b81fc2e434/markdown
-    searchUrl: https://www.embedr.app/api/datasheets/ds_0f0b422f21b81fc2e434/search
-    chunkCount: 70
-    imageCount: 26
-    processedAt: 2026-10-25T17:53:11.221Z
-  - id: ds_caf07a7eddd3a3c79d33
-    name: Industrial Conductivity Probe K 1.0
-    originalFilename: IEC_probe-K1.0.pdf
-    pageUrl: https://www.embedr.app/datasheets/ds_caf07a7eddd3a3c79d33
-    markdownUrl: https://www.embedr.app/api/datasheets/ds_caf07a7eddd3a3c79d33/markdown
-    searchUrl: https://www.embedr.app/api/datasheets/ds_caf07a7eddd3a3c79d33/search
-    chunkCount: 7
-    imageCount: 23
-    processedAt: 2026-10-25T18:32:46.931Z
-  - id: ds_6f33b0cd0e6ca8dc2b22
-    name: TU 8525.090
-    originalFilename: lm3pvgsuzoxo6un6oxpc.pdf
-    pageUrl: https://www.embedr.app/datasheets/ds_6f33b0cd0e6ca8dc2b22
-    markdownUrl: https://www.embedr.app/api/datasheets/ds_6f33b0cd0e6ca8dc2b22/markdown
-    searchUrl: https://www.embedr.app/api/datasheets/ds_6f33b0cd0e6ca8dc2b22/search
-    chunkCount: 9
-    imageCount: 4
-    processedAt: 2026-10-25T18:33:22.885Z
-  - id: ds_1f204e72bd4ead44313d
-    name: TDS Measurement System for Water Quality Monitoring
-    originalFilename: CN0411.pdf
-    pageUrl: https://www.embedr.app/datasheets/ds_1f204e72bd4ead44313d
-    markdownUrl: https://www.embedr.app/api/datasheets/ds_1f204e72bd4ead44313d/markdown
-    searchUrl: https://www.embedr.app/api/datasheets/ds_1f204e72bd4ead44313d/search
-    chunkCount: 65
-    imageCount: 46
-    processedAt: 2026-10-25T18:38:34.112Z
-  - id: ds_5530e52ae8f9a59d1755
-    name: REC3-RW(Z)
-    originalFilename: REC3-RW.pdf
-    pageUrl: https://www.embedr.app/datasheets/ds_5530e52ae8f9a59d1755
-    markdownUrl: https://www.embedr.app/api/datasheets/ds_5530e52ae8f9a59d1755/markdown
-    searchUrl: https://www.embedr.app/api/datasheets/ds_5530e52ae8f9a59d1755/search
-    chunkCount: 46
-    imageCount: 58
-    processedAt: 2026-10-25T21:11:53.934Z
-  - id: ds_e2ce149ab99928dd3e40
-    name: TLP291
-    originalFilename: TLP291-SE.pdf
-    pageUrl: https://www.embedr.app/datasheets/ds_e2ce149ab99928dd3e40
-    markdownUrl: https://www.embedr.app/api/datasheets/ds_e2ce149ab99928dd3e40/markdown
-    searchUrl: https://www.embedr.app/api/datasheets/ds_e2ce149ab99928dd3e40/search
-    chunkCount: 41
-    imageCount: 42
-    processedAt: 2026-10-25T21:14:31.516Z
-  - id: ds_acece477f68e74d411cd
-    name: TPD4EUSB30
-    originalFilename: tpd.pdf
-    pageUrl: https://www.embedr.app/datasheets/ds_acece477f68e74d411cd
-    markdownUrl: https://www.embedr.app/api/datasheets/ds_acece477f68e74d411cd/markdown
-    searchUrl: https://www.embedr.app/api/datasheets/ds_acece477f68e74d411cd/search
-    chunkCount: 48
-    imageCount: 51
-    processedAt: 2026-10-25T22:16:16.352Z
-  - id: ds_ecf2d4d9b1b8c671f848
-    name: TMP102
-    originalFilename: tmp102.pdf
-    pageUrl: https://www.embedr.app/datasheets/ds_ecf2d4d9b1b8c671f848
-    markdownUrl: https://www.embedr.app/api/datasheets/ds_ecf2d4d9b1b8c671f848/markdown
-    searchUrl: https://www.embedr.app/api/datasheets/ds_ecf2d4d9b1b8c671f848/search
-    chunkCount: 102
-    imageCount: 60
-    processedAt: 2026-10-26T10:35:26.646Z
+- id: ds_0f0b422f21b81fc2e434
+  name: Compute Module 4 datasheet
+  originalFilename: RP-008168-DS-cm4-datasheet.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_0f0b422f21b81fc2e434
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_0f0b422f21b81fc2e434/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_0f0b422f21b81fc2e434/search
+  chunkCount: 70
+  imageCount: 26
+  processedAt: 2026-10-25 17:53:11.221000+00:00
+- id: ds_caf07a7eddd3a3c79d33
+  name: Industrial Conductivity Probe K 1.0
+  originalFilename: IEC_probe-K1.0.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_caf07a7eddd3a3c79d33
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_caf07a7eddd3a3c79d33/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_caf07a7eddd3a3c79d33/search
+  chunkCount: 7
+  imageCount: 23
+  processedAt: 2026-10-25 18:32:46.931000+00:00
+- id: ds_6f33b0cd0e6ca8dc2b22
+  name: TU 8525.090
+  originalFilename: lm3pvgsuzoxo6un6oxpc.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_6f33b0cd0e6ca8dc2b22
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_6f33b0cd0e6ca8dc2b22/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_6f33b0cd0e6ca8dc2b22/search
+  chunkCount: 9
+  imageCount: 4
+  processedAt: 2026-10-25 18:33:22.885000+00:00
+- id: ds_1f204e72bd4ead44313d
+  name: TDS Measurement System for Water Quality Monitoring
+  originalFilename: CN0411.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_1f204e72bd4ead44313d
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_1f204e72bd4ead44313d/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_1f204e72bd4ead44313d/search
+  chunkCount: 65
+  imageCount: 46
+  processedAt: 2026-10-25 18:38:34.112000+00:00
+- id: ds_5530e52ae8f9a59d1755
+  name: REC3-RW(Z)
+  originalFilename: REC3-RW.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_5530e52ae8f9a59d1755
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_5530e52ae8f9a59d1755/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_5530e52ae8f9a59d1755/search
+  chunkCount: 46
+  imageCount: 58
+  processedAt: 2026-10-25 21:11:53.934000+00:00
+- id: ds_e2ce149ab99928dd3e40
+  name: TLP291
+  originalFilename: TLP291-SE.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_e2ce149ab99928dd3e40
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_e2ce149ab99928dd3e40/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_e2ce149ab99928dd3e40/search
+  chunkCount: 41
+  imageCount: 42
+  processedAt: 2026-10-25 21:14:31.516000+00:00
+- id: ds_acece477f68e74d411cd
+  name: TPD4EUSB30
+  originalFilename: tpd.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_acece477f68e74d411cd
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_acece477f68e74d411cd/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_acece477f68e74d411cd/search
+  chunkCount: 48
+  imageCount: 51
+  processedAt: 2026-10-25 22:16:16.352000+00:00
+- id: ds_ecf2d4d9b1b8c671f848
+  name: TMP102
+  originalFilename: tmp102.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_ecf2d4d9b1b8c671f848
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_ecf2d4d9b1b8c671f848/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_ecf2d4d9b1b8c671f848/search
+  chunkCount: 102
+  imageCount: 60
+  processedAt: 2026-10-26 10:35:26.646000+00:00
+- id: ds_6f7f56cc4dee32866510
+  name: as7341
+  originalFilename: SmartSink_Sensor_Circuits_RevB.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_6f7f56cc4dee32866510
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_6f7f56cc4dee32866510/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_6f7f56cc4dee32866510/search
+  chunkCount: 10
+  imageCount: 5
+  processedAt: 2026-10-27 18:40:43.503000+00:00
+- id: ds_3246d47eadbf13f75bc8
+  name: LMP91200 Configurable AFE for Low-Power Chemical-Sensing Applications
+  originalFilename: LMP91200.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_3246d47eadbf13f75bc8
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_3246d47eadbf13f75bc8/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_3246d47eadbf13f75bc8/search
+  chunkCount: 58
+  imageCount: 67
+  processedAt: 2026-11-05 09:38:54.391000+00:00
+- id: ds_b087503b4727d6e9d1ac
+  name: Gen 3 Industrial pH Probe
+  originalFilename: IpH_probe_with_temp.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_b087503b4727d6e9d1ac
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_b087503b4727d6e9d1ac/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_b087503b4727d6e9d1ac/search
+  chunkCount: 12
+  imageCount: 32
+  processedAt: 2026-11-05 09:39:58.768000+00:00
+- id: ds_2c01be6d3c9cb2e33694
+  name: Industrial Turbidity Sensor
+  originalFilename: Industrial%20Turbidity%C2%A0Sensor%20User%20Manual.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_2c01be6d3c9cb2e33694
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_2c01be6d3c9cb2e33694/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_2c01be6d3c9cb2e33694/search
+  chunkCount: 32
+  imageCount: 23
+  processedAt: 2026-11-05 10:02:28.842000+00:00
+- id: ds_22bf6a2af2850d76f9cc
+  name: AMC3330 Precision, ±1V Input, Reinforced Isolated Amplifier With Integrated
+    DC/DC Converter
+  originalFilename: amc3330.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_22bf6a2af2850d76f9cc
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_22bf6a2af2850d76f9cc/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_22bf6a2af2850d76f9cc/search
+  chunkCount: 85
+  imageCount: 85
+  processedAt: 2026-11-05 10:08:41.908000+00:00
+- id: ds_10f8ff3a59fd08ce84ad
+  name: AL8862
+  originalFilename: AL8862.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_10f8ff3a59fd08ce84ad
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_10f8ff3a59fd08ce84ad/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_10f8ff3a59fd08ce84ad/search
+  chunkCount: 50
+  imageCount: 52
+  processedAt: 2026-11-05 10:17:26.886000+00:00
+- id: ds_85ccba81227cbe1b752d
+  name: TPS92612-Q1 Automotive Single-Channel LED Driver
+  originalFilename: tps92612-q1.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_85ccba81227cbe1b752d
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_85ccba81227cbe1b752d/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_85ccba81227cbe1b752d/search
+  chunkCount: 67
+  imageCount: 58
+  processedAt: 2026-11-05 10:19:23.536000+00:00
+- id: ds_c12469e3cb38eaef17c9
+  name: TPS92611-Q1
+  originalFilename: tps92611-q1.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_c12469e3cb38eaef17c9
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_c12469e3cb38eaef17c9/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_c12469e3cb38eaef17c9/search
+  chunkCount: 82
+  imageCount: 59
+  processedAt: 2026-11-05 10:24:10.781000+00:00
+- id: ds_5b96ab5b9ab849f47e58
+  name: Everlight ELUA2016OGB-P8090Q53038020-VA1M
+  originalFilename: ELUA2016OGB-P8090Q53038020-VA1M.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_5b96ab5b9ab849f47e58
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_5b96ab5b9ab849f47e58/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_5b96ab5b9ab849f47e58/search
+  chunkCount: 21
+  imageCount: 25
+  processedAt: 2026-11-05 11:20:32.434000+00:00
+- id: ds_93df5cba69ac8cec69f7
+  name: TTurb
+  originalFilename: D01-070en202607-TTurb-Manual.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_93df5cba69ac8cec69f7
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_93df5cba69ac8cec69f7/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_93df5cba69ac8cec69f7/search
+  chunkCount: 88
+  imageCount: 53
+  processedAt: 2026-11-05 11:20:38.293000+00:00
+- id: ds_2f1d21d36fc4f576e0b2
+  name: VSMY2850 Series
+  originalFilename: vsmy2850.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_2f1d21d36fc4f576e0b2
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_2f1d21d36fc4f576e0b2/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_2f1d21d36fc4f576e0b2/search
+  chunkCount: 21
+  imageCount: 40
+  processedAt: 2026-11-05 11:20:55.554000+00:00
+- id: ds_47e00f8b80552b36fc67
+  name: MT03-083
+  originalFilename: MT03-083.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_47e00f8b80552b36fc67
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_47e00f8b80552b36fc67/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_47e00f8b80552b36fc67/search
+  chunkCount: 6
+  imageCount: 10
+  processedAt: 2026-11-05 11:38:05.697000+00:00
+- id: ds_914537b42779a6e8a025
+  name: S1227 Series Si Photodiodes
+  originalFilename: s1227_series_kspd1036e.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_914537b42779a6e8a025
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_914537b42779a6e8a025/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_914537b42779a6e8a025/search
+  chunkCount: 13
+  imageCount: 33
+  processedAt: 2026-11-05 11:38:06.090000+00:00
+- id: ds_0a82007b911788824011
+  name: RECOM R1S/R1D 1W isolated converters 2024
+  originalFilename: R1S_R1D.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_0a82007b911788824011
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_0a82007b911788824011/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_0a82007b911788824011/search
+  chunkCount: 40
+  imageCount: 56
+  processedAt: 2026-11-05 12:27:51.475000+00:00
+- id: ds_99bad309069fa2ff549a
+  name: R1S/R1D 1 Watt SMD
+  originalFilename: R1S_R1D.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_99bad309069fa2ff549a
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_99bad309069fa2ff549a/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_99bad309069fa2ff549a/search
+  chunkCount: 40
+  imageCount: 56
+  processedAt: 2026-11-05 12:34:20.584000+00:00
+- id: ds_451e298d79cf6e0e1b4e
+  name: AMC3302
+  originalFilename: amc3302.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_451e298d79cf6e0e1b4e
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_451e298d79cf6e0e1b4e/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_451e298d79cf6e0e1b4e/search
+  chunkCount: 87
+  imageCount: 81
+  processedAt: 2026-11-05 12:40:50.102000+00:00
+- id: ds_04a89f148d539db79495
+  name: TPS26610
+  originalFilename: TPS26610.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_04a89f148d539db79495
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_04a89f148d539db79495/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_04a89f148d539db79495/search
+  chunkCount: 105
+  imageCount: 114
+  processedAt: 2026-11-05 12:44:38.615000+00:00
+- id: ds_3d1ee05ae1ea9238fc90
+  name: NCM3 Series Isolated 3W 4:1 Input Single Output DC-DC Converter
+  originalFilename: KDC_NCM3_PDF_ISOLATEDDCDCCONVERTER.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_3d1ee05ae1ea9238fc90
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_3d1ee05ae1ea9238fc90/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_3d1ee05ae1ea9238fc90/search
+  chunkCount: 39
+  imageCount: 51
+  processedAt: 2026-11-05 15:43:04.866000+00:00
+- id: ds_29834587761bc451631b
+  name: REE0036A
+  originalFilename: mpqf647.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_29834587761bc451631b
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_29834587761bc451631b/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_29834587761bc451631b/search
+  chunkCount: 4
+  imageCount: 3
+  processedAt: 2026-11-05 15:56:07.998000+00:00
+- id: ds_48b9a00f6505402d39fb
+  name: EG2201 Non-Shorting Slide Switch
+  originalFilename: EG2201.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_48b9a00f6505402d39fb
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_48b9a00f6505402d39fb/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_48b9a00f6505402d39fb/search
+  chunkCount: 1
+  imageCount: 1
+  processedAt: 2026-11-05 16:01:57.943000+00:00
+- id: ds_d8af663be76d56b41bb5
+  name: MKDS 1,5/2-5,08 PCB Terminal Block
+  originalFilename: phoenix-contact-1715721.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_d8af663be76d56b41bb5
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_d8af663be76d56b41bb5/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_d8af663be76d56b41bb5/search
+  chunkCount: 48
+  imageCount: 42
+  processedAt: 2026-11-05 19:36:11.133000+00:00
+- id: ds_e19d6d36cbcbfacfabc6
+  name: TRJG0926HENL
+  originalFilename: 3ac066e1-850f-45f6-ac81-c167fc5bc96b.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_e19d6d36cbcbfacfabc6
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_e19d6d36cbcbfacfabc6/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_e19d6d36cbcbfacfabc6/search
+  chunkCount: 6
+  imageCount: 2
+  processedAt: 2026-11-06 08:52:20.764000+00:00
+- id: ds_eb12ae558887c38dd068
+  name: G5V-1 Signal Relay
+  originalFilename: en-g5v_1.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_eb12ae558887c38dd068
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_eb12ae558887c38dd068/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_eb12ae558887c38dd068/search
+  chunkCount: 18
+  imageCount: 24
+  processedAt: 2026-11-06 11:02:33.955000+00:00
+- id: ds_0af0de00678f74fa0dc5
+  name: RJ45 Magnetic Jack with LED, 10P, 8C Shielded/10/100/1000 Mbps Filter with
+    PoE
+  originalFilename: Edac_12-03-2025_A70_series.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_0af0de00678f74fa0dc5
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_0af0de00678f74fa0dc5/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_0af0de00678f74fa0dc5/search
+  chunkCount: 20
+  imageCount: 27
+  processedAt: 2026-11-06 14:56:38.131000+00:00
+- id: ds_337f30cb11a5e26db51b
+  name: JUMO BlackLine CR 4P
+  originalFilename: jumo.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_337f30cb11a5e26db51b
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_337f30cb11a5e26db51b/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_337f30cb11a5e26db51b/search
+  chunkCount: 21
+  imageCount: 14
+  processedAt: 2026-11-06 16:28:50.700000+00:00
+- id: ds_0d23dac9c0a7cc1edde1
+  name: 50 Ohm BNC Straight Jack, Isolated
+  originalFilename: 4065788086.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_0d23dac9c0a7cc1edde1
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_0d23dac9c0a7cc1edde1/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_0d23dac9c0a7cc1edde1/search
+  chunkCount: 6
+  imageCount: 5
+  processedAt: 2026-11-06 16:29:26.640000+00:00
+- id: ds_199effbbc45bb429ab7d
+  name: PR-21 Series RTD Sensor with M12 Connector
+  originalFilename: PR-21.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_199effbbc45bb429ab7d
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_199effbbc45bb429ab7d/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_199effbbc45bb429ab7d/search
+  chunkCount: 8
+  imageCount: 9
+  processedAt: 2026-11-06 16:29:28.493000+00:00
+- id: ds_c9cd8bf8fb83238cbf68
+  name: Micro-Fit (3.0) Dual Row Right Angle Thru Hole Header Assembly
+  originalFilename: 430450800_sd.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_c9cd8bf8fb83238cbf68
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_c9cd8bf8fb83238cbf68/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_c9cd8bf8fb83238cbf68/search
+  chunkCount: 21
+  imageCount: 18
+  processedAt: 2026-11-06 16:55:34.839000+00:00
+- id: ds_be2382e1c18c453c27c8
+  name: JUMO BlackLine CR 4P
+  originalFilename: attachmentdownload.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_be2382e1c18c453c27c8
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_be2382e1c18c453c27c8/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_be2382e1c18c453c27c8/search
+  chunkCount: 21
+  imageCount: 14
+  processedAt: 2026-11-06 17:28:22.180000+00:00
+- id: ds_46735c1e4775e0e34bb8
+  name: STM32G474xE electrical characteristics
+  originalFilename: stm32g474re.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_46735c1e4775e0e34bb8
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_46735c1e4775e0e34bb8/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_46735c1e4775e0e34bb8/search
+  chunkCount: 536
+  imageCount: 300
+  processedAt: 2026-11-06 17:41:01.297000+00:00
+- id: ds_e669504821eb3b9e8a80
+  name: 50 Ohm BNC R/A Jack, Isolated
+  originalFilename: C031-5431-1010.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_e669504821eb3b9e8a80
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_e669504821eb3b9e8a80/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_e669504821eb3b9e8a80/search
+  chunkCount: 2
+  imageCount: 2
+  processedAt: 2026-11-06 19:43:11.276000+00:00
+- id: ds_adaab39872a4c4d07367
+  name: AD7124-8
+  originalFilename: AD7124-8-revF-mirror.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_adaab39872a4c4d07367
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_adaab39872a4c4d07367/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_adaab39872a4c4d07367/search
+  chunkCount: 406
+  imageCount: 253
+  processedAt: 2026-11-07 13:04:53.425000+00:00
+- id: ds_88694afffec74127dbd0
+  name: JUMO tecLine CR-4P Conductive 4-Electrode Conductivity Sensor
+  originalFilename: attachmentdownload.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_88694afffec74127dbd0
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_88694afffec74127dbd0/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_88694afffec74127dbd0/search
+  chunkCount: 34
+  imageCount: 27
+  processedAt: 2026-11-07 13:57:58.282000+00:00
+- id: ds_329c2d54e83c8bb2f472
+  name: TMR 6-1215
+  originalFilename: tmr6.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_329c2d54e83c8bb2f472
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_329c2d54e83c8bb2f472/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_329c2d54e83c8bb2f472/search
+  chunkCount: 19
+  imageCount: 12
+  processedAt: 2026-11-07 14:03:15.112000+00:00
+- id: ds_42af530d20bef1c06883
+  name: MAX17608/MAX17609/MAX17610
+  originalFilename: MAX17608-MAX17610.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_42af530d20bef1c06883
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_42af530d20bef1c06883/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_42af530d20bef1c06883/search
+  chunkCount: 56
+  imageCount: 51
+  processedAt: 2026-11-07 14:04:19.505000+00:00
+- id: ds_834dc1990fdad330de20
+  name: AD5940/AD5941 High Precision, Impedance, and Electrochemical Front End
+  originalFilename: ad5940-5941.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_834dc1990fdad330de20
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_834dc1990fdad330de20/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_834dc1990fdad330de20/search
+  chunkCount: 613
+  imageCount: 307
+  processedAt: 2026-11-07 14:06:22.703000+00:00
+- id: ds_e8ea5706aab415c012b9
+  name: MAX17608 manufacturer land pattern 90-0397
+  originalFilename: maxim-90-0397.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_e8ea5706aab415c012b9
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_e8ea5706aab415c012b9/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_e8ea5706aab415c012b9/search
+  chunkCount: 1
+  imageCount: 2
+  processedAt: 2026-11-07 14:11:21.324000+00:00
+- id: ds_3a3d980e6759e3033088
+  name: STM32 USART bootloader protocol
+  originalFilename: an3155-usart-protocol-used-in-the-stm32-bootloader-stmicroelectronics.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_3a3d980e6759e3033088
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_3a3d980e6759e3033088/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_3a3d980e6759e3033088/search
+  chunkCount: 50
+  imageCount: 39
+  processedAt: 2026-11-08 01:40:49.274000+00:00
+- id: ds_50363c60e104ce911d9b
+  name: TMUX1574
+  originalFilename: tmux1574.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_50363c60e104ce911d9b
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_50363c60e104ce911d9b/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_50363c60e104ce911d9b/search
+  chunkCount: 87
+  imageCount: 88
+  processedAt: 2026-11-08 01:41:30.694000+00:00
+- id: ds_34239591ada21c1e5529
+  name: ST AN2606 STM32G474 bootloader
+  originalFilename: an2606-introduction-to-system-memory-boot-mode-on-stm32-mcus-stmicroelectronics.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_34239591ada21c1e5529
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_34239591ada21c1e5529/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_34239591ada21c1e5529/search
+  chunkCount: 899
+  imageCount: 607
+  processedAt: 2026-11-08 01:46:09.430000+00:00
+- id: ds_d642c3fbdf1143f4d6e4
+  name: LT3050
+  originalFilename: 3050fa.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_d642c3fbdf1143f4d6e4
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_d642c3fbdf1143f4d6e4/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_d642c3fbdf1143f4d6e4/search
+  chunkCount: 82
+  imageCount: 65
+  processedAt: 2026-11-08 19:24:41.268000+00:00
+- id: ds_d081cc700ead77b7381c
+  name: ADS8688A
+  originalFilename: ads8688a.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_d081cc700ead77b7381c
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_d081cc700ead77b7381c/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_d081cc700ead77b7381c/search
+  chunkCount: 231
+  imageCount: 194
+  processedAt: 2026-11-08 20:29:42.196000+00:00
+- id: ds_94ccd31bdf8510af038f
+  name: G6K-2F-Y 5 VDC Surface Mount Relay
+  originalFilename: en-g6k.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_94ccd31bdf8510af038f
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_94ccd31bdf8510af038f/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_94ccd31bdf8510af038f/search
+  chunkCount: 38
+  imageCount: 92
+  processedAt: 2026-11-08 21:20:15.682000+00:00
+- id: ds_368ce03872df54f37481
+  name: MAX14544/MAX14545 28V-Capable ILIM VBUS Accessory Switch
+  originalFilename: max14544-max14545.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_368ce03872df54f37481
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_368ce03872df54f37481/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_368ce03872df54f37481/search
+  chunkCount: 29
+  imageCount: 23
+  processedAt: 2026-11-08 21:21:08.592000+00:00
+- id: ds_a623735e7d9398af405b
+  name: ADG5412F/ADG5413F
+  originalFilename: ADG5412F_5413F.pdf
+  pageUrl: https://www.embedr.app/datasheets/ds_a623735e7d9398af405b
+  markdownUrl: https://www.embedr.app/api/datasheets/ds_a623735e7d9398af405b/markdown
+  searchUrl: https://www.embedr.app/api/datasheets/ds_a623735e7d9398af405b/search
+  chunkCount: 62
+  imageCount: 69
+  processedAt: 2026-11-08 21:33:38.638000+00:00

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "board-terminals",
+  "name": "Controller PCB terminal blocks in 3D",
+  "description": "HISTORICAL 220 x 140 mm bare-board STEP with terminal geometry; STALE after the approved 220 x 150 mm PCB outline and lower mounting-hole changes. Do not use this revision for fit or fabrication; regenerate only after terminal footprint positions and model identities are reverified.",
+  "source": "mechanical/board-terminals.py",
+  "inputs": {
+    "board": {"path": "pcb/layout/main.kicad_pcb"},
+    "files": [
+      "mechanical/imports/bare-board.step",
+      "mechanical/imports/mkds3-3pin.step",
+      "mechanical/imports/mkds3-2pin.step",
+      "mechanical/imports/mkds15-8pin.step",
+      "mechanical/imports/mkds15-3pin.step",
+      "mechanical/imports/mkds15-2pin.step"
+    ]
+  },
+  "parameters": {},
+  "assumptions": [
+    {"id": "pcb-snapshot", "label": "Bare-board STEP snapshot", "value": "board SHA256 dbdee69e075e6c794af7b93b58393ff1959ae0525e18d43d0ae13c4b94c491d0", "confidence": "measured", "source": "exportPcbBoardStep with components=false on pcb/layout/main.kicad_pcb; other components are intentionally not shown; stale after board changes"},
+    {"id": "step-origin", "label": "KiCad-library terminal model origins", "value": "footprint pad 1 origin", "confidence": "inferred", "source": "KiCad kicad-packages3D models matched to footprint names; verify imported solids against PCB pads and adjacent terminals"},
+    {"id": "supplier-identity", "label": "Terminal-block physical part identity", "value": "1711738/1711725/1715789 footprint variants", "confidence": "inferred", "source": "KiCad board value and MKDS footprint; model family is mechanically representative; product suffix and manufacturing dimensions need supplier drawing"}
+  ],
+  "checks": [
+    {"id": "board-valid", "label": "Imported board assembly validity", "selector": "pcb", "operation": "valid", "expected": true, "required": true},
+    {"id": "j16-valid", "label": "J16 STEP is valid", "selector": "j16", "operation": "valid", "expected": true, "required": true},
+    {"id": "j21-valid", "label": "J21 STEP is valid", "selector": "j21", "operation": "valid", "expected": true, "required": true},
+    {"id": "j22-valid", "label": "J22 STEP is valid", "selector": "j22", "operation": "valid", "expected": true, "required": true}
+  ]
+}

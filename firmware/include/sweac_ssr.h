@@ -5,12 +5,12 @@
 #include "sweac_safety.h"
 
 /* Board pcb/main.zen: PA8 = master permission (HIGH enables the opto LED rail);
- * PC6, PC7, PC8, PC9 = SSR1..4 opto cathodes (LOW requests ON).
+ * PC6, PC7, PC8, PC9, PC0 = SSR1..5 opto cathodes (LOW requests ON).
  * SSR_RETURN is an isolated field return, NEVER an MCU GPIO/logic GND.
  * This is a hardware-adapter contract, not an alternate authorizer. */
 typedef struct {
     /* Driver must set the output latch BEFORE enabling output mode: PA8=LOW,
-     * PC6..PC9=HIGH. Return false for failure; never perform a network call. */
+     * PC6..PC9 and PC0=HIGH. Return false for failure; never perform a network call. */
     bool (*configure_safe)(void *context);
     bool (*write_pa8)(void *context, bool high);
     bool (*write_pc)(void *context, unsigned pin, bool high);

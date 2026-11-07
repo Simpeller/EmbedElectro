@@ -1,0 +1,23 @@
+# Manufacturer technical-data request — conductivity cell and TTurb
+
+The following questions are **unanswered engineering prerequisites**, not instructions to connect or power either instrument. User-selected TriOS family is retained; no substitute is authorized. Send to manufacturer application engineering, obtain a dated reply naming the exact order code and firmware/hardware variant, and attach that reply to the project before using it for pinout, component ratings or calibration. No board fabrication or field power until the complete PCB independently passes checks and the actual mating connection and electrical limits are verified.
+
+## To TriOS (TTurb-1000 fixed-cable, 10 m, direct RS-485/Modbus RTU)
+
+Manufacturer manual D01-070en202607 §3.1.2 shows male M12 pins 1=A, 2=B, 7=GND, 8=12–24 V; pins 3–6 are Ethernet. It establishes 12–24 V DC ±10%, typically <0.9 W (<1.5 W with network), but not guaranteed peaks. Brochure D02-070en202607 lists incomplete `81SXX00XX` family code.
+
+1. Supply exact orderable TTurb-1000 (0–1000 FNU) fixed-cable **10 m** M12 order code and available cable/extension variant, including wiring and serial-number identification; distinguish fixed-cable from SubConn and FlowCell versions.
+2. Specify connector **coding/keyway** and gender, manufacturer/MPN of a compatible eight-contact female mate or extension cable, both mated-face pin numbering and every conductor colour/function/shield. State 10 m maximum cable resistance and acceptable shield/serial-common grounding. State RS-485 termination, bias, permitted bus topology and whether isolated 24 V negative must join the ADM2587E isolated common.
+3. Supply **guaranteed** maximum operating power/current versus 10.8–26.4 V, startup inrush peak/duration, permitted voltage droop/ripple/transient, load capacitance and overcurrent-trip tolerance. The 1.5 W nameplate and typical consumption are insufficient to finalize an eFuse trip threshold. Confirm whether 24 V is acceptable at the far end over 10 m cable under full demand.
+4. For firmware ≥1.0.7, give **raw eight-/nine-byte** Modbus RTU FC03 request and response for holding registers 1000/1001 (FNU) and 1004/1005 (NTU) with one known reference value, including CRC and significance of the first 16-bit register; no word-order heuristic may determine this in operation.
+5. Define faults at holding registers 5003–5006: count versus bitmask semantics and whether a nonzero permanent/temporary warning invalidates readings. Define how to read active/last/factory calibration identity, validity, date and coefficients without flash writes (including register types, units and endianness). Confirm factory calibration and supported verified field-calibration steps for reference standards, including blank/zero, 0–1000 FNU range and post-calibration validation. Specify how to detect a stalled self-triggered measurement and determine the actual live interval using read-only commands.
+
+## To JUMO (tecLine CR-4P 202930/10-1005-31-997-83-000)
+
+The official sheet `Data Sheet 202930`, V4.00/EN/00494842 (2026-05-11), lists the 10 m M12-female-to-ferrules cable **00528700** and pins 3/7 inner voltage, 4/6 outer AC current; pins 1/2/5 are Pt1000. It gives 16 bar at 25 °C and 6 bar at 140 °C, not 40 °C. The project's water-line requirement is **10 bar gauge at 40 °C**.
+
+1. Confirm **continuous** allowed gauge pressure ≥10 bar at 40 °C for this exact sensor/order code and the actual 18 mm `/10` immersion length, with written pressure-temperature derating/proof pressure and compatible 40 °C seal. Provide the exact PEKA process adapter and gasket/O-ring MPN (21 × 2.5 mm EPDM stated in the sheet; qualify against the water chemistry).
+2. Confirm exact eight-pole M12 **coding**, sensor and 00528700 mate pin-face orientation, and whether pins 1 and 2 are the Pt1000 element and pin 5 the compensation lead, or provide the authoritative three-wire element map. Confirm the given cable-colour assignment and permissible transmitter-end strain relief/connector for its 0.25 mm² ferrules; identify shield termination at the controller and allowable cable length at the intended AC excitation frequency.
+3. Supply allowed electrode AC excitation amplitude/frequency/current, DC offset, electrode field overstress limits, and recommended 4-electrode instrumentation schematic or application note for **direct onboard excitation/readout**; state calibration cell-constant record format and reference solution/temperature procedure.
+
+**Current state:** waiting for engineering data; no assumed manufacturer answers, no controlled field calibration, and no released connector map. See `docs/conductivity-turbidity-interface-implementation.md` for on-board implementation status.

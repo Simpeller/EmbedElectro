@@ -1,0 +1,39 @@
+"""Amphenol RF 031-5431-1010 isolated-shell BNC right-angle PCB jack, rear-mount bulkhead, 50 ohm.
+
+Project-local wrapper. The published library record covers the NON-isolated 031-5431, whose
+shell is bonded to the zinc body and therefore to any metal panel. A pH combination electrode
+needs the shell to carry the reference electrode, so this wrapper uses the isolated sibling.
+
+Evidence: Amphenol customer drawing 31-5431-1010 rev E (indexed ds_e669504821eb3b9e8a80)
+titled "50 OHM BNC R/A JACK, ISOLATED"; land pattern is identical to 31-5431-10RFX rev D
+(indexed ds_977f2a9df3272f04fe16): 0.89 mm signal and shell holes on 2.54 mm centres,
+two 2.01 mm fork-pin holes 10.16 mm apart and 5.08 mm toward the panel, body front face
+12.95 mm from pad 1, panel cutout 12.83 mm with an 11.7 mm flat, 5 mm maximum panel.
+
+OPEN: neither drawing quantifies shell-to-body insulation resistance or dielectric strength,
+so the isolation claim rests on the part title and the part number suffix only. Verify at
+incoming inspection before relying on it for a high-impedance reference electrode.
+"""
+
+# Centre contact: the glass (measuring) electrode of a combination pH electrode.
+SIG = io(Net)
+# Shell and cable braid: the REFERENCE electrode. Driven at the AFE common mode, never logic GND.
+SHIELD = io(Net)
+
+Component(
+    name="AMPHENOL_031_5431_1010",
+    prefix="J",
+    description="Amphenol RF 031-5431-1010 isolated-shell 50 ohm BNC right-angle PCB jack, rear-mount bulkhead, through-hole",
+    symbol=Symbol(
+        library="./assets/031-5431-1010.kicad_sym",
+        name="031-5431-1010",
+    ),
+    footprint=File("./assets/BNC_Amphenol_031-5431-1010_Horizontal.kicad_mod"),
+    part=Part(mpn="031-5431-1010", manufacturer="Amphenol RF"),
+    datasheet="https://www.mouser.com/datasheet/3/59/1/C031-5431-1010.pdf",
+    pins={
+        "SIG": SIG,
+        "SHIELD": SHIELD,
+    },
+    properties={"package": "BNC right-angle PCB jack, rear-mount bulkhead, 1/2-28 UNEF, through-hole"},
+)

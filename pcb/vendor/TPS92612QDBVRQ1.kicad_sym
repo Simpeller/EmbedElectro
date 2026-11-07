@@ -1,0 +1,18 @@
+(kicad_symbol_lib (version 20211014) (generator "embedr-project-local")
+ (symbol "TPS92612QDBVRQ1" (in_bom yes) (on_board yes)
+  (property "Reference" "U" (id 0) (at 0 10.16 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "TPS92612QDBVRQ1" (id 1) (at 0 -10.16 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps92612-q1.pdf" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Description" "TI automotive single-channel linear LED driver, SOT-23-5 DBV0005A" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "TPS92612QDBVRQ1_0_1"
+   (rectangle (start -5.08 7.62) (end 5.08 -7.62) (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "TPS92612QDBVRQ1_1_1"
+   (pin power_in line (at -10.16 -5.08 0) (length 5.08) (name "GND" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+   (pin input line (at -10.16 0 0) (length 5.08) (name "PWM" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+   (pin power_in line (at -10.16 5.08 0) (length 5.08) (name "SUPPLY" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+   (pin input line (at 10.16 5.08 180) (length 5.08) (name "IN" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+    (pin output line (at 10.16 -5.08 180) (length 5.08) (name "OUT" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
+  )
+ )
+)

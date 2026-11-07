@@ -1,0 +1,30 @@
+# Asset-only fixture: checks manufacturer pad 1..36 + EP37 against the TI REE0036A footprint.
+# This is NOT a functional three-phase bridge. The production design is pcb/main.zen.
+G = Ground()
+VM = Power(voltage="12V")
+A = [Net("FIXTURE_PHASE_%d" % (i+1)) for i in range(3)]
+GATE = Net()
+Component(name="NEXPERIA_LFPAK56_ASSET_PINMAP_ONLY",
+          part=Part(mpn="PSMN4R1-60YL", manufacturer="Nexperia"),
+          symbol=Symbol(library="vendor/PSMN4R1-60YL.kicad_sym", name="PSMN4R1-60YL"),
+          footprint=File("vendor/Actuator_Drive.pretty/Nexperia_LFPAK56_SOT669.kicad_mod"),
+          prefix="Q", pins={"S1": G, "S2": G, "S3": G, "G": GATE, "D": A[0]})
+Component(name="MCF8329A_ASSET_PINMAP_ONLY",
+          part=Part(mpn="MCF8329A1IREER", manufacturer="Texas Instruments"),
+          symbol=Symbol(library="vendor/MCF8329A1IREER.kicad_sym", name="MCF8329A1IREER"),
+          footprint=File("vendor/Actuator_Drive.pretty/MCF8329A_REE0036A.kicad_mod"),
+          prefix="U", pins={
+              "DGND": G, "VREG": NotConnected(), "GCTRL": NotConnected(),
+              "GND": G, "PVDD": VM, "CPL": NotConnected(), "CPH": NotConnected(),
+              "GVDD": NotConnected(), "BSTA": NotConnected(), "SHA": A[0],
+              "GHA": NotConnected(), "GLA": NotConnected(),
+              "BSTB": NotConnected(), "SHB": A[1], "GHB": NotConnected(), "GLB": NotConnected(),
+              "BSTC": NotConnected(), "SHC": A[2], "GHC": NotConnected(), "GLC": NotConnected(),
+              "LSS": NotConnected(), "SP": NotConnected(), "SN": NotConnected(),
+              "DRVOFF": NotConnected(), "AGND": G, "AVDD": NotConnected(),
+              "SPEED/WAKE": NotConnected(), "FG": NotConnected(),
+              "SDA": NotConnected(), "SCL": NotConnected(), "DIR": NotConnected(),
+              "EXT_CLK": NotConnected(), "DACOUT/SOx/SPEED_ANA": NotConnected(),
+              "BRAKE": NotConnected(), "nFAULT": NotConnected(), "DVDD": NotConnected(),
+              "EP_GND": G})
+Board(name="driver-pinmap-fixture", layout_path="layout-fixture", layers=4)

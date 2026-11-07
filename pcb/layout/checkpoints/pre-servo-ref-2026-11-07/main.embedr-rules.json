@@ -1,0 +1,109 @@
+{
+  "profile": {
+    "id": "pcbway-standard-4layer-1oz",
+    "revision": "2026-09-26.1",
+    "manufacturer": "PCBWay",
+    "process": "standard-rigid-4layer-1oz"
+  },
+  "fabricatorLimits": {
+    "trackWidthMm": 0.127,
+    "clearanceMm": 0.127,
+    "viaDrillMm": 0.3,
+    "annularRingMm": 0.15,
+    "holeToHoleMm": 0.5,
+    "minSlotWidthMm": 0.8,
+    "copperEdgeMm": 0.3
+  },
+  "limits": {
+    "trackWidthMm": 0.127,
+    "clearanceMm": 0.127,
+    "viaDrillMm": 0.3,
+    "annularRingMm": 0.15,
+    "holeToHoleMm": 0.5,
+    "copperEdgeMm": 0.4
+  },
+  "netClasses": [
+    {
+      "name": "PWR_HI",
+      "nets": [
+        "VIN_RAW",
+        "VIN_FUSED"
+      ],
+      "clearanceMm": 0.25,
+      "trackWidthMm": 1,
+      "viaDiameterMm": 0.8,
+      "viaDrillMm": 0.4
+    },
+    {
+      "name": "PWR_12V",
+      "nets": [
+        "VIN_PROTECTED",
+        "SERVO_INPUT_12V",
+        "SERVO_PROTECTED_12V",
+        "SW_5V",
+        "SSR_V12",
+        "SSR_RETURN",
+        "PUMP_1_AUX_12V_LIMITED",
+        "PUMP_2_AUX_12V_LIMITED",
+        "PUMP_3_AUX_12V_LIMITED",
+        "SSR_CH_1_OUT_POS",
+        "SSR_CH_2_OUT_POS",
+        "SSR_CH_3_OUT_POS",
+        "SSR_CH_4_OUT_POS",
+        "SSR_CH_5_OUT_POS",
+        "SSR_CH_1_PSW",
+        "SSR_CH_2_PSW",
+        "SSR_CH_3_PSW",
+        "SSR_CH_4_PSW",
+        "SSR_CH_5_PSW",
+        "SSR_LED_SUPPLY",
+        "RS485_VISO",
+        "RS485_VISO_RAW",
+        "RS485_ISOGND"
+      ],
+      "clearanceMm": 0.16,
+      "trackWidthMm": 0.4,
+      "viaDiameterMm": 0.7,
+      "viaDrillMm": 0.35
+    },
+    {
+      "name": "PWR_LOGIC",
+      "nets": [
+        "V5",
+        "V3V3",
+        "AVDD",
+        "CAM_V3V3_PROTECTED",
+        "SPEC_V3V3"
+      ],
+      "clearanceMm": 0.15,
+      "trackWidthMm": 0.3,
+      "viaDiameterMm": 0.6,
+      "viaDrillMm": 0.3
+    },
+    {
+      "name": "ETH_100R",
+      "nets": [
+        "ETH_TRD0_P",
+        "ETH_TRD0_N",
+        "ETH_TRD1_P",
+        "ETH_TRD1_N",
+        "ETH_TRD2_P",
+        "ETH_TRD2_N",
+        "ETH_TRD3_P",
+        "ETH_TRD3_N",
+        "CAM_CLK_P",
+        "CAM_CLK_N",
+        "CAM_D0_P",
+        "CAM_D0_N",
+        "CAM_D1_P",
+        "CAM_D1_N"
+      ],
+      "clearanceMm": 0.2,
+      "trackWidthMm": 0.1334,
+      "viaDiameterMm": 0.6,
+      "viaDrillMm": 0.3,
+      "diffPairWidthMm": 0.1334,
+      "diffPairGapMm": 0.127
+    }
+  ]
+}

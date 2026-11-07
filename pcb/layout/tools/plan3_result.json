@@ -1,0 +1,1142 @@
+[
+ {
+  "ref": "U29",
+  "x": 204.7,
+  "y": 45.213,
+  "rotation": 90,
+  "parent": "J33",
+  "net": "SPEC_V3V3",
+  "before_mm": 145.5,
+  "after_mm": 3.0
+ },
+ {
+  "ref": "C81",
+  "x": 125.862,
+  "y": 149.675,
+  "rotation": 90,
+  "parent": "U28",
+  "net": "V5",
+  "before_mm": 3.2,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C53",
+  "x": 211.363,
+  "y": 85.675,
+  "rotation": 90,
+  "parent": "U20",
+  "net": "V5",
+  "before_mm": 10.5,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C8",
+  "x": 213.875,
+  "y": 115.75,
+  "rotation": 0,
+  "parent": "U37",
+  "net": "ADC_REGCAPA",
+  "before_mm": 9.2,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C45",
+  "x": 198.862,
+  "y": 93.3,
+  "rotation": 180,
+  "parent": "U17",
+  "net": "AVDD",
+  "before_mm": 6.2,
+  "after_mm": 3.8
+ },
+ {
+  "ref": "C35",
+  "x": 213.912,
+  "y": 44.05,
+  "rotation": 0,
+  "parent": "U13",
+  "net": "AVDD",
+  "before_mm": 3.2,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C31",
+  "x": 106.138,
+  "y": 92.95,
+  "rotation": 0,
+  "parent": "U9",
+  "net": "CM4_VREF",
+  "before_mm": 66.2,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C43",
+  "x": 206.863,
+  "y": 64.675,
+  "rotation": 90,
+  "parent": "U16",
+  "net": "V5",
+  "before_mm": 13.6,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C50",
+  "x": 214.862,
+  "y": 93.3,
+  "rotation": 180,
+  "parent": "U19",
+  "net": "AVDD",
+  "before_mm": 6.2,
+  "after_mm": 3.8
+ },
+ {
+  "ref": "C27",
+  "x": 92.913,
+  "y": 34.05,
+  "rotation": 0,
+  "parent": "U5",
+  "net": "CAM_V3V3_PROTECTED",
+  "before_mm": 9.2,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C56",
+  "x": 103.388,
+  "y": 93.725,
+  "rotation": 270,
+  "parent": "U21",
+  "net": "V3V3",
+  "before_mm": 88.0,
+  "after_mm": 2.7
+ },
+ {
+  "ref": "C7",
+  "x": 213.875,
+  "y": 117.75,
+  "rotation": 0,
+  "parent": "U37",
+  "net": "ADC_REF2V5",
+  "before_mm": 8.5,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C5",
+  "x": 211.025,
+  "y": 113.4,
+  "rotation": 0,
+  "parent": "U37",
+  "net": "AVDD",
+  "before_mm": 13.6,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C24",
+  "x": 102.888,
+  "y": 107.95,
+  "rotation": 270,
+  "parent": "U2",
+  "net": "VCC_5V",
+  "before_mm": 12.6,
+  "after_mm": 3.8
+ },
+ {
+  "ref": "C59",
+  "x": 111.075,
+  "y": 105.975,
+  "rotation": 90,
+  "parent": "U36",
+  "net": "V3V3",
+  "before_mm": 56.0,
+  "after_mm": 2.2
+ },
+ {
+  "ref": "C28",
+  "x": 108.975,
+  "y": 138.19,
+  "rotation": 0,
+  "parent": "U7",
+  "net": "V3V3",
+  "before_mm": 7.4,
+  "after_mm": 2.9
+ },
+ {
+  "ref": "C40",
+  "x": 213.137,
+  "y": 67.275,
+  "rotation": 90,
+  "parent": "U15",
+  "net": "AVDD",
+  "before_mm": 3.2,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C67",
+  "x": 196.863,
+  "y": 135.675,
+  "rotation": 90,
+  "parent": "U23",
+  "net": "AVDD",
+  "before_mm": 8.5,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C75",
+  "x": 83.35,
+  "y": 135.47,
+  "rotation": 270,
+  "parent": "U26",
+  "net": "RS485_VISO",
+  "before_mm": 8.7,
+  "after_mm": 3.2
+ },
+ {
+  "ref": "C6",
+  "x": 204.9,
+  "y": 115.475,
+  "rotation": 90,
+  "parent": "U37",
+  "net": "V3V3",
+  "before_mm": 13.4,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C26",
+  "x": 87.862,
+  "y": 35.275,
+  "rotation": 90,
+  "parent": "U5",
+  "net": "CM4_VREF",
+  "before_mm": 7.5,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C32",
+  "x": 109.663,
+  "y": 92.95,
+  "rotation": 0,
+  "parent": "U9",
+  "net": "V3V3",
+  "before_mm": 69.2,
+  "after_mm": 2.4
+ },
+ {
+  "ref": "C9",
+  "x": 206.9,
+  "y": 112.725,
+  "rotation": 90,
+  "parent": "U37",
+  "net": "ADC_REGCAPD",
+  "before_mm": 14.8,
+  "after_mm": 2.3
+ },
+ {
+  "ref": "C30",
+  "x": 114.413,
+  "y": 92.95,
+  "rotation": 0,
+  "parent": "U8",
+  "net": "V3V3",
+  "before_mm": 61.2,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C48",
+  "x": 195.363,
+  "y": 85.675,
+  "rotation": 90,
+  "parent": "U18",
+  "net": "V5",
+  "before_mm": 10.5,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C38",
+  "x": 209.638,
+  "y": 43.45,
+  "rotation": 0,
+  "parent": "U14",
+  "net": "V5",
+  "before_mm": 14.5,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C60",
+  "x": 110.3,
+  "y": 117.25,
+  "rotation": 180,
+  "parent": "U36",
+  "net": "V3V3",
+  "before_mm": 62.8,
+  "after_mm": 3.8
+ },
+ {
+  "ref": "C87",
+  "x": 121.525,
+  "y": 118.425,
+  "rotation": 0,
+  "parent": "U36",
+  "net": "AVDD",
+  "before_mm": 84.9,
+  "after_mm": 2.2
+ },
+ {
+  "ref": "C88",
+  "x": 118.225,
+  "y": 118.425,
+  "rotation": 180,
+  "parent": "U36",
+  "net": "AVDD",
+  "before_mm": 80.8,
+  "after_mm": 3.2
+ },
+ {
+  "ref": "C73",
+  "x": 166.863,
+  "y": 135.675,
+  "rotation": 90,
+  "parent": "U25",
+  "net": "AVDD",
+  "before_mm": 8.5,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C55",
+  "x": 97.362,
+  "y": 90.175,
+  "rotation": 90,
+  "parent": "U21",
+  "net": "CM4_VREF",
+  "before_mm": 78.3,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C25",
+  "x": 143.3,
+  "y": 122.405,
+  "rotation": 0,
+  "parent": "U3",
+  "net": "V3V3",
+  "before_mm": 4.2,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C64",
+  "x": 211.863,
+  "y": 135.675,
+  "rotation": 90,
+  "parent": "U22",
+  "net": "AVDD",
+  "before_mm": 8.5,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C58",
+  "x": 125.025,
+  "y": 118.425,
+  "rotation": 0,
+  "parent": "U36",
+  "net": "V3V3",
+  "before_mm": 51.0,
+  "after_mm": 2.7
+ },
+ {
+  "ref": "C57",
+  "x": 126.925,
+  "y": 104.225,
+  "rotation": 90,
+  "parent": "U36",
+  "net": "V3V3",
+  "before_mm": 42.7,
+  "after_mm": 2.9
+ },
+ {
+  "ref": "C89",
+  "x": 121.525,
+  "y": 120.425,
+  "rotation": 0,
+  "parent": "U36",
+  "net": "AVDD",
+  "before_mm": 80.9,
+  "after_mm": 4.2
+ },
+ {
+  "ref": "C70",
+  "x": 181.863,
+  "y": 135.675,
+  "rotation": 90,
+  "parent": "U24",
+  "net": "AVDD",
+  "before_mm": 8.5,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C86",
+  "x": 118.225,
+  "y": 120.425,
+  "rotation": 180,
+  "parent": "U36",
+  "net": "AVDD",
+  "before_mm": 84.8,
+  "after_mm": 4.8
+ },
+ {
+  "ref": "C29",
+  "x": 112.138,
+  "y": 87.2,
+  "rotation": 0,
+  "parent": "U8",
+  "net": "CM4_VREF",
+  "before_mm": 58.6,
+  "after_mm": 3.8
+ },
+ {
+  "ref": "R100",
+  "x": 145.75,
+  "y": 158.675,
+  "rotation": 90,
+  "parent": "J32",
+  "net": "SPEC_INT_FIELD",
+  "before_mm": 135.1,
+  "after_mm": 4.2
+ },
+ {
+  "ref": "C20",
+  "x": 89.155,
+  "y": 98.5,
+  "rotation": 180,
+  "parent": "L1",
+  "net": "V5",
+  "before_mm": 82.3,
+  "after_mm": 2.8
+ },
+ {
+  "ref": "C84",
+  "x": 143.225,
+  "y": 36.2,
+  "rotation": 0,
+  "parent": "U35",
+  "net": "VIN_PROTECTED",
+  "before_mm": 31.7,
+  "after_mm": 2.8
+ },
+ {
+  "ref": "C42",
+  "x": 209.638,
+  "y": 67.45,
+  "rotation": 0,
+  "parent": "U16",
+  "net": "V5",
+  "before_mm": 12.5,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "D11",
+  "x": 157.02,
+  "y": 33.25,
+  "rotation": 0,
+  "parent": "J14",
+  "net": "LEVEL_CONTACT_FIELD",
+  "before_mm": 115.4,
+  "after_mm": 7.7
+ },
+ {
+  "ref": "R34",
+  "x": 105.362,
+  "y": 86.475,
+  "rotation": 270,
+  "parent": "U9",
+  "net": "PI_TX",
+  "before_mm": 72.2,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C18",
+  "x": 89.88,
+  "y": 94.025,
+  "rotation": 90,
+  "parent": "L1",
+  "net": "V5",
+  "before_mm": 69.0,
+  "after_mm": 4.6
+ },
+ {
+  "ref": "R64",
+  "x": 107.638,
+  "y": 86.475,
+  "rotation": 270,
+  "parent": "U9",
+  "net": "MCU_RX",
+  "before_mm": 80.4,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C22",
+  "x": 89.88,
+  "y": 102.975,
+  "rotation": 270,
+  "parent": "L1",
+  "net": "V5",
+  "before_mm": 70.7,
+  "after_mm": 4.6
+ },
+ {
+  "ref": "R24",
+  "x": 106.25,
+  "y": 108.562,
+  "rotation": 90,
+  "parent": "U2",
+  "net": "FB_5V",
+  "before_mm": 74.0,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "R123",
+  "x": 247.65,
+  "y": 66.5,
+  "rotation": 0,
+  "parent": "Q5",
+  "net": "SSR_CH_5_PSW",
+  "before_mm": 16.4,
+  "after_mm": 2.2
+ },
+ {
+  "ref": "D24",
+  "x": 254.75,
+  "y": 101.65,
+  "rotation": 90,
+  "parent": "J35",
+  "net": "SSR_CH_4_OUT_POS",
+  "before_mm": 71.0,
+  "after_mm": 7.6
+ },
+ {
+  "ref": "R60",
+  "x": 147.17,
+  "y": 34.075,
+  "rotation": 270,
+  "parent": "J14",
+  "net": "LEVEL_CONTACT_FIELD",
+  "before_mm": 113.0,
+  "after_mm": 8.9
+ },
+ {
+  "ref": "R127",
+  "x": 230.905,
+  "y": 32.75,
+  "rotation": 0,
+  "parent": "J26",
+  "net": "SSR_CH_5_OUT_POS",
+  "before_mm": 16.7,
+  "after_mm": 6.2
+ },
+ {
+  "ref": "C54",
+  "x": 106.55,
+  "y": 111.25,
+  "rotation": 180,
+  "parent": "U36",
+  "net": "NRST",
+  "before_mm": 50.6,
+  "after_mm": 6.2
+ },
+ {
+  "ref": "R120",
+  "x": 163.635,
+  "y": 79.225,
+  "rotation": 90,
+  "parent": "U33",
+  "net": "SSR_CH_4_GPIO",
+  "before_mm": 28.9,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C77",
+  "x": 95.925,
+  "y": 131.445,
+  "rotation": 0,
+  "parent": "U26",
+  "net": "V3V3",
+  "before_mm": 7.3,
+  "after_mm": 2.5
+ },
+ {
+  "ref": "R80",
+  "x": 166.5,
+  "y": 41.463,
+  "rotation": 90,
+  "parent": "J24",
+  "net": "PUMP_1_AUX_12V_LIMITED",
+  "before_mm": 60.3,
+  "after_mm": 12.5
+ },
+ {
+  "ref": "C52",
+  "x": 211.363,
+  "y": 88.975,
+  "rotation": 270,
+  "parent": "U20",
+  "net": "V5",
+  "before_mm": 9.3,
+  "after_mm": 2.7
+ },
+ {
+  "ref": "R35",
+  "x": 213.66,
+  "y": 161.235,
+  "rotation": 90,
+  "parent": "J9",
+  "net": "ETH_GREEN_K",
+  "before_mm": 197.9,
+  "after_mm": 6.2
+ },
+ {
+  "ref": "R106",
+  "x": 157.85,
+  "y": 35.69,
+  "rotation": 90,
+  "parent": "U30",
+  "net": "SSR_CH_1_LED_A",
+  "before_mm": 43.0,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "R119",
+  "x": 170.062,
+  "y": 73.975,
+  "rotation": 270,
+  "parent": "Q4",
+  "net": "SSR_CH_4_GATE",
+  "before_mm": 5.0,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "R26",
+  "x": 110.862,
+  "y": 102.425,
+  "rotation": 270,
+  "parent": "U2",
+  "net": "BUCK_PGOOD",
+  "before_mm": 66.5,
+  "after_mm": 3.0
+ },
+ {
+  "ref": "D25",
+  "x": 235.08,
+  "y": 35.65,
+  "rotation": 90,
+  "parent": "J26",
+  "net": "SSR_CH_5_OUT_POS",
+  "before_mm": 25.8,
+  "after_mm": 8.6
+ },
+ {
+  "ref": "F1",
+  "x": 51.045,
+  "y": 149.5,
+  "rotation": 180,
+  "parent": "J12",
+  "net": "VIN_RAW",
+  "before_mm": 45.9,
+  "after_mm": 4.8
+ },
+ {
+  "ref": "R115",
+  "x": 157.275,
+  "y": 64.135,
+  "rotation": 0,
+  "parent": "U32",
+  "net": "SSR_CH_3_GPIO",
+  "before_mm": 32.1,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "R36",
+  "x": 235.205,
+  "y": 162.06,
+  "rotation": 0,
+  "parent": "J9",
+  "net": "ETH_YELLOW_K",
+  "before_mm": 203.6,
+  "after_mm": 3.8
+ },
+ {
+  "ref": "C47",
+  "x": 195.363,
+  "y": 88.975,
+  "rotation": 270,
+  "parent": "U18",
+  "net": "V5",
+  "before_mm": 9.3,
+  "after_mm": 2.7
+ },
+ {
+  "ref": "R114",
+  "x": 170.062,
+  "y": 59.975,
+  "rotation": 270,
+  "parent": "Q3",
+  "net": "SSR_CH_3_GATE",
+  "before_mm": 5.0,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C76",
+  "x": 96.625,
+  "y": 123.825,
+  "rotation": 0,
+  "parent": "U26",
+  "net": "V3V3",
+  "before_mm": 6.9,
+  "after_mm": 2.5
+ },
+ {
+  "ref": "C17",
+  "x": 93.63,
+  "y": 91.275,
+  "rotation": 90,
+  "parent": "L1",
+  "net": "V5",
+  "before_mm": 74.9,
+  "after_mm": 5.8
+ },
+ {
+  "ref": "D21",
+  "x": 183.73,
+  "y": 26.0,
+  "rotation": 180,
+  "parent": "J24",
+  "net": "SSR_CH_1_OUT_POS",
+  "before_mm": 25.5,
+  "after_mm": 10.0
+ },
+ {
+  "ref": "C61",
+  "x": 173.912,
+  "y": 133.55,
+  "rotation": 0,
+  "parent": "U25",
+  "net": "OPT_BIAS",
+  "before_mm": 26.3,
+  "after_mm": 2.2
+ },
+ {
+  "ref": "R117",
+  "x": 249.825,
+  "y": 83.75,
+  "rotation": 0,
+  "parent": "J34",
+  "net": "SSR_CH_3_OUT_POS",
+  "before_mm": 72.3,
+  "after_mm": 4.2
+ },
+ {
+  "ref": "C37",
+  "x": 209.638,
+  "y": 37.7,
+  "rotation": 0,
+  "parent": "U14",
+  "net": "V5",
+  "before_mm": 12.5,
+  "after_mm": 3.8
+ },
+ {
+  "ref": "D22",
+  "x": 206.93,
+  "y": 34.25,
+  "rotation": 0,
+  "parent": "J25",
+  "net": "SSR_CH_2_OUT_POS",
+  "before_mm": 24.8,
+  "after_mm": 7.8
+ },
+ {
+  "ref": "R82",
+  "x": 219.5,
+  "y": 29.463,
+  "rotation": 90,
+  "parent": "J26",
+  "net": "PUMP_3_AUX_12V_LIMITED",
+  "before_mm": 35.6,
+  "after_mm": 5.5
+ },
+ {
+  "ref": "C79",
+  "x": 135.275,
+  "y": 129.5,
+  "rotation": 0,
+  "parent": "U27",
+  "net": "SERVO_INPUT_12V",
+  "before_mm": 10.4,
+  "after_mm": 2.5
+ },
+ {
+  "ref": "R81",
+  "x": 196.787,
+  "y": 26.5,
+  "rotation": 0,
+  "parent": "J25",
+  "net": "PUMP_2_AUX_12V_LIMITED",
+  "before_mm": 32.2,
+  "after_mm": 4.2
+ },
+ {
+  "ref": "D19",
+  "x": 201.65,
+  "y": 43.575,
+  "rotation": 180,
+  "parent": "J33",
+  "net": "SPEC_SCL",
+  "before_mm": 131.0,
+  "after_mm": 3.4
+ },
+ {
+  "ref": "R110",
+  "x": 157.275,
+  "y": 50.135,
+  "rotation": 0,
+  "parent": "U31",
+  "net": "SSR_CH_2_GPIO",
+  "before_mm": 34.3,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "R105",
+  "x": 159.025,
+  "y": 38.385,
+  "rotation": 0,
+  "parent": "U30",
+  "net": "SSR_CH_1_GPIO",
+  "before_mm": 39.0,
+  "after_mm": 2.2
+ },
+ {
+  "ref": "R108",
+  "x": 177.15,
+  "y": 49.5,
+  "rotation": 0,
+  "parent": "Q2",
+  "net": "SSR_CH_2_PSW",
+  "before_mm": 12.2,
+  "after_mm": 2.2
+ },
+ {
+  "ref": "R125",
+  "x": 226.775,
+  "y": 60.135,
+  "rotation": 0,
+  "parent": "U34",
+  "net": "SSR_CH_5_GPIO",
+  "before_mm": 8.9,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "R104",
+  "x": 169.238,
+  "y": 32.55,
+  "rotation": 0,
+  "parent": "Q1",
+  "net": "SSR_CH_1_GATE",
+  "before_mm": 5.0,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "R103",
+  "x": 177.15,
+  "y": 37.0,
+  "rotation": 0,
+  "parent": "Q1",
+  "net": "SSR_CH_1_PSW",
+  "before_mm": 44.0,
+  "after_mm": 2.7
+ },
+ {
+  "ref": "D18",
+  "x": 146.0,
+  "y": 161.35,
+  "rotation": 270,
+  "parent": "J32",
+  "net": "SPEC_INT_FIELD",
+  "before_mm": 139.0,
+  "after_mm": 4.3
+ },
+ {
+  "ref": "R124",
+  "x": 240.562,
+  "y": 62.975,
+  "rotation": 270,
+  "parent": "Q5",
+  "net": "SSR_CH_5_GATE",
+  "before_mm": 6.1,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "R116",
+  "x": 157.275,
+  "y": 62.115,
+  "rotation": 0,
+  "parent": "U32",
+  "net": "SSR_CH_3_LED_A",
+  "before_mm": 36.2,
+  "after_mm": 1.9
+ },
+ {
+  "ref": "R111",
+  "x": 157.275,
+  "y": 48.115,
+  "rotation": 0,
+  "parent": "U31",
+  "net": "SSR_CH_2_LED_A",
+  "before_mm": 38.5,
+  "after_mm": 1.9
+ },
+ {
+  "ref": "R62",
+  "x": 116.462,
+  "y": 89.05,
+  "rotation": 0,
+  "parent": "U8",
+  "net": "MCU_CM4_POWER_GOOD",
+  "before_mm": 66.9,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "C11",
+  "x": 99.862,
+  "y": 107.0,
+  "rotation": 180,
+  "parent": "U2",
+  "net": "V5",
+  "before_mm": 76.0,
+  "after_mm": 5.1
+ },
+ {
+  "ref": "C33",
+  "x": 222.87,
+  "y": 146.15,
+  "rotation": 0,
+  "parent": "J9",
+  "net": "ETH_CT",
+  "before_mm": 170.5,
+  "after_mm": 5.5
+ },
+ {
+  "ref": "C21",
+  "x": 93.63,
+  "y": 105.725,
+  "rotation": 270,
+  "parent": "L1",
+  "net": "V5",
+  "before_mm": 76.5,
+  "after_mm": 5.8
+ },
+ {
+  "ref": "R25",
+  "x": 103.25,
+  "y": 102.413,
+  "rotation": 90,
+  "parent": "U2",
+  "net": "FB_5V",
+  "before_mm": 75.6,
+  "after_mm": 4.1
+ },
+ {
+  "ref": "R122",
+  "x": 249.825,
+  "y": 98.75,
+  "rotation": 0,
+  "parent": "J35",
+  "net": "SSR_CH_4_OUT_POS",
+  "before_mm": 72.4,
+  "after_mm": 4.2
+ },
+ {
+  "ref": "D20",
+  "x": 202.0,
+  "y": 45.425,
+  "rotation": 270,
+  "parent": "J33",
+  "net": "SPEC_SDA",
+  "before_mm": 127.0,
+  "after_mm": 4.0
+ },
+ {
+  "ref": "R4",
+  "x": 116.925,
+  "y": 102.575,
+  "rotation": 0,
+  "parent": "U36",
+  "net": "ADC_CS",
+  "before_mm": 85.6,
+  "after_mm": 2.2
+ },
+ {
+  "ref": "C23",
+  "x": 85.405,
+  "y": 94.75,
+  "rotation": 180,
+  "parent": "L1",
+  "net": "V5",
+  "before_mm": 64.9,
+  "after_mm": 7.5
+ },
+ {
+  "ref": "R33",
+  "x": 99.362,
+  "y": 86.475,
+  "rotation": 270,
+  "parent": "U21",
+  "net": "PI_RX",
+  "before_mm": 66.9,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C19",
+  "x": 84.155,
+  "y": 98.5,
+  "rotation": 180,
+  "parent": "L1",
+  "net": "V5",
+  "before_mm": 63.1,
+  "after_mm": 7.8
+ },
+ {
+  "ref": "D23",
+  "x": 239.1,
+  "y": 79.5,
+  "rotation": 0,
+  "parent": "J34",
+  "net": "SSR_CH_3_OUT_POS",
+  "before_mm": 70.9,
+  "after_mm": 7.8
+ },
+ {
+  "ref": "R63",
+  "x": 113.325,
+  "y": 101.925,
+  "rotation": 270,
+  "parent": "U36",
+  "net": "NRST",
+  "before_mm": 80.2,
+  "after_mm": 7.0
+ },
+ {
+  "ref": "R112",
+  "x": 212.405,
+  "y": 32.75,
+  "rotation": 0,
+  "parent": "J25",
+  "net": "SSR_CH_2_OUT_POS",
+  "before_mm": 10.9,
+  "after_mm": 6.7
+ },
+ {
+  "ref": "R121",
+  "x": 161.615,
+  "y": 79.225,
+  "rotation": 90,
+  "parent": "U33",
+  "net": "SSR_CH_4_LED_A",
+  "before_mm": 34.0,
+  "after_mm": 1.9
+ },
+ {
+  "ref": "C16",
+  "x": 86.13,
+  "y": 102.975,
+  "rotation": 270,
+  "parent": "L1",
+  "net": "V5",
+  "before_mm": 80.8,
+  "after_mm": 7.8
+ },
+ {
+  "ref": "R65",
+  "x": 101.638,
+  "y": 86.475,
+  "rotation": 270,
+  "parent": "U21",
+  "net": "MCU_TX",
+  "before_mm": 85.2,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "C80",
+  "x": 126.725,
+  "y": 129.5,
+  "rotation": 180,
+  "parent": "U27",
+  "net": "SERVO_PROTECTED_12V",
+  "before_mm": 7.2,
+  "after_mm": 2.5
+ },
+ {
+  "ref": "R109",
+  "x": 170.062,
+  "y": 45.975,
+  "rotation": 270,
+  "parent": "Q2",
+  "net": "SSR_CH_2_GATE",
+  "before_mm": 5.0,
+  "after_mm": 1.8
+ },
+ {
+  "ref": "R61",
+  "x": 162.0,
+  "y": 39.963,
+  "rotation": 90,
+  "parent": "J14",
+  "net": "LEVEL_CONTACT_3V3",
+  "before_mm": 102.8,
+  "after_mm": 12.6
+ },
+ {
+  "ref": "C85",
+  "x": 112.775,
+  "y": 36.2,
+  "rotation": 180,
+  "parent": "U35",
+  "net": "SSR_V12",
+  "before_mm": 41.7,
+  "after_mm": 2.8
+ },
+ {
+  "ref": "C82",
+  "x": 204.525,
+  "y": 48.351,
+  "rotation": 0,
+  "parent": "U29",
+  "net": "V3V3",
+  "before_mm": 6.0,
+  "after_mm": 2.0
+ },
+ {
+  "ref": "R98",
+  "x": 207.7,
+  "y": 46.151,
+  "rotation": 270,
+  "parent": "U29",
+  "net": "SPEC_ILIM",
+  "before_mm": 5.1,
+  "after_mm": 3.2
+ },
+ {
+  "ref": "C83",
+  "x": 199.475,
+  "y": 45.325,
+  "rotation": 180,
+  "parent": "U29",
+  "net": "SPEC_V3V3",
+  "before_mm": 11.0,
+  "after_mm": 3.7
+ },
+ {
+  "ref": "R59",
+  "x": 147.17,
+  "y": 37.475,
+  "rotation": 270,
+  "parent": "R60",
+  "net": "LEVEL_CONTACT_MCU",
+  "before_mm": 23.7,
+  "after_mm": 1.8
+ }
+]

@@ -54,6 +54,18 @@ _autosave-*
 !.env.example
 !.env.template
 
+# Local Python environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+/docs/.pdf-tools/
+
+# Keep new local board recovery snapshots out of commits.
+/checkpoints/
+/pcb/checkpoints/
+/pcb/layout/checkpoints/
+
 # Editors and operating systems
 .vscode/
 .idea/

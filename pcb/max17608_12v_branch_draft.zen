@@ -1,0 +1,60 @@
+# ISOLATED, INCOMPLETE CIRCUIT DRAFT. NEVER connect to J1-J6, energize, or
+# treat its source-level build as a functional AUX channel. It exercises the
+# purchased MAX17608ATC+T pin mapping and manufacturer support passives only.
+# Missing: power selector, hardwired one-hot interlock/readback, qualified
+# 3.3/5V branches, output fault tests, assembly, thermal and board routing.
+# Manufacturer: https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17608-MAX17610.pdf
+# EN pull-up 1..8 uA (VEN=0.4V), VIL <=0.4V. Worst-case
+# 8uA * (4.7kohm * 1.01) = 37.976mV, far below 0.4V. There is NO EN
+# driving source here; EN-to-GND resistor alone defaults OFF in the fixture.
+# RSETI 13.7k nominal limit 109.49mA, conditional calculated temp envelope
+# 101.98..117.31mA; NOT a device-verified guarantee at a mounted 100mA load.
+# UVLO nominal 8.985V, estimated component/reference/leakage interval
+# 8.483..9.501V; OVLO nominal 14.49V, 13.663..15.342V. These are
+# calculated from Vref=1.45..1.55V, resistors 1%, pin leakage +/-100nA.
+# Cap effective capacitance at operating DC bias still requires measurement.
+V_INPUT_FUSED_12V_TEST = Power(voltage="12V")
+V_OUTPUT_12V_TEST_NOT_FIELD = Power(voltage="12V")
+V_LOGIC_3V3_TEST = Power(voltage="3.3V")
+GND = Ground()
+OVLO_DIVIDER = Net("OVLO_DIVIDER")
+UVLO_DIVIDER = Net("UVLO_DIVIDER")
+EN_DEFAULT_OFF = Net("EN_DEFAULT_OFF")
+CLMODE_LATCH = Net("CLMODE_LATCH")
+SETI_LIMIT = Net("SETI_LIMIT")
+FLAG_OPEN_DRAIN = Net("FLAG_OPEN_DRAIN")
+UVOV_OPEN_DRAIN = Net("UVOV_OPEN_DRAIN")
+Resistor = Module("@stdlib/generics/Resistor.zen")
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+Component(name="MAX17608_12V_POWER_DRAFT_NOT_AUX", part=Part(mpn="MAX17608ATC+T", manufacturer="Analog Devices"),
+          symbol=Symbol(library="vendor/MAX17608ATC_T_CANDIDATE.kicad_sym", name="MAX17608ATC_T_CANDIDATE"),
+          footprint=File("vendor/AUX_Qualified.pretty/MAX17608ATC_TDFN12_TD1233-1C.kicad_mod"),
+          prefix="U", pins={"IN": V_INPUT_FUSED_12V_TEST, "OUT": V_OUTPUT_12V_TEST_NOT_FIELD,
+                             "OVLO": OVLO_DIVIDER, "UVLO": UVLO_DIVIDER, "EN": EN_DEFAULT_OFF,
+                             "CLMODE": CLMODE_LATCH, "GND": GND, "SETI": SETI_LIMIT,
+                             "FLAG": FLAG_OPEN_DRAIN, "UVOV": UVOV_OPEN_DRAIN, "EP": GND})
+for label, upper, mpn, node in [
+    ("OVLO_TOP", "866kohm", "RC0603FR-07866KL", OVLO_DIVIDER),
+    ("UVLO_TOP", "499kohm", "RC0603FR-07499KL", UVLO_DIVIDER),
+]:
+    Resistor(name=label, value=upper, package="0603", mpn=mpn,
+             manufacturer="YAGEO", P1=V_INPUT_FUSED_12V_TEST, P2=node)
+for label, node in [("OVLO_BOTTOM", OVLO_DIVIDER), ("UVLO_BOTTOM", UVLO_DIVIDER)]:
+    Resistor(name=label, value="100kohm", package="0603", mpn="RC0603FR-07100KL",
+             manufacturer="YAGEO", P1=node, P2=GND)
+Resistor(name="EN_FAIL_LOW", value="4.7kohm", package="0603", mpn="RC0603FR-074K7L",
+         manufacturer="YAGEO", P1=EN_DEFAULT_OFF, P2=GND)
+Resistor(name="SETI_109MA_DRAFT", value="13.7kohm", package="0603", mpn="RC0603FR-0713K7L",
+         manufacturer="YAGEO", P1=SETI_LIMIT, P2=GND)
+Resistor(name="LATCH_ON_OVERCURRENT", value="150kohm", package="0603", mpn="RC0603FR-07150KL",
+         manufacturer="YAGEO", P1=CLMODE_LATCH, P2=GND)
+for label, node in [("FLAG_STATUS_PULLUP", FLAG_OPEN_DRAIN), ("UVOV_STATUS_PULLUP", UVOV_OPEN_DRAIN)]:
+    Resistor(name=label, value="10kohm", package="0603", mpn="RC0603FR-0710KL",
+             manufacturer="YAGEO", P1=V_LOGIC_3V3_TEST, P2=node)
+Capacitor(name="INPUT_LOCAL_0P47UF", value="0.47uF", voltage="50V", dielectric="X7R",
+          package="0603", mpn="CGA3E3X7R1H474K080AE", manufacturer="TDK",
+          P1=V_INPUT_FUSED_12V_TEST, P2=GND)
+Capacitor(name="OUTPUT_LOCAL_4P7UF", value="4.7uF", voltage="50V", dielectric="X7R",
+          package="1206", mpn="C3216X7R1H475K160AC", manufacturer="TDK",
+          P1=V_OUTPUT_12V_TEST_NOT_FIELD, P2=GND)
+Board(name="max17608-12v-branch-DRAFT-not-field", layout_path="review-branch", layers=6)

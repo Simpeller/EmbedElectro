@@ -2,17 +2,21 @@
   "version": 2,
   "source": "zener-evaluation",
   "sourceFile": "/Users/simpeller/EmbedrProjects/controller/pcb/main.zen",
-  "generatedAt": "2026-10-26T13:14:15.534Z",
+  "generatedAt": "2026-11-08T18:38:55.236Z",
   "displayCurrency": "USD",
   "buildQty": 1,
   "items": [
     {
-      "quantity": 1,
+      "quantity": 3,
       "references": [
-        "C1"
+        "C1",
+        "C74",
+        "C76"
       ],
       "zenerPaths": [
-        "main.zen:<root>.3V3_BUCK_INPUT.C"
+        "main.zen:<root>.3V3_BUCK_INPUT.C",
+        "main.zen:<root>.RS485_ISO_RAW_BULK.C",
+        "main.zen:<root>.RS485_LOGIC_BULK.C"
       ],
       "populate": true,
       "value": "10uF 10V X5R",
@@ -87,7 +91,7 @@
       "itemKey": "51f5d6786387c8ce20273c9d"
     },
     {
-      "quantity": 26,
+      "quantity": 48,
       "references": [
         "C5",
         "C6",
@@ -101,20 +105,42 @@
         "C31",
         "C32",
         "C33",
-        "C36",
-        "C37",
+        "C35",
         "C38",
-        "C39",
         "C40",
-        "C41",
-        "C42",
-        "C46",
-        "C49",
-        "C52",
+        "C43",
+        "C45",
+        "C48",
+        "C50",
+        "C53",
+        "C54",
         "C55",
         "C56",
-        "C63",
-        "C65"
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C64",
+        "C67",
+        "C70",
+        "C73",
+        "C75",
+        "C77",
+        "C81",
+        "C86",
+        "C87",
+        "C88",
+        "C89",
+        "C90",
+        "C92",
+        "C94",
+        "C95",
+        "C97",
+        "C99",
+        "C101",
+        "C105",
+        "C109",
+        "C113"
       ],
       "zenerPaths": [
         "main.zen:<root>.ADC_AVDD_BYPASS.C",
@@ -129,6 +155,14 @@
         "main.zen:<root>.CM4_TO_MCU_UART_CM4_BYPASS.C",
         "main.zen:<root>.CM4_TO_MCU_UART_MCU_BYPASS.C",
         "main.zen:<root>.ETH_PHY_CT_BYPASS.C",
+        "main.zen:<root>.ILLUM_1_MON_BYPASS.C",
+        "main.zen:<root>.ILLUM_1_V5_LOCAL.C",
+        "main.zen:<root>.ILLUM_2_MON_BYPASS.C",
+        "main.zen:<root>.ILLUM_2_V5_LOCAL.C",
+        "main.zen:<root>.ILLUM_3_MON_BYPASS.C",
+        "main.zen:<root>.ILLUM_3_V5_LOCAL.C",
+        "main.zen:<root>.ILLUM_4_MON_BYPASS.C",
+        "main.zen:<root>.ILLUM_4_V5_LOCAL.C",
         "main.zen:<root>.MCU_NRST_FILTER.C",
         "main.zen:<root>.MCU_TO_CM4_UART_CM4_BYPASS.C",
         "main.zen:<root>.MCU_TO_CM4_UART_MCU_BYPASS.C",
@@ -140,9 +174,23 @@
         "main.zen:<root>.OPT_PD_2_VDD.C",
         "main.zen:<root>.OPT_PD_3_VDD.C",
         "main.zen:<root>.OPT_PD_4_VDD.C",
-        "main.zen:<root>.RS485_LOCAL_BYPASS.C",
+        "main.zen:<root>.RS485_ISO_VDD_HF.C",
+        "main.zen:<root>.RS485_LOGIC_HF.C",
+        "main.zen:<root>.SERVO_PWM_BUFFER_BYPASS.C",
+        "main.zen:<root>.UPDATE_BOOT_TRANSLATOR_A_BYPASS.C",
+        "main.zen:<root>.UPDATE_BOOT_TRANSLATOR_B_BYPASS.C",
+        "main.zen:<root>.UPDATE_MUX_LOCAL_BYPASS.C",
+        "main.zen:<root>.UPDATE_RESET_TRANSLATOR_A_BYPASS.C",
+        "main.zen:<root>.UPDATE_RESET_TRANSLATOR_B_BYPASS.C",
         "main.zen:<root>.VDDA_HF.C",
-        "main.zen:<root>.VREF_HF.C"
+        "main.zen:<root>.VREF_HF.C",
+        "main.zen:<root>.WET_PH_ADC_DIFF_FILTER.C",
+        "main.zen:<root>.WET_PH_AFE_VDD_HF.C",
+        "main.zen:<root>.WET_ZCOND_AVDD_HF.C",
+        "main.zen:<root>.WET_ZCOND_DVDD_HF.C",
+        "main.zen:<root>.WET_ZCOND_IOVDD_HF.C",
+        "main.zen:<root>.WET_ZCOND_VBIAS0.C",
+        "main.zen:<root>.WET_ZCOND_VZERO0.C"
       ],
       "populate": true,
       "value": "100nF 16V X7R",
@@ -163,13 +211,29 @@
       "itemKey": "779a893802febecb645c5af3"
     },
     {
-      "quantity": 2,
+      "quantity": 10,
       "references": [
         "C10",
-        "C57"
+        "C34",
+        "C36",
+        "C39",
+        "C41",
+        "C44",
+        "C46",
+        "C49",
+        "C51",
+        "C78"
       ],
       "zenerPaths": [
         "main.zen:<root>.BOARD_TEMP_LOCAL_BYPASS.C",
+        "main.zen:<root>.ILLUM_1_MON_ADC_FILTER.C",
+        "main.zen:<root>.ILLUM_1_OUT_EMI.C",
+        "main.zen:<root>.ILLUM_2_MON_ADC_FILTER.C",
+        "main.zen:<root>.ILLUM_2_OUT_EMI.C",
+        "main.zen:<root>.ILLUM_3_MON_ADC_FILTER.C",
+        "main.zen:<root>.ILLUM_3_OUT_EMI.C",
+        "main.zen:<root>.ILLUM_4_MON_ADC_FILTER.C",
+        "main.zen:<root>.ILLUM_4_OUT_EMI.C",
         "main.zen:<root>.RTD_DIFFERENTIAL_FILTER.C"
       ],
       "populate": true,
@@ -191,26 +255,44 @@
       "itemKey": "93e4e46a162911200f1018e9"
     },
     {
-      "quantity": 8,
+      "quantity": 17,
       "references": [
         "C11",
         "C26",
         "C27",
-        "C43",
-        "C58",
-        "C59",
-        "C62",
-        "C64"
+        "C37",
+        "C42",
+        "C47",
+        "C52",
+        "C61",
+        "C82",
+        "C83",
+        "C91",
+        "C93",
+        "C98",
+        "C100",
+        "C106",
+        "C107",
+        "C108"
       ],
       "zenerPaths": [
         "main.zen:<root>.BUCK_BIAS.C",
         "main.zen:<root>.CAMERA_SWITCH_IN.C",
         "main.zen:<root>.CAMERA_SWITCH_OUT.C",
+        "main.zen:<root>.ILLUM_1_V5_BULK.C",
+        "main.zen:<root>.ILLUM_2_V5_BULK.C",
+        "main.zen:<root>.ILLUM_3_V5_BULK.C",
+        "main.zen:<root>.ILLUM_4_V5_BULK.C",
         "main.zen:<root>.OPT_BIAS_DECOUPLE.C",
         "main.zen:<root>.SPEC_IN_BYPASS.C",
         "main.zen:<root>.SPEC_OUT_BYPASS.C",
         "main.zen:<root>.VDDA_BULK.C",
-        "main.zen:<root>.VREF_BULK.C"
+        "main.zen:<root>.VREF_BULK.C",
+        "main.zen:<root>.WET_PH_AFE_VDD_MID.C",
+        "main.zen:<root>.WET_ZCOND_AVDD_REG.C",
+        "main.zen:<root>.WET_ZCOND_MID_BYPASS.C",
+        "main.zen:<root>.WET_ZCOND_SENSE_M_DC_BLOCK.C",
+        "main.zen:<root>.WET_ZCOND_SENSE_P_DC_BLOCK.C"
       ],
       "populate": true,
       "value": "1uF 10V X5R",
@@ -261,7 +343,7 @@
       "references": [
         "C13",
         "C14",
-        "C60"
+        "C84"
       ],
       "zenerPaths": [
         "main.zen:<root>.BUCK_INPUT_0.C",
@@ -379,40 +461,12 @@
       "itemKey": "0a0befa8e33b03adbb8bc07e"
     },
     {
-      "quantity": 2,
-      "references": [
-        "C34",
-        "C35"
-      ],
-      "zenerPaths": [
-        "main.zen:<root>.ILLUM_1_VIN.C",
-        "main.zen:<root>.ILLUM_2_VIN.C"
-      ],
-      "populate": true,
-      "value": "10uF 63V X7R",
-      "package": "1210",
-      "mount": "",
-      "manufacturer": "Murata",
-      "mpn": "GRM32ER71J106KA12L",
-      "matcher": "",
-      "supplier": "",
-      "supplierPartNumber": "",
-      "sourceUrl": "",
-      "lifecycle": "",
-      "qualifications": [],
-      "alternatives": [],
-      "description": "10uF 63V X7R",
-      "datasheet": "",
-      "configuration": "Configured",
-      "itemKey": "52e882244da7147e5264493c"
-    },
-    {
       "quantity": 4,
       "references": [
-        "C44",
-        "C47",
-        "C50",
-        "C53"
+        "C62",
+        "C65",
+        "C68",
+        "C71"
       ],
       "zenerPaths": [
         "main.zen:<root>.OPT_PD_1_ADC_SHUNT.C",
@@ -441,10 +495,10 @@
     {
       "quantity": 4,
       "references": [
-        "C45",
-        "C48",
-        "C51",
-        "C54"
+        "C63",
+        "C66",
+        "C69",
+        "C72"
       ],
       "zenerPaths": [
         "main.zen:<root>.OPT_PD_1_COMP.C",
@@ -471,12 +525,20 @@
       "itemKey": "8382f0bc5fd4dfeab2c00c9b"
     },
     {
-      "quantity": 1,
+      "quantity": 5,
       "references": [
-        "C61"
+        "C79",
+        "C80",
+        "C85",
+        "C103",
+        "C104"
       ],
       "zenerPaths": [
-        "main.zen:<root>.SSR_ISO_OUTPUT.C"
+        "main.zen:<root>.SERVO_EFUSE_INPUT.C",
+        "main.zen:<root>.SERVO_EFUSE_OUTPUT.C",
+        "main.zen:<root>.SSR_ISO_OUTPUT.C",
+        "main.zen:<root>.WET_ZCOND_FORCE_M_DC_BLOCK.C",
+        "main.zen:<root>.WET_ZCOND_FORCE_P_DC_BLOCK.C"
       ],
       "populate": true,
       "value": "10uF 25V X7R",
@@ -497,29 +559,101 @@
       "itemKey": "99cabd838ae10a7509329fff"
     },
     {
-      "quantity": 11,
+      "quantity": 1,
+      "references": [
+        "C96"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.WET_PH_AFE_VDD_BULK.C"
+      ],
+      "populate": true,
+      "value": "10uF 10V X5R",
+      "package": "0805",
+      "mount": "",
+      "manufacturer": "Murata",
+      "mpn": "GRM21BR61A106KE19L",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "10uF 10V X5R",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "c615e70269f8a5f10e384901"
+    },
+    {
+      "quantity": 3,
+      "references": [
+        "C102",
+        "C110",
+        "C112"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.WET_ZCOND_DVDD_REG.C",
+        "main.zen:<root>.WET_ZCOND_VBIAS_CAP.C",
+        "main.zen:<root>.WET_ZCOND_VREF2V5.C"
+      ],
+      "populate": true,
+      "value": "470nF 10V X7R",
+      "package": "0603",
+      "mount": "",
+      "manufacturer": "Murata",
+      "mpn": "GRM188R71C474MA88D",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "470nF 10V X7R",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "18554c63905c9e542193665e.ce43df28"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "C111"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.WET_ZCOND_VREF1V82.C"
+      ],
+      "populate": true,
+      "value": "4.7uF 10V X5R",
+      "package": "0805",
+      "mount": "",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0805MKX5R6BB475",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "4.7uF 10V X5R",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "98a9116a7150898782a8d25b"
+    },
+    {
+      "quantity": 6,
       "references": [
         "D1",
         "D2",
-        "D3",
-        "D4",
         "D5",
-        "D6",
-        "D7",
-        "D8",
+        "D12",
         "D13",
-        "D14",
-        "D15"
+        "D14"
       ],
       "zenerPaths": [
-        "main.zen:<root>.AUX_D2_ESD.D",
-        "main.zen:<root>.AUX_D3_ESD.D",
-        "main.zen:<root>.AUX_D4_ESD.D",
-        "main.zen:<root>.AUX_D5_ESD.D",
-        "main.zen:<root>.AUX_D6_ESD.D",
-        "main.zen:<root>.AUX_D7_ESD.D",
         "main.zen:<root>.CAMERA_ENABLE_ESD.D",
         "main.zen:<root>.CAMERA_TRIGGER_ESD.D",
+        "main.zen:<root>.LEVEL_CONTACT_ESD.D",
         "main.zen:<root>.SPEC_INT_ESD.D",
         "main.zen:<root>.SPEC_SCL_ESD.D",
         "main.zen:<root>.SPEC_SDA_ESD.D"
@@ -543,21 +677,19 @@
       "itemKey": "37882b1b81b2e9b6f689f60d"
     },
     {
-      "quantity": 2,
+      "quantity": 1,
       "references": [
-        "D9",
-        "D10"
+        "D3"
       ],
       "zenerPaths": [
-        "main.zen:<root>.ILLUM_1_DIODE",
-        "main.zen:<root>.ILLUM_2_DIODE"
+        "main.zen:<root>.CAN_FIELD_ESD"
       ],
       "populate": true,
       "value": "",
-      "package": "D_SMA",
+      "package": "SOT-23-9.0.3",
       "mount": "",
-      "manufacturer": "Diodes Incorporated",
-      "mpn": "B160-13-F",
+      "manufacturer": "Texas Instruments",
+      "mpn": "ESD2CAN24DBZRQ1",
       "matcher": "",
       "supplier": "",
       "supplierPartNumber": "",
@@ -566,24 +698,24 @@
       "qualifications": [],
       "alternatives": [],
       "description": "",
-      "datasheet": "https://www.diodes.com/assets/Datasheets/B120_B-B160_B.pdf",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf",
       "configuration": "Configured",
-      "itemKey": "b38cc34ae0f67bd0da9b15c1"
+      "itemKey": "09eab84c7041f9bcd53b280b"
     },
     {
       "quantity": 1,
       "references": [
-        "D11"
+        "D4"
       ],
       "zenerPaths": [
         "main.zen:<root>.INPUT_TVS.D"
       ],
       "populate": true,
-      "value": "33V TVS Diode 600W",
+      "value": "18V TVS Diode 600W",
       "package": "DO-214AA",
       "mount": "",
       "manufacturer": "Littelfuse",
-      "mpn": "SMBJ33A",
+      "mpn": "SMBJ18A",
       "matcher": "",
       "supplier": "",
       "supplierPartNumber": "",
@@ -591,15 +723,55 @@
       "lifecycle": "",
       "qualifications": [],
       "alternatives": [],
-      "description": "33V TVS Diode 600W",
+      "description": "18V TVS Diode 600W",
       "datasheet": "",
       "configuration": "Configured",
       "itemKey": "6cefcc92dddd6575cc9cd8c2"
     },
     {
+      "quantity": 8,
+      "references": [
+        "D6",
+        "D7",
+        "D8",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.PUMP_1_AUX_12V_TVS.D",
+        "main.zen:<root>.PUMP_2_AUX_12V_TVS.D",
+        "main.zen:<root>.PUMP_3_AUX_12V_TVS.D",
+        "main.zen:<root>.SSR_1_FIELD_TVS.D",
+        "main.zen:<root>.SSR_2_FIELD_TVS.D",
+        "main.zen:<root>.SSR_3_FIELD_TVS.D",
+        "main.zen:<root>.SSR_4_FIELD_TVS.D",
+        "main.zen:<root>.SSR_5_FIELD_TVS.D"
+      ],
+      "populate": true,
+      "value": "15V TVS Diode 600W",
+      "package": "DO-214AA",
+      "mount": "",
+      "manufacturer": "Littelfuse",
+      "mpn": "SMBJ15CA",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "15V TVS Diode 600W",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "003495ddc4ee8f60507d7d04"
+    },
+    {
       "quantity": 1,
       "references": [
-        "D12"
+        "D9"
       ],
       "zenerPaths": [
         "main.zen:<root>.REVERSE_POLARITY_DIODE"
@@ -623,25 +795,19 @@
       "itemKey": "eb34289a14208d0901463994"
     },
     {
-      "quantity": 4,
+      "quantity": 1,
       "references": [
-        "D16",
-        "D17",
-        "D18",
-        "D19"
+        "D10"
       ],
       "zenerPaths": [
-        "main.zen:<root>.SSR_1_FIELD_TVS.D",
-        "main.zen:<root>.SSR_2_FIELD_TVS.D",
-        "main.zen:<root>.SSR_3_FIELD_TVS.D",
-        "main.zen:<root>.SSR_4_FIELD_TVS.D"
+        "main.zen:<root>.RS485_FIELD_TVS"
       ],
       "populate": true,
-      "value": "15V TVS Diode 600W",
-      "package": "DO-214AA",
+      "value": "",
+      "package": "SOT-23-9.0.3",
       "mount": "",
       "manufacturer": "Littelfuse",
-      "mpn": "SMBJ15CA",
+      "mpn": "SM712-02HTG",
       "matcher": "",
       "supplier": "",
       "supplierPartNumber": "",
@@ -649,10 +815,94 @@
       "lifecycle": "",
       "qualifications": [],
       "alternatives": [],
-      "description": "15V TVS Diode 600W",
+      "description": "",
+      "datasheet": "https://www.littelfuse.com/assetdocs/tvs-diode-array-spa-sm712-datasheet?assetguid=8313a28c-8802-4d47-a2a7-e30b5b1f67d8",
+      "configuration": "Configured",
+      "itemKey": "d8686f6d536c68f6af917da0"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "D11"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.SERVO_PWM_FIELD_ESD.D"
+      ],
+      "populate": true,
+      "value": "5V TVS Diode 150W",
+      "package": "SOD-882",
+      "mount": "",
+      "manufacturer": "Nexperia",
+      "mpn": "PESD5V0S1UL",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "5V TVS Diode 150W",
       "datasheet": "",
       "configuration": "Configured",
-      "itemKey": "003495ddc4ee8f60507d7d04"
+      "itemKey": "565a6df081b968c345065ad6"
+    },
+    {
+      "quantity": 4,
+      "references": [
+        "D20",
+        "D21",
+        "D22",
+        "D23"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.WET_ZCOND_FORCE_M_ESD.D",
+        "main.zen:<root>.WET_ZCOND_FORCE_P_ESD.D",
+        "main.zen:<root>.WET_ZCOND_SENSE_M_ESD.D",
+        "main.zen:<root>.WET_ZCOND_SENSE_P_ESD.D"
+      ],
+      "populate": true,
+      "value": "3.3V TVS Diode",
+      "package": "SOD-882",
+      "mount": "",
+      "manufacturer": "Nexperia",
+      "mpn": "PESD3V3S1BL",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "3.3V TVS Diode",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "e1ca4affe6bb40f70b9be8ab"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "D24"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.ZZ_MCU_ALIVE.LED"
+      ],
+      "populate": true,
+      "value": "LED GREEN",
+      "package": "0603",
+      "mount": "",
+      "manufacturer": "Lite-On",
+      "mpn": "LTST-C191KGKT",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "LED GREEN",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "2e42d8b2af335ae4ac6c5c6e"
     },
     {
       "quantity": 1,
@@ -681,12 +931,14 @@
       "itemKey": "2aa87aca060a32ca2d045ba5"
     },
     {
-      "quantity": 1,
+      "quantity": 2,
       "references": [
-        "FB1"
+        "FB1",
+        "FB2"
       ],
       "zenerPaths": [
-        "main.zen:<root>.ANALOG_SUPPLY_FILTER.FB"
+        "main.zen:<root>.ANALOG_SUPPLY_FILTER.FB",
+        "main.zen:<root>.RS485_ISO_POWER_EMI.FB"
       ],
       "populate": true,
       "value": "600 500mA 100MHz",
@@ -707,30 +959,94 @@
       "itemKey": "92d01bf523926b813529e003"
     },
     {
-      "quantity": 10,
+      "quantity": 6,
       "references": [
         "J1",
         "J2",
         "J3",
         "J4",
         "J5",
-        "J6",
-        "J8",
-        "J24",
-        "J25",
-        "J26"
+        "J6"
       ],
       "zenerPaths": [
-        "main.zen:<root>.AUX_D2_TERMINAL.J_TERMINAL",
-        "main.zen:<root>.AUX_D3_TERMINAL.J_TERMINAL",
-        "main.zen:<root>.AUX_D4_TERMINAL.J_TERMINAL",
-        "main.zen:<root>.AUX_D5_TERMINAL.J_TERMINAL",
-        "main.zen:<root>.AUX_D6_TERMINAL.J_TERMINAL",
-        "main.zen:<root>.AUX_D7_TERMINAL.J_TERMINAL",
+        "main.zen:<root>.AUX_D2_GH6_INACTIVE",
+        "main.zen:<root>.AUX_D3_GH6_INACTIVE",
+        "main.zen:<root>.AUX_D4_GH6_INACTIVE",
+        "main.zen:<root>.AUX_D5_GH6_INACTIVE",
+        "main.zen:<root>.AUX_D6_GH6_INACTIVE",
+        "main.zen:<root>.AUX_D7_GH6_INACTIVE"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical",
+      "mount": "",
+      "manufacturer": "JST",
+      "mpn": "BM06B-GHS-TBT(LF)(SN)",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf",
+      "configuration": "Configured",
+      "itemKey": "85b59a1e81b29c4ae0613992"
+    },
+    {
+      "quantity": 6,
+      "references": [
+        "J7",
+        "J17",
+        "J19",
+        "J21",
+        "J23",
+        "J28"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.CAN_END_TERMINATION.PH",
+        "main.zen:<root>.OPT_PD_1_GAIN_JUMPER.PH",
+        "main.zen:<root>.OPT_PD_2_GAIN_JUMPER.PH",
+        "main.zen:<root>.OPT_PD_3_GAIN_JUMPER.PH",
+        "main.zen:<root>.OPT_PD_4_GAIN_JUMPER.PH",
+        "main.zen:<root>.RS485_END_TERMINATION.PH"
+      ],
+      "populate": true,
+      "value": "2.54mm 2 x 1 THT Vertical Male",
+      "package": "PinHeader_1x02_P2.54mm_Vertical",
+      "mount": "tht",
+      "manufacturer": "Amphenol ICC",
+      "mpn": "10129378-902002BLF",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "2.54mm 2 x 1 THT Vertical Male",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "15abe5b1b445d2370f33e120"
+    },
+    {
+      "quantity": 6,
+      "references": [
+        "J8",
+        "J14",
+        "J24",
+        "J25",
+        "J26",
+        "J27"
+      ],
+      "zenerPaths": [
         "main.zen:<root>.CAN_H_L_GND.J_TERMINAL",
-        "main.zen:<root>.PUMP_1_SSR_CONTROL.J_TERMINAL",
-        "main.zen:<root>.PUMP_2_SSR_CONTROL.J_TERMINAL",
-        "main.zen:<root>.RS485_A_B_GND.J_TERMINAL"
+        "main.zen:<root>.LEVEL_CONTACT_TERMINAL.J_TERMINAL",
+        "main.zen:<root>.PUMP_1_SSR_COMMAND.J_TERMINAL",
+        "main.zen:<root>.PUMP_2_SSR_COMMAND.J_TERMINAL",
+        "main.zen:<root>.PUMP_3_SSR_COMMAND.J_TERMINAL",
+        "main.zen:<root>.RS485_A_B_ISO_RETURN.J_TERMINAL"
       ],
       "populate": true,
       "value": "",
@@ -749,34 +1065,6 @@
       "datasheet": "https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-15-3-508-1715734",
       "configuration": "Configured",
       "itemKey": "737962cbfecbdd25e6e05a8f"
-    },
-    {
-      "quantity": 2,
-      "references": [
-        "J7",
-        "J27"
-      ],
-      "zenerPaths": [
-        "main.zen:<root>.CAN_END_TERMINATION.PH",
-        "main.zen:<root>.RS485_END_TERMINATION.PH"
-      ],
-      "populate": true,
-      "value": "2.54mm 2 x 1 THT Vertical Male",
-      "package": "PinHeader_1x02_P2.54mm_Vertical",
-      "mount": "tht",
-      "manufacturer": "",
-      "mpn": "",
-      "matcher": "",
-      "supplier": "",
-      "supplierPartNumber": "",
-      "sourceUrl": "",
-      "lifecycle": "",
-      "qualifications": [],
-      "alternatives": [],
-      "description": "2.54mm 2 x 1 THT Vertical Male",
-      "datasheet": "",
-      "configuration": "Needs part details",
-      "itemKey": "15abe5b1b445d2370f33e120"
     },
     {
       "quantity": 1,
@@ -857,28 +1145,24 @@
       "itemKey": "655cd0650f2d63ccd37192e8"
     },
     {
-      "quantity": 11,
+      "quantity": 9,
       "references": [
         "J12",
-        "J13",
-        "J14",
         "J16",
         "J18",
         "J20",
         "J22",
-        "J28",
         "J29",
-        "J31",
-        "J32"
+        "J32",
+        "J35",
+        "J36"
       ],
       "zenerPaths": [
-        "main.zen:<root>.FIELD_24V_IN",
-        "main.zen:<root>.ILLUM_1_LED_CABLE",
-        "main.zen:<root>.ILLUM_2_LED_CABLE",
-        "main.zen:<root>.OPT_PD_1_DETECTOR",
-        "main.zen:<root>.OPT_PD_2_DETECTOR",
-        "main.zen:<root>.OPT_PD_3_DETECTOR",
-        "main.zen:<root>.OPT_PD_4_DETECTOR",
+        "main.zen:<root>.FIELD_12V_IN",
+        "main.zen:<root>.OPT_PD_1_FIELD",
+        "main.zen:<root>.OPT_PD_2_FIELD",
+        "main.zen:<root>.OPT_PD_3_FIELD",
+        "main.zen:<root>.OPT_PD_4_FIELD",
         "main.zen:<root>.RTD_2WIRE_PROBE",
         "main.zen:<root>.SPEC_INTERRUPT_HARNESS",
         "main.zen:<root>.VALVE_1_SSR_CONTROL",
@@ -905,17 +1189,43 @@
     {
       "quantity": 1,
       "references": [
+        "J13"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.FOUR_EMITTER_HEAD"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal",
+      "mount": "",
+      "manufacturer": "Molex",
+      "mpn": "43045-0800",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450800_sd.pdf",
+      "configuration": "Configured",
+      "itemKey": "97c4bb371720d8b4fb71dc61"
+    },
+    {
+      "quantity": 1,
+      "references": [
         "J15"
       ],
       "zenerPaths": [
-        "main.zen:<root>.MCU_SWD_SERVICE.PH"
+        "main.zen:<root>.MCU_SWD_SERVICE"
       ],
       "populate": true,
-      "value": "2.54mm 6 x 1 THT Vertical Male",
-      "package": "PinHeader_1x06_P2.54mm_Vertical",
-      "mount": "tht",
-      "manufacturer": "",
-      "mpn": "",
+      "value": "",
+      "package": "Samtec_FTSH-105-01-L-DV-K_2x05_P1.27mm_Vertical",
+      "mount": "",
+      "manufacturer": "Samtec",
+      "mpn": "FTSH-105-01-L-DV-K",
       "matcher": "",
       "supplier": "",
       "supplierPartNumber": "",
@@ -923,47 +1233,67 @@
       "lifecycle": "",
       "qualifications": [],
       "alternatives": [],
-      "description": "2.54mm 6 x 1 THT Vertical Male",
-      "datasheet": "",
-      "configuration": "Needs part details",
-      "itemKey": "a3c3c1121074ff5974ce1f47"
-    },
-    {
-      "quantity": 4,
-      "references": [
-        "J17",
-        "J19",
-        "J21",
-        "J23"
-      ],
-      "zenerPaths": [
-        "main.zen:<root>.OPT_PD_1_GAIN_JUMPER.PH",
-        "main.zen:<root>.OPT_PD_2_GAIN_JUMPER.PH",
-        "main.zen:<root>.OPT_PD_3_GAIN_JUMPER.PH",
-        "main.zen:<root>.OPT_PD_4_GAIN_JUMPER.PH"
-      ],
-      "populate": true,
-      "value": "2.54mm 2 x 1 THT Vertical Male",
-      "package": "PinHeader_1x02_P2.54mm_Vertical",
-      "mount": "tht",
-      "manufacturer": "Amphenol ICC",
-      "mpn": "67997-102HLF",
-      "matcher": "",
-      "supplier": "",
-      "supplierPartNumber": "",
-      "sourceUrl": "",
-      "lifecycle": "",
-      "qualifications": [],
-      "alternatives": [],
-      "description": "2.54mm 2 x 1 THT Vertical Male",
-      "datasheet": "",
+      "description": "",
+      "datasheet": "https://www.samtec.com/products/ftsh-105-01-l-dv-k",
       "configuration": "Configured",
-      "itemKey": "c201028b64a7e1368cc83ab4"
+      "itemKey": "a3c3c1121074ff5974ce1f47"
     },
     {
       "quantity": 1,
       "references": [
         "J30"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.SERVO_12V_PWM_3WIRE"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal",
+      "mount": "",
+      "manufacturer": "Phoenix Contact",
+      "mpn": "1711738",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-3-3-508-1711738",
+      "configuration": "Configured",
+      "itemKey": "1f81c8874ef58dff577befc4"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "J31"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.SERVO_12V_SUPPLY_IN"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal",
+      "mount": "",
+      "manufacturer": "Phoenix Contact",
+      "mpn": "1711725",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-3-2-508-1711725",
+      "configuration": "Configured",
+      "itemKey": "e997c53332191ddf109356e0"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "J33"
       ],
       "zenerPaths": [
         "main.zen:<root>.SPEC_STEMMA_QT"
@@ -985,6 +1315,84 @@
       "datasheet": "https://www.jst-mfg.com/product/detail_e.php?series=231",
       "configuration": "Configured",
       "itemKey": "3e230e7f72ed485a3a8f43be"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "J34"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.UPDATE_PH6_SERVICE"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical",
+      "mount": "",
+      "manufacturer": "JST",
+      "mpn": "B6B-PH-K-S(LF)(SN)",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf",
+      "configuration": "Configured",
+      "itemKey": "2b0fbd05137db8bf0b931777"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "J37"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.WET_PH_ELECTRODE_BNC.AMPHENOL_031_5431_1010"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "BNC right-angle PCB jack, rear-mount bulkhead, 1/2-28 UNEF, through-hole",
+      "mount": "",
+      "manufacturer": "Amphenol RF",
+      "mpn": "031-5431-1010",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "Amphenol RF 031-5431-1010 isolated-shell 50 ohm BNC right-angle PCB jack, rear-mount bulkhead, through-hole",
+      "datasheet": "https://www.mouser.com/datasheet/3/59/1/C031-5431-1010.pdf",
+      "configuration": "Configured",
+      "itemKey": "0f08c77649b90efd6e6cf8d2"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "J38"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.WET_ZCOND_FOUR_ELECTRODES"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",
+      "mount": "",
+      "manufacturer": "Phoenix Contact",
+      "mpn": "1715747",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-15-4-508-1715747",
+      "configuration": "Configured",
+      "itemKey": "b60539f186a15886223c5c16"
     },
     {
       "quantity": 1,
@@ -1013,46 +1421,20 @@
       "itemKey": "41ff521a2c63c3495f5a3f73"
     },
     {
-      "quantity": 2,
-      "references": [
-        "L2",
-        "L3"
-      ],
-      "zenerPaths": [
-        "main.zen:<root>.ILLUM_1_L",
-        "main.zen:<root>.ILLUM_2_L"
-      ],
-      "populate": true,
-      "value": "",
-      "package": "L_Bourns_SRN6045TA",
-      "mount": "",
-      "manufacturer": "Bourns",
-      "mpn": "SRN6045TA-680M",
-      "matcher": "",
-      "supplier": "",
-      "supplierPartNumber": "",
-      "sourceUrl": "",
-      "lifecycle": "",
-      "qualifications": [],
-      "alternatives": [],
-      "description": "",
-      "datasheet": "https://www.bourns.com/docs/Product-Datasheets/SRN6045TA.pdf",
-      "configuration": "Configured",
-      "itemKey": "5ad12d180b73667ddc773d94"
-    },
-    {
-      "quantity": 4,
+      "quantity": 5,
       "references": [
         "Q1",
         "Q2",
         "Q3",
-        "Q4"
+        "Q4",
+        "Q5"
       ],
       "zenerPaths": [
         "main.zen:<root>.SSR_1_HIGHSIDE_PFET",
         "main.zen:<root>.SSR_2_HIGHSIDE_PFET",
         "main.zen:<root>.SSR_3_HIGHSIDE_PFET",
-        "main.zen:<root>.SSR_4_HIGHSIDE_PFET"
+        "main.zen:<root>.SSR_4_HIGHSIDE_PFET",
+        "main.zen:<root>.SSR_5_HIGHSIDE_PFET"
       ],
       "populate": true,
       "value": "",
@@ -1075,7 +1457,7 @@
     {
       "quantity": 1,
       "references": [
-        "Q5"
+        "Q6"
       ],
       "zenerPaths": [
         "main.zen:<root>.SSR_LED_RAIL_SWITCH"
@@ -1101,7 +1483,7 @@
     {
       "quantity": 1,
       "references": [
-        "Q6"
+        "Q7"
       ],
       "zenerPaths": [
         "main.zen:<root>.SSR_MASTER_PERMISSION_NMOS"
@@ -1125,12 +1507,16 @@
       "itemKey": "487a5b649df1f03f792400c8.bada7afb"
     },
     {
-      "quantity": 1,
+      "quantity": 3,
       "references": [
-        "Q7"
+        "Q8",
+        "Q9",
+        "Q10"
       ],
       "zenerPaths": [
-        "main.zen:<root>.SSR_MASTER_POWER_GOOD_NMOS.Q_2N7002"
+        "main.zen:<root>.SSR_MASTER_POWER_GOOD_NMOS.Q_2N7002",
+        "main.zen:<root>.UPDATE_CM4_RESET_OPEN_DRAIN.Q_2N7002",
+        "main.zen:<root>.UPDATE_SERVICE_ID_INVERT.Q_2N7002"
       ],
       "populate": true,
       "value": "",
@@ -1203,44 +1589,70 @@
       "itemKey": "ccaa341a396be05f76b219ef"
     },
     {
-      "quantity": 17,
+      "quantity": 30,
       "references": [
         "R3",
         "R4",
-        "R5",
         "R8",
-        "R11",
+        "R10",
         "R14",
-        "R17",
-        "R20",
-        "R26",
+        "R23",
         "R28",
-        "R32",
-        "R46",
-        "R49",
-        "R63",
+        "R33",
+        "R38",
+        "R41",
+        "R45",
+        "R48",
         "R65",
-        "R69",
-        "R71"
+        "R67",
+        "R73",
+        "R74",
+        "R77",
+        "R79",
+        "R81",
+        "R86",
+        "R91",
+        "R96",
+        "R101",
+        "R106",
+        "R118",
+        "R121",
+        "R124",
+        "R125",
+        "R126",
+        "R128"
       ],
       "zenerPaths": [
         "main.zen:<root>.3V3_BUCK_PGOOD_PULLUP.R",
         "main.zen:<root>.ADC_CS_IDLE.R",
-        "main.zen:<root>.AUX_D2_DEFAULT_LOW.R",
-        "main.zen:<root>.AUX_D3_DEFAULT_LOW.R",
-        "main.zen:<root>.AUX_D4_DEFAULT_LOW.R",
-        "main.zen:<root>.AUX_D5_DEFAULT_LOW.R",
-        "main.zen:<root>.AUX_D6_DEFAULT_LOW.R",
-        "main.zen:<root>.AUX_D7_DEFAULT_LOW.R",
         "main.zen:<root>.BUCK_PGOOD_PULLUP.R",
         "main.zen:<root>.CAMERA_FAULT_PULLUP.R",
         "main.zen:<root>.CAN_TX_DEFAULT_RECESSIVE.R",
+        "main.zen:<root>.ILLUM_1_MON_TOP.R",
+        "main.zen:<root>.ILLUM_2_MON_TOP.R",
+        "main.zen:<root>.ILLUM_3_MON_TOP.R",
+        "main.zen:<root>.ILLUM_4_MON_TOP.R",
+        "main.zen:<root>.LEVEL_DEFAULT_LOW.R",
         "main.zen:<root>.MCU_NRST_PULLUP.R",
         "main.zen:<root>.OPT_BIAS_BOTTOM.R",
         "main.zen:<root>.RS485_DEFAULT_LISTEN.R",
         "main.zen:<root>.RS485_TX_IDLE_HIGH.R",
+        "main.zen:<root>.SERVO_FAULT_PULLUP.R",
+        "main.zen:<root>.SERVO_OVLO_BOTTOM.R",
+        "main.zen:<root>.SERVO_PWM_RESET_LOW.R",
         "main.zen:<root>.SPEC_FAULT_PULLUP.R",
-        "main.zen:<root>.SPEC_INT_PULLUP.R"
+        "main.zen:<root>.SPEC_INT_PULLUP.R",
+        "main.zen:<root>.SSR_1_GATE_DEFAULT_OFF.R",
+        "main.zen:<root>.SSR_2_GATE_DEFAULT_OFF.R",
+        "main.zen:<root>.SSR_3_GATE_DEFAULT_OFF.R",
+        "main.zen:<root>.SSR_4_GATE_DEFAULT_OFF.R",
+        "main.zen:<root>.SSR_5_GATE_DEFAULT_OFF.R",
+        "main.zen:<root>.UPDATE_SERVICE_SEL_PULLUP.R",
+        "main.zen:<root>.WET_ZCOND_CS_IDLE.R",
+        "main.zen:<root>.WET_ZCOND_IRQ_IDLE.R",
+        "main.zen:<root>.WET_ZCOND_MID_BOT.R",
+        "main.zen:<root>.WET_ZCOND_MID_TOP.R",
+        "main.zen:<root>.WET_ZCOND_RESET_RELEASE.R"
       ],
       "populate": true,
       "value": "10k",
@@ -1261,103 +1673,13 @@
       "itemKey": "e5208c62-9433-46ca-9a87-14f4d2c86b3e"
     },
     {
-      "quantity": 15,
-      "references": [
-        "R6",
-        "R9",
-        "R12",
-        "R15",
-        "R18",
-        "R21",
-        "R40",
-        "R43",
-        "R51",
-        "R54",
-        "R57",
-        "R60",
-        "R67",
-        "R68",
-        "R72"
-      ],
-      "zenerPaths": [
-        "main.zen:<root>.AUX_D2_INPUT_SERIES.R",
-        "main.zen:<root>.AUX_D3_INPUT_SERIES.R",
-        "main.zen:<root>.AUX_D4_INPUT_SERIES.R",
-        "main.zen:<root>.AUX_D5_INPUT_SERIES.R",
-        "main.zen:<root>.AUX_D6_INPUT_SERIES.R",
-        "main.zen:<root>.AUX_D7_INPUT_SERIES.R",
-        "main.zen:<root>.ILLUM_1_PWM.R",
-        "main.zen:<root>.ILLUM_2_PWM.R",
-        "main.zen:<root>.OPT_PD_1_FILTER.R",
-        "main.zen:<root>.OPT_PD_2_FILTER.R",
-        "main.zen:<root>.OPT_PD_3_FILTER.R",
-        "main.zen:<root>.OPT_PD_4_FILTER.R",
-        "main.zen:<root>.RTD_SENSE_HI_FILTER.R",
-        "main.zen:<root>.RTD_SENSE_LO_FILTER.R",
-        "main.zen:<root>.SPEC_INT_SERIES.R"
-      ],
-      "populate": true,
-      "value": "1k",
-      "package": "0603",
-      "mount": "",
-      "manufacturer": "YAGEO",
-      "mpn": "RC0603FR-071KL",
-      "matcher": "",
-      "supplier": "",
-      "supplierPartNumber": "",
-      "sourceUrl": "",
-      "lifecycle": "",
-      "qualifications": [],
-      "alternatives": [],
-      "description": "1k",
-      "datasheet": "",
-      "configuration": "Configured",
-      "itemKey": "c298d84ec1d04d410930553b"
-    },
-    {
-      "quantity": 6,
-      "references": [
-        "R7",
-        "R10",
-        "R13",
-        "R16",
-        "R19",
-        "R22"
-      ],
-      "zenerPaths": [
-        "main.zen:<root>.AUX_D2_SUPPLY_LIMIT.R",
-        "main.zen:<root>.AUX_D3_SUPPLY_LIMIT.R",
-        "main.zen:<root>.AUX_D4_SUPPLY_LIMIT.R",
-        "main.zen:<root>.AUX_D5_SUPPLY_LIMIT.R",
-        "main.zen:<root>.AUX_D6_SUPPLY_LIMIT.R",
-        "main.zen:<root>.AUX_D7_SUPPLY_LIMIT.R"
-      ],
-      "populate": true,
-      "value": "33 667mW",
-      "package": "1206",
-      "mount": "",
-      "manufacturer": "Panasonic",
-      "mpn": "ERJ-P08J330V",
-      "matcher": "",
-      "supplier": "",
-      "supplierPartNumber": "",
-      "sourceUrl": "",
-      "lifecycle": "",
-      "qualifications": [],
-      "alternatives": [],
-      "description": "33 667mW",
-      "datasheet": "",
-      "configuration": "Configured",
-      "itemKey": "4d8cd98331d3c6a60b2ba271"
-    },
-    {
       "quantity": 5,
       "references": [
-        "R23",
-        "R37",
-        "R38",
-        "R73",
-        "R74"
+        "R5",
+        "R19",
+        "R20",
+        "R83",
+        "R84"
       ],
       "zenerPaths": [
         "main.zen:<root>.BOARD_TEMP_ALERT_PULLUP.R",
@@ -1385,30 +1707,45 @@
       "itemKey": "3d5cf095bd18741fc134a4f9"
     },
     {
-      "quantity": 22,
+      "quantity": 37,
       "references": [
-        "R24",
-        "R29",
-        "R30",
-        "R39",
-        "R42",
-        "R45",
-        "R53",
-        "R56",
-        "R59",
-        "R62",
-        "R70",
-        "R77",
-        "R79",
-        "R82",
-        "R84",
+        "R6",
+        "R11",
+        "R12",
+        "R21",
+        "R26",
+        "R31",
+        "R36",
+        "R44",
+        "R52",
+        "R55",
+        "R58",
+        "R61",
+        "R72",
+        "R75",
+        "R76",
+        "R80",
         "R87",
         "R89",
         "R92",
         "R94",
         "R97",
-        "R98",
-        "R99"
+        "R99",
+        "R102",
+        "R104",
+        "R107",
+        "R109",
+        "R110",
+        "R111",
+        "R112",
+        "R113",
+        "R114",
+        "R115",
+        "R116",
+        "R117",
+        "R130",
+        "R132",
+        "R133"
       ],
       "zenerPaths": [
         "main.zen:<root>.BUCK_FB_HIGH.R",
@@ -1416,11 +1753,16 @@
         "main.zen:<root>.CAMERA_TRIGGER_DEFAULT_LOW.R",
         "main.zen:<root>.ILLUM_1_DEFAULT_OFF.R",
         "main.zen:<root>.ILLUM_2_DEFAULT_OFF.R",
+        "main.zen:<root>.ILLUM_3_DEFAULT_OFF.R",
+        "main.zen:<root>.ILLUM_4_DEFAULT_OFF.R",
         "main.zen:<root>.MCU_CM4_PG_DEFAULT_LOW.R",
         "main.zen:<root>.OPT_PD_1_LOW_GAIN.R",
         "main.zen:<root>.OPT_PD_2_LOW_GAIN.R",
         "main.zen:<root>.OPT_PD_3_LOW_GAIN.R",
         "main.zen:<root>.OPT_PD_4_LOW_GAIN.R",
+        "main.zen:<root>.SERVO_EN_RESET_OFF.R",
+        "main.zen:<root>.SERVO_OVLO_TOP.R",
+        "main.zen:<root>.SERVO_PWM_INPUT_RESET_LOW.R",
         "main.zen:<root>.SPEC_ILIM_SET.R",
         "main.zen:<root>.SSR_1_GPIO_DEFAULT_OFF.R",
         "main.zen:<root>.SSR_1_OUTPUT_DISCHARGE.R",
@@ -1430,9 +1772,19 @@
         "main.zen:<root>.SSR_3_OUTPUT_DISCHARGE.R",
         "main.zen:<root>.SSR_4_GPIO_DEFAULT_OFF.R",
         "main.zen:<root>.SSR_4_OUTPUT_DISCHARGE.R",
+        "main.zen:<root>.SSR_5_GPIO_DEFAULT_OFF.R",
+        "main.zen:<root>.SSR_5_OUTPUT_DISCHARGE.R",
         "main.zen:<root>.SSR_LED_RAIL_DISCHARGE.R",
         "main.zen:<root>.SSR_MASTER_ENABLE_DEFAULT_OFF.R",
-        "main.zen:<root>.SSR_MASTER_GATE_DEFAULT_OFF.R"
+        "main.zen:<root>.SSR_MASTER_GATE_DEFAULT_OFF.R",
+        "main.zen:<root>.UPDATE_BOOT_DEFAULT_LOW.R",
+        "main.zen:<root>.UPDATE_BOOT_TRANSLATOR_CM4_DEFAULT_LOW.R",
+        "main.zen:<root>.UPDATE_RESET_GATE_DEFAULT_LOW.R",
+        "main.zen:<root>.UPDATE_RESET_TRANSLATOR_CM4_DEFAULT_LOW.R",
+        "main.zen:<root>.UPDATE_SERVICE_ID_PULLUP.R",
+        "main.zen:<root>.WET_ZCOND_SENSE_M_BIAS.R",
+        "main.zen:<root>.WET_ZCOND_SENSE_P_BIAS.R",
+        "main.zen:<root>.ZZ_MCU_ALIVE_DEFAULT_OFF.R"
       ],
       "populate": true,
       "value": "100k",
@@ -1455,7 +1807,7 @@
     {
       "quantity": 1,
       "references": [
-        "R25"
+        "R7"
       ],
       "zenerPaths": [
         "main.zen:<root>.BUCK_FB_LOW.R"
@@ -1481,7 +1833,7 @@
     {
       "quantity": 1,
       "references": [
-        "R27"
+        "R9"
       ],
       "zenerPaths": [
         "main.zen:<root>.CAMERA_CURRENT_LIMIT_SET.R"
@@ -1507,8 +1859,8 @@
     {
       "quantity": 2,
       "references": [
-        "R31",
-        "R64"
+        "R13",
+        "R66"
       ],
       "zenerPaths": [
         "main.zen:<root>.CAN_TERMINATION.R",
@@ -1535,10 +1887,10 @@
     {
       "quantity": 4,
       "references": [
-        "R33",
-        "R34",
-        "R47",
-        "R48"
+        "R15",
+        "R16",
+        "R46",
+        "R47"
       ],
       "zenerPaths": [
         "main.zen:<root>.CM4_UART_RX_IDLE.R",
@@ -1567,8 +1919,8 @@
     {
       "quantity": 2,
       "references": [
-        "R35",
-        "R36"
+        "R17",
+        "R18"
       ],
       "zenerPaths": [
         "main.zen:<root>.ETH_GREEN_LED_LIMIT.R",
@@ -1593,21 +1945,25 @@
       "itemKey": "cfc25097bf1dabf11a01a2e6"
     },
     {
-      "quantity": 2,
+      "quantity": 4,
       "references": [
-        "R41",
-        "R44"
+        "R22",
+        "R27",
+        "R32",
+        "R37"
       ],
       "zenerPaths": [
-        "main.zen:<root>.ILLUM_1_SET.R",
-        "main.zen:<root>.ILLUM_2_SET.R"
+        "main.zen:<root>.ILLUM_1_MON_BOTTOM.R",
+        "main.zen:<root>.ILLUM_2_MON_BOTTOM.R",
+        "main.zen:<root>.ILLUM_3_MON_BOTTOM.R",
+        "main.zen:<root>.ILLUM_4_MON_BOTTOM.R"
       ],
       "populate": true,
-      "value": "1 250mW",
-      "package": "1206",
+      "value": "30k",
+      "package": "0603",
       "mount": "",
       "manufacturer": "YAGEO",
-      "mpn": "RC1206FR-071RL",
+      "mpn": "RC0603FR-0730KL",
       "matcher": "",
       "supplier": "",
       "supplierPartNumber": "",
@@ -1615,26 +1971,140 @@
       "lifecycle": "",
       "qualifications": [],
       "alternatives": [],
-      "description": "1 250mW",
+      "description": "30k",
       "datasheet": "",
       "configuration": "Configured",
-      "itemKey": "a5d0a72ba0901bfd11ee7f17"
+      "itemKey": "05d8cef54175cea0306604c8"
     },
     {
-      "quantity": 5,
+      "quantity": 20,
       "references": [
+        "R24",
+        "R29",
+        "R34",
+        "R39",
+        "R42",
         "R50",
-        "R76",
-        "R81",
-        "R86",
-        "R91"
+        "R53",
+        "R56",
+        "R59",
+        "R69",
+        "R70",
+        "R78",
+        "R82",
+        "R119",
+        "R120",
+        "R122",
+        "R123",
+        "R129",
+        "R131",
+        "R134"
       ],
       "zenerPaths": [
-        "main.zen:<root>.OPT_BIAS_TOP.R",
-        "main.zen:<root>.SSR_1_GATE_DEFAULT_OFF.R",
-        "main.zen:<root>.SSR_2_GATE_DEFAULT_OFF.R",
-        "main.zen:<root>.SSR_3_GATE_DEFAULT_OFF.R",
-        "main.zen:<root>.SSR_4_GATE_DEFAULT_OFF.R"
+        "main.zen:<root>.ILLUM_1_PWM.R",
+        "main.zen:<root>.ILLUM_2_PWM.R",
+        "main.zen:<root>.ILLUM_3_PWM.R",
+        "main.zen:<root>.ILLUM_4_PWM.R",
+        "main.zen:<root>.LEVEL_INPUT_SERIES.R",
+        "main.zen:<root>.OPT_PD_1_FILTER.R",
+        "main.zen:<root>.OPT_PD_2_FILTER.R",
+        "main.zen:<root>.OPT_PD_3_FILTER.R",
+        "main.zen:<root>.OPT_PD_4_FILTER.R",
+        "main.zen:<root>.RTD_SENSE_HI_FILTER.R",
+        "main.zen:<root>.RTD_SENSE_LO_FILTER.R",
+        "main.zen:<root>.SERVO_PWM_SERIES.R",
+        "main.zen:<root>.SPEC_INT_SERIES.R",
+        "main.zen:<root>.WET_PH_ADC_N_SERIES.R",
+        "main.zen:<root>.WET_PH_ADC_P_SERIES.R",
+        "main.zen:<root>.WET_ZCOND_FORCE_M_LIMIT.R",
+        "main.zen:<root>.WET_ZCOND_FORCE_P_LIMIT.R",
+        "main.zen:<root>.WET_ZCOND_SENSE_M_ADC_SERIES.R",
+        "main.zen:<root>.WET_ZCOND_SENSE_P_ADC_SERIES.R",
+        "main.zen:<root>.ZZ_MCU_ALIVE_LIMIT.R"
+      ],
+      "populate": true,
+      "value": "1k",
+      "package": "0603",
+      "mount": "",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-071KL",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "1k",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "c298d84ec1d04d410930553b"
+    },
+    {
+      "quantity": 4,
+      "references": [
+        "R25",
+        "R30",
+        "R35",
+        "R40"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.ILLUM_1_SET.R",
+        "main.zen:<root>.ILLUM_2_SET.R",
+        "main.zen:<root>.ILLUM_3_SET.R",
+        "main.zen:<root>.ILLUM_4_SET.R"
+      ],
+      "populate": true,
+      "value": "4.87 100mW",
+      "package": "0603",
+      "mount": "",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-074R87L",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "4.87 100mW",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "3aafe9459d26feef9d8e8de7"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "R43"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.LEVEL_SUPPLY_LIMIT.R"
+      ],
+      "populate": true,
+      "value": "33 667mW",
+      "package": "1206",
+      "mount": "",
+      "manufacturer": "Panasonic",
+      "mpn": "ERJ-P08J330V",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "33 667mW",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "4d8cd98331d3c6a60b2ba271"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "R49"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.OPT_BIAS_TOP.R"
       ],
       "populate": true,
       "value": "22k",
@@ -1657,10 +2127,10 @@
     {
       "quantity": 4,
       "references": [
-        "R52",
-        "R55",
-        "R58",
-        "R61"
+        "R51",
+        "R54",
+        "R57",
+        "R60"
       ],
       "zenerPaths": [
         "main.zen:<root>.OPT_PD_1_HIGH_GAIN.R",
@@ -1687,46 +2157,26 @@
       "itemKey": "ae17b748125418dedd97b7c8"
     },
     {
-      "quantity": 1,
+      "quantity": 8,
       "references": [
-        "R66"
-      ],
-      "zenerPaths": [
-        "main.zen:<root>.RTD_RATIOMETRIC_REFERENCE.R"
-      ],
-      "populate": true,
-      "value": "4.02k",
-      "package": "0603",
-      "mount": "",
-      "manufacturer": "Panasonic",
-      "mpn": "ERA-3AEB4021V",
-      "matcher": "",
-      "supplier": "",
-      "supplierPartNumber": "",
-      "sourceUrl": "",
-      "lifecycle": "",
-      "qualifications": [],
-      "alternatives": [],
-      "description": "4.02k",
-      "datasheet": "",
-      "configuration": "Configured",
-      "itemKey": "fd3954cecb860c00f936fef8"
-    },
-    {
-      "quantity": 5,
-      "references": [
-        "R75",
-        "R80",
+        "R62",
+        "R63",
+        "R64",
         "R85",
         "R90",
-        "R96"
+        "R95",
+        "R100",
+        "R105"
       ],
       "zenerPaths": [
+        "main.zen:<root>.PUMP_1_AUX_12V_LIMIT.R",
+        "main.zen:<root>.PUMP_2_AUX_12V_LIMIT.R",
+        "main.zen:<root>.PUMP_3_AUX_12V_LIMIT.R",
         "main.zen:<root>.SSR_1_FIELD_CURRENT_LIMIT.R",
         "main.zen:<root>.SSR_2_FIELD_CURRENT_LIMIT.R",
         "main.zen:<root>.SSR_3_FIELD_CURRENT_LIMIT.R",
         "main.zen:<root>.SSR_4_FIELD_CURRENT_LIMIT.R",
-        "main.zen:<root>.SSR_ISO_MIN_LOAD_B.R"
+        "main.zen:<root>.SSR_5_FIELD_CURRENT_LIMIT.R"
       ],
       "populate": true,
       "value": "680 1W",
@@ -1747,25 +2197,81 @@
       "itemKey": "c3e10d7feee127c8be6fde27"
     },
     {
-      "quantity": 4,
+      "quantity": 2,
       "references": [
-        "R78",
-        "R83",
+        "R68",
+        "R127"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.RTD_RATIOMETRIC_REFERENCE.R",
+        "main.zen:<root>.WET_ZCOND_RCAL_4020.R"
+      ],
+      "populate": true,
+      "value": "4.02k",
+      "package": "0603",
+      "mount": "",
+      "manufacturer": "Panasonic",
+      "mpn": "ERA-3AEB4021V",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "4.02k",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "fd3954cecb860c00f936fef8"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "R71"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.SERVO_CURRENT_LIMIT_4A45.R"
+      ],
+      "populate": true,
+      "value": "750",
+      "package": "0603",
+      "mount": "",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-07750RL",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "750",
+      "datasheet": "",
+      "configuration": "Configured",
+      "itemKey": "a835cd844739de692d3922fc"
+    },
+    {
+      "quantity": 5,
+      "references": [
         "R88",
-        "R93"
+        "R93",
+        "R98",
+        "R103",
+        "R108"
       ],
       "zenerPaths": [
         "main.zen:<root>.SSR_1_INPUT_LIMIT.R",
         "main.zen:<root>.SSR_2_INPUT_LIMIT.R",
         "main.zen:<root>.SSR_3_INPUT_LIMIT.R",
-        "main.zen:<root>.SSR_4_INPUT_LIMIT.R"
+        "main.zen:<root>.SSR_4_INPUT_LIMIT.R",
+        "main.zen:<root>.SSR_5_INPUT_LIMIT.R"
       ],
       "populate": true,
-      "value": "390",
+      "value": "180",
       "package": "0603",
       "mount": "",
       "manufacturer": "YAGEO",
-      "mpn": "RC0603FR-07390RL",
+      "mpn": "RC0603FR-07180RL",
       "matcher": "",
       "supplier": "",
       "supplierPartNumber": "",
@@ -1773,36 +2279,10 @@
       "lifecycle": "",
       "qualifications": [],
       "alternatives": [],
-      "description": "390",
+      "description": "180",
       "datasheet": "",
       "configuration": "Configured",
       "itemKey": "790a3a98e8b77783a1a861df"
-    },
-    {
-      "quantity": 1,
-      "references": [
-        "R95"
-      ],
-      "zenerPaths": [
-        "main.zen:<root>.SSR_ISO_MIN_LOAD_A.R"
-      ],
-      "populate": true,
-      "value": "330 1W",
-      "package": "2512",
-      "mount": "",
-      "manufacturer": "YAGEO",
-      "mpn": "RC2512JK-07330RL",
-      "matcher": "",
-      "supplier": "",
-      "supplierPartNumber": "",
-      "sourceUrl": "",
-      "lifecycle": "",
-      "qualifications": [],
-      "alternatives": [],
-      "description": "330 1W",
-      "datasheet": "",
-      "configuration": "Configured",
-      "itemKey": "215a698e012bba380e6458b9"
     },
     {
       "quantity": 1,
@@ -1836,7 +2316,7 @@
         "U2"
       ],
       "zenerPaths": [
-        "main.zen:<root>.BUCK_24_TO_5"
+        "main.zen:<root>.BUCK_12_TO_5"
       ],
       "populate": true,
       "value": "",
@@ -1918,7 +2398,7 @@
       "quantity": 2,
       "references": [
         "U5",
-        "U21"
+        "U29"
       ],
       "zenerPaths": [
         "main.zen:<root>.CAMERA_CURRENT_LIMIT",
@@ -1969,16 +2449,20 @@
       "itemKey": "e635bbba0578ec02553ad683"
     },
     {
-      "quantity": 3,
+      "quantity": 5,
       "references": [
         "U8",
         "U9",
-        "U15"
+        "U21",
+        "U37",
+        "U38"
       ],
       "zenerPaths": [
         "main.zen:<root>.CM4_TO_MCU_PG",
         "main.zen:<root>.CM4_TO_MCU_UART",
-        "main.zen:<root>.MCU_TO_CM4_UART"
+        "main.zen:<root>.MCU_TO_CM4_UART",
+        "main.zen:<root>.UPDATE_BOOT_TRANSLATOR",
+        "main.zen:<root>.UPDATE_RESET_TRANSLATOR"
       ],
       "populate": true,
       "value": "",
@@ -2025,21 +2509,25 @@
       "itemKey": "aac8b2c2dd248958d9436387"
     },
     {
-      "quantity": 2,
+      "quantity": 4,
       "references": [
         "U13",
-        "U14"
+        "U15",
+        "U17",
+        "U19"
       ],
       "zenerPaths": [
-        "main.zen:<root>.ILLUM_1_DRIVER",
-        "main.zen:<root>.ILLUM_2_DRIVER"
+        "main.zen:<root>.ILLUM_1_CURRENT_MON",
+        "main.zen:<root>.ILLUM_2_CURRENT_MON",
+        "main.zen:<root>.ILLUM_3_CURRENT_MON",
+        "main.zen:<root>.ILLUM_4_CURRENT_MON"
       ],
       "populate": true,
       "value": "",
-      "package": "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
+      "package": "SOT-23-5",
       "mount": "",
-      "manufacturer": "Diodes Incorporated",
-      "mpn": "AL8862SP-13",
+      "manufacturer": "Texas Instruments",
+      "mpn": "INA180A1IDBVR",
       "matcher": "",
       "supplier": "",
       "supplierPartNumber": "",
@@ -2047,18 +2535,50 @@
       "lifecycle": "",
       "qualifications": [],
       "alternatives": [],
-      "description": "",
-      "datasheet": "https://www.diodes.com/datasheet/download/AL8862.pdf",
+      "description": "TI INA180A1 pinout A, 20 V/V current-sense amplifier, DBV SOT-23-5",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/ina180.pdf",
+      "configuration": "Configured",
+      "itemKey": "bc67fa1c02cef3e060dded24"
+    },
+    {
+      "quantity": 4,
+      "references": [
+        "U14",
+        "U16",
+        "U18",
+        "U20"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.ILLUM_1_DRIVER",
+        "main.zen:<root>.ILLUM_2_DRIVER",
+        "main.zen:<root>.ILLUM_3_DRIVER",
+        "main.zen:<root>.ILLUM_4_DRIVER"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "SOT-23-5",
+      "mount": "",
+      "manufacturer": "Texas Instruments",
+      "mpn": "TPS92612QDBVRQ1",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "TI automotive single-channel linear LED driver, SOT-23-5 DBV0005A",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps92612-q1.pdf",
       "configuration": "Configured",
       "itemKey": "a9b9a7165fca57608b6cedb9"
     },
     {
       "quantity": 4,
       "references": [
-        "U16",
-        "U17",
-        "U18",
-        "U19"
+        "U22",
+        "U23",
+        "U24",
+        "U25"
       ],
       "zenerPaths": [
         "main.zen:<root>.OPT_PD_1_TIA",
@@ -2087,17 +2607,17 @@
     {
       "quantity": 1,
       "references": [
-        "U20"
+        "U26"
       ],
       "zenerPaths": [
-        "main.zen:<root>.RS485_MODBUS_PHY"
+        "main.zen:<root>.RS485_ISOLATED_PHY"
       ],
       "populate": true,
       "value": "",
-      "package": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "package": "SOIC-20W_7.5x12.8mm_P1.27mm",
       "mount": "",
-      "manufacturer": "Texas Instruments",
-      "mpn": "THVD1450DR",
+      "manufacturer": "Analog Devices",
+      "mpn": "ADM2587EBRWZ",
       "matcher": "",
       "supplier": "",
       "supplierPartNumber": "",
@@ -2106,23 +2626,77 @@
       "qualifications": [],
       "alternatives": [],
       "description": "",
-      "datasheet": "https://www.ti.com/lit/ds/symlink/thvd1450.pdf",
+      "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/adm2582e-2587e.pdf",
       "configuration": "Configured",
       "itemKey": "4d7ffb3de26695fcad73c6f0"
     },
     {
-      "quantity": 4,
+      "quantity": 1,
       "references": [
-        "U22",
-        "U23",
-        "U24",
-        "U25"
+        "U27"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.SERVO_PROTECTED_POWER_SWITCH"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "Texas_RPW0010A",
+      "mount": "",
+      "manufacturer": "Texas Instruments",
+      "mpn": "TPS259470ARPWR",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+      "configuration": "Configured",
+      "itemKey": "2c71856f20e57af4230933ce"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "U28"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.SERVO_PWM_5V_BUFFER"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "SOT-23-5",
+      "mount": "",
+      "manufacturer": "Texas Instruments",
+      "mpn": "SN74AHCT1G125DBVR",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+      "configuration": "Configured",
+      "itemKey": "3406fdba1953097d1ee647cf"
+    },
+    {
+      "quantity": 5,
+      "references": [
+        "U30",
+        "U31",
+        "U32",
+        "U33",
+        "U34"
       ],
       "zenerPaths": [
         "main.zen:<root>.SSR_1_OPTO",
         "main.zen:<root>.SSR_2_OPTO",
         "main.zen:<root>.SSR_3_OPTO",
-        "main.zen:<root>.SSR_4_OPTO"
+        "main.zen:<root>.SSR_4_OPTO",
+        "main.zen:<root>.SSR_5_OPTO"
       ],
       "populate": true,
       "value": "",
@@ -2145,17 +2719,17 @@
     {
       "quantity": 1,
       "references": [
-        "U26"
+        "U35"
       ],
       "zenerPaths": [
         "main.zen:<root>.SSR_ISOLATED_12V_SUPPLY"
       ],
       "populate": true,
       "value": "",
-      "package": "REC3_2412SRW_H4_A",
+      "package": "NCM3S12xxMC_R7",
       "mount": "",
-      "manufacturer": "RECOM Power",
-      "mpn": "REC3-2412SRWZ/H4/A",
+      "manufacturer": "Murata Power Solutions",
+      "mpn": "NCM3S1212MC-R7",
       "matcher": "",
       "supplier": "",
       "supplierPartNumber": "",
@@ -2164,14 +2738,14 @@
       "qualifications": [],
       "alternatives": [],
       "description": "",
-      "datasheet": "https://recom-power.com/pdf/Econoline/REC3-RW.pdf",
+      "datasheet": "https://pim.murata.com/asset/pim4/isolatedDCDCconverter/KDC_NCM3_PDF_ISOLATEDDCDCCONVERTER?lastModifiedDatetime=20250826165014",
       "configuration": "Configured",
       "itemKey": "24162574a87fd275afedd5ff"
     },
     {
       "quantity": 1,
       "references": [
-        "U27"
+        "U36"
       ],
       "zenerPaths": [
         "main.zen:<root>.SWC_MCU"
@@ -2197,7 +2771,33 @@
     {
       "quantity": 1,
       "references": [
-        "U28"
+        "U39"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.UPDATE_SERVICE_MUX"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "TSSOP-16_4.4x5mm_P0.65mm",
+      "mount": "",
+      "manufacturer": "Texas Instruments",
+      "mpn": "TMUX1574PWR",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tmux1574.pdf",
+      "configuration": "Configured",
+      "itemKey": "57bbc761e2434fd7a1f46cc2"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "U40"
       ],
       "zenerPaths": [
         "main.zen:<root>.WATER_ADC"
@@ -2219,16 +2819,68 @@
       "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/ad7124-8.pdf",
       "configuration": "Configured",
       "itemKey": "3f46613ff4e150c68c1dd864"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "U41"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.WET_PH_AFE.LMP91200MTX"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "TSSOP-16 (TI PW0016A), 0.65 mm pitch, 5.0 x 4.4 mm body, 1.2 mm max height",
+      "mount": "",
+      "manufacturer": "Texas Instruments",
+      "mpn": "LMP91200MTX/NOPB",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "Texas Instruments LMP91200 configurable AFE for pH sensors: femtoampere-bias pH buffer with active guard pins, buffered VREF/2 common mode, 1.8 V to 5.5 V, 50 uA, TSSOP-16",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/lmp91200.pdf",
+      "configuration": "Configured",
+      "itemKey": "7de63b78e4e85e8946dbd236"
+    },
+    {
+      "quantity": 1,
+      "references": [
+        "U42"
+      ],
+      "zenerPaths": [
+        "main.zen:<root>.WET_ZCOND_AD5941"
+      ],
+      "populate": true,
+      "value": "",
+      "package": "ADI_CP-48-4_7x7mm_P0.5mm_EP5.1mm",
+      "mount": "",
+      "manufacturer": "Analog Devices",
+      "mpn": "AD5941BCPZ-RL7",
+      "matcher": "",
+      "supplier": "",
+      "supplierPartNumber": "",
+      "sourceUrl": "",
+      "lifecycle": "",
+      "qualifications": [],
+      "alternatives": [],
+      "description": "",
+      "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/ad5940-5941.pdf",
+      "configuration": "Configured",
+      "itemKey": "11cb30e0489602fbc3476b91"
     }
   ],
   "summary": {
-    "lineItems": 71,
-    "componentCount": 255,
-    "populatedCount": 255,
-    "configuredCount": 252,
-    "needsDetailsCount": 3,
+    "lineItems": 89,
+    "componentCount": 365,
+    "populatedCount": 365,
+    "configuredCount": 365,
+    "needsDetailsCount": 0,
     "sourcedCount": 0,
     "dnpCount": 0
   },
-  "sourceMtimeMs": 1793032051620.4453
+  "sourceMtimeMs": 1795331181453
 }

@@ -1,0 +1,3081 @@
+{
+ "edits": [
+  {
+   "action": "update",
+   "id": "7d1eb8ff-5892-4d5e-90d6-57bd9baa5b1a",
+   "position": {
+    "x": 39.781,
+    "y": 45.585
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "AUX D2 1:3V3 2:IN 3:GND"
+  },
+  {
+   "action": "update",
+   "id": "6174f5eb-8b5c-41fa-b148-0b2e471562aa",
+   "position": {
+    "x": 39.781,
+    "y": 65.085
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "AUX D3 1:3V3 2:IN 3:GND"
+  },
+  {
+   "action": "update",
+   "id": "eb385b66-35ad-41a4-80da-bc3be22da8ae",
+   "position": {
+    "x": 39.781,
+    "y": 85.585
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "AUX D4 1:3V3 2:IN 3:GND"
+  },
+  {
+   "action": "update",
+   "id": "7046dc2e-aadd-4c1b-b19b-5164308e1391",
+   "position": {
+    "x": 39.781,
+    "y": 104.085
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "AUX D5 1:3V3 2:IN 3:GND"
+  },
+  {
+   "action": "update",
+   "id": "075e4c1f-f8e8-4aca-9149-766b5fee008b",
+   "position": {
+    "x": 39.781,
+    "y": 121.585
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "AUX D6 1:3V3 2:IN 3:GND"
+  },
+  {
+   "action": "add",
+   "kind": "text",
+   "layer": "F.Silkscreen",
+   "text": "AUX D7 1:3V3 2:IN 3:GND",
+   "position": {
+    "x": 39.781,
+    "y": 139.085
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "089a01bd-b3eb-4e9c-811a-0d195f9d222c",
+   "position": {
+    "x": 60.545,
+    "y": 155.719
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "12V DC IN 1:+ 2:GND"
+  },
+  {
+   "action": "update",
+   "id": "053af95c-18ca-4991-9a39-b601851cdfa6",
+   "position": {
+    "x": 77.085,
+    "y": 165.719
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "RS-485 ISO 1:A 2:B 3:ISOGND"
+  },
+  {
+   "action": "add",
+   "kind": "text",
+   "layer": "F.Silkscreen",
+   "text": "485 TERM",
+   "position": {
+    "x": 86.0,
+    "y": 150.674
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "db01f542-012e-43d3-979d-6971b72f3a1c",
+   "position": {
+    "x": 101.085,
+    "y": 165.719
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "CAN 1:H 2:L 3:GND"
+  },
+  {
+   "action": "update",
+   "id": "d1fa2ae5-cfcb-40d8-a97a-567969bd44da",
+   "position": {
+    "x": 109.0,
+    "y": 145.876
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "CAN TERM"
+  },
+  {
+   "action": "update",
+   "id": "8fdac485-c562-4bc7-8748-c258e6cd1c92",
+   "position": {
+    "x": 118.545,
+    "y": 166.154
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "SERVO 12V IN 1:+ 2:GND"
+  },
+  {
+   "action": "update",
+   "id": "94874363-396b-4b67-9703-fe7389929407",
+   "position": {
+    "x": 138.345,
+    "y": 166.154
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "SERVO OUT 1:12V 2:GND 3:PWM"
+  },
+  {
+   "action": "update",
+   "id": "d52476b2-497b-40aa-85e2-f513a935892b",
+   "position": {
+    "x": 154.789,
+    "y": 165.719
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "SPEC INT 1:INT 2:GND"
+  },
+  {
+   "action": "update",
+   "id": "1a2cd3a1-1c74-47f3-becf-3f4b2ac2bd87",
+   "position": {
+    "x": 166.545,
+    "y": 165.719
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "PD4 1:PD 2:GND"
+  },
+  {
+   "action": "update",
+   "id": "66899910-6c2b-41ee-869d-1fa37e8ad0b9",
+   "position": {
+    "x": 180.545,
+    "y": 165.719
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "PD3 1:PD 2:GND"
+  },
+  {
+   "action": "update",
+   "id": "ea9918e6-a290-4396-bcae-09199c9042b6",
+   "position": {
+    "x": 196.545,
+    "y": 165.719
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "RTD 1:HI 2:GND"
+  },
+  {
+   "action": "update",
+   "id": "696684f3-0d67-4f0b-abaa-bd7fc7670a66",
+   "position": {
+    "x": 246.827,
+    "y": 101.096
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "PD1 1:PD 2:GND"
+  },
+  {
+   "action": "update",
+   "id": "faa123b7-b3ef-4c34-9352-b99e101e369e",
+   "position": {
+    "x": 246.827,
+    "y": 117.096
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "PD2 1:PD 2:GND"
+  },
+  {
+   "action": "update",
+   "id": "3b60a10b-44d4-4161-869b-7b81a506a197",
+   "position": {
+    "x": 248.827,
+    "y": 70.516
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "VALVE1 SSR 1:CMD+ 2:RET"
+  },
+  {
+   "action": "update",
+   "id": "172357a5-fc9d-45d8-8970-cd396dab33d2",
+   "position": {
+    "x": 248.827,
+    "y": 85.516
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "VALVE2 SSR 1:CMD+ 2:RET"
+  },
+  {
+   "action": "update",
+   "id": "8ef94d5d-df9e-4d39-9ba9-77b549efa3c2",
+   "position": {
+    "x": 244.396,
+    "y": 37.058
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "ILLUM 1-4:LED1-4 5-8:GND"
+  },
+  {
+   "action": "add",
+   "kind": "text",
+   "layer": "F.Silkscreen",
+   "text": "pH BNC 1:GLASS 2:REF",
+   "position": {
+    "x": 243.74,
+    "y": 133.966
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "2925d943-0095-4734-aa0a-4408193dc803",
+   "position": {
+    "x": 179.735,
+    "y": 39.469
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "PUMP1 1:12V 2:CMD 3:RET"
+  },
+  {
+   "action": "update",
+   "id": "45bde87b-f5a5-40a6-9c04-ab7045133914",
+   "position": {
+    "x": 192.571,
+    "y": 20.765
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "PUMP2 1:12V 2:CMD 3:RET"
+  },
+  {
+   "action": "update",
+   "id": "cbef8388-8d09-4272-a3d3-c1790a0efac2",
+   "position": {
+    "x": 246.599,
+    "y": 20.765
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "PUMP3 1:12V 2:CMD 3:RET"
+  },
+  {
+   "action": "add",
+   "kind": "text",
+   "layer": "F.Silkscreen",
+   "text": "LEVEL 1:3V3 2:IN 3:GND",
+   "position": {
+    "x": 137.239,
+    "y": 24.448
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "add",
+   "kind": "text",
+   "layer": "F.Silkscreen",
+   "text": "SPEC I2C 1:GND 2:3V3 3:SDA 4:SCL",
+   "position": {
+    "x": 196.72,
+    "y": 53.751
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "c6a47725-3a4c-421d-a52c-6eb19f4ef288",
+   "position": {
+    "x": 84.0,
+    "y": 22.746
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "CAMERA CSI 3V3 LOGIC"
+  },
+  {
+   "action": "update",
+   "id": "733e31db-43fb-47e9-a37f-8673c72b466f",
+   "position": {
+    "x": 210.856,
+    "y": 158.213
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "GIGABIT ETH"
+  },
+  {
+   "action": "update",
+   "id": "c900b5de-d1ba-43bf-9373-a8bdd11c34df",
+   "position": {
+    "x": 133.775,
+    "y": 114.804
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "MCU SWD PIN1:VTREF 3V3"
+  },
+  {
+   "action": "delete",
+   "id": "edd4a269-ec89-40e9-b21d-be5a7f10686d"
+  },
+  {
+   "action": "update",
+   "id": "b5ad4adf-c3e8-4c3a-95e4-6a696a6b0abc",
+   "position": {
+    "x": 111.38,
+    "y": 61.476
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "CM4 SOCKET"
+  },
+  {
+   "action": "update",
+   "id": "fac4671b-3347-4421-a92c-050f8e8180fe",
+   "position": {
+    "x": 121.69,
+    "y": 101.446
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "STM32 CTRL"
+  },
+  {
+   "action": "update",
+   "id": "c501a7cf-699f-49f3-affc-ee9a979fe89b",
+   "position": {
+    "x": 163.57,
+    "y": 91.104
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "3V3 BUCK"
+  },
+  {
+   "action": "update",
+   "id": "e9303094-a251-4f9a-a7bd-07dcc3f5e577",
+   "position": {
+    "x": 106.812,
+    "y": 97.266
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "5V BUCK"
+  },
+  {
+   "action": "add",
+   "kind": "text",
+   "layer": "F.Silkscreen",
+   "text": "PCB TEMP",
+   "position": {
+    "x": 219.2,
+    "y": 127.454
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "67faad85-f0aa-400d-8c02-96b6db6d6c36",
+   "position": {
+    "x": 146.49,
+    "y": 114.946
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "CAL EEPROM"
+  },
+  {
+   "action": "update",
+   "id": "50f2f635-c762-49d4-8257-cd5c149ee15f",
+   "position": {
+    "x": 128.0,
+    "y": 42.754
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "SSR ISO 12V"
+  },
+  {
+   "action": "update",
+   "id": "19ffffa8-f82a-4c0e-9bcd-f99c07e5764f",
+   "position": {
+    "x": 175.0,
+    "y": 147.671
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "SW-EAC  /  ENGINEERING SAMPLE"
+  },
+  {
+   "action": "update",
+   "id": "48801cfd-b87d-4d4e-a648-7a351a57738d",
+   "position": {
+    "x": 175.0,
+    "y": 149.171
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12,
+   "text": "SIMPELLER"
+  },
+  {
+   "action": "update",
+   "id": "367db9b9-0e50-424f-9560-2c5a89083ce0",
+   "position": {
+    "x": 145.5,
+    "y": 163.173
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "6c46b445-7d1b-41d8-9fcb-4228324e2f6b",
+   "visible": false
+  },
+  {
+   "action": "update",
+   "id": "c91a2f1d-38cd-4cc6-bf45-e7f31ffac6ce",
+   "position": {
+    "x": 144.995,
+    "y": 156.172
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "fa42e96a-5402-4eae-b060-5602a977dcb2",
+   "position": {
+    "x": 105.362,
+    "y": 83.972
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "3af36753-bd69-4da2-ab26-056f1455dde7",
+   "position": {
+    "x": 108.003,
+    "y": 107.96
+   },
+   "rotation": 90,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "7bf80d78-d4fc-40b6-bf1d-abf1f58eeb06",
+   "position": {
+    "x": 145.586,
+    "y": 33.473
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "7a50568d-4310-4bea-9952-506517fa7fab",
+   "position": {
+    "x": 162.88,
+    "y": 81.728
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "5bb4b5a1-66d2-453d-a1b5-c92b02200c03",
+   "position": {
+    "x": 208.881,
+    "y": 88.975
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "3ddba12c-e9ac-4471-9236-bc86c9fc698d",
+   "position": {
+    "x": 156.418,
+    "y": 36.0
+   },
+   "rotation": 90,
+   "sizeMm": 0.6,
+   "widthMm": 0.1
+  },
+  {
+   "action": "update",
+   "id": "b228047a-539a-4507-85b5-54953bcdd028",
+   "position": {
+    "x": 170.062,
+    "y": 71.472
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "efa27eab-3e73-424a-bbeb-7315f96da5a4",
+   "position": {
+    "x": 110.862,
+    "y": 99.922
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "fd6a0d25-f174-4013-8c83-2a3335af33ef",
+   "visible": false
+  },
+  {
+   "action": "update",
+   "id": "8baf08b5-3466-4ac6-baa4-0a699cfc66bf",
+   "position": {
+    "x": 192.881,
+    "y": 88.975
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "3d88bd21-b48a-4ef5-af80-35eaacb3bb24",
+   "position": {
+    "x": 170.062,
+    "y": 57.472
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "629aebac-2184-4ebd-90f5-a264e76d02d1",
+   "position": {
+    "x": 213.439,
+    "y": 64.772
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "a80f5aed-cfb5-4b4e-961a-5131c7545fcc",
+   "position": {
+    "x": 196.863,
+    "y": 138.178
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "8d8d3a97-47ec-4511-96c4-242654d69d78",
+   "position": {
+    "x": 240.562,
+    "y": 60.472
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "bb56e156-f434-469f-bd61-b91bf63bb209",
+   "position": {
+    "x": 102.948,
+    "y": 100.231
+   },
+   "rotation": 0,
+   "sizeMm": 0.6,
+   "widthMm": 0.1
+  },
+  {
+   "action": "update",
+   "id": "baa51992-5785-4abb-987c-8f03ae74be2f",
+   "position": {
+    "x": 166.863,
+    "y": 138.178
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "bb5a6986-393e-49a8-b933-ed6b0c23f874",
+   "position": {
+    "x": 211.561,
+    "y": 138.178
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "b8d8d37e-03f5-4051-b10b-2a56560a2374",
+   "position": {
+    "x": 96.88,
+    "y": 86.475
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "d5e13ba1-424e-4758-a308-a272ccfe3a19",
+   "position": {
+    "x": 181.863,
+    "y": 138.178
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "665f183f-7573-4f6e-9c15-aa005541982e",
+   "position": {
+    "x": 134.482,
+    "y": 149.5
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "eb242946-e520-4f64-b19f-09ace5d00f50",
+   "position": {
+    "x": 170.364,
+    "y": 43.472
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "432f816f-20f3-42df-8c56-5ca7377b8efe",
+   "position": {
+    "x": 147.17,
+    "y": 39.978
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "8327f79e-2e83-4b55-ab45-6266f4e9389a",
+   "position": {
+    "x": 155.397,
+    "y": 32.98
+   },
+   "rotation": 90,
+   "sizeMm": 0.7,
+   "widthMm": 0.11
+  },
+  {
+   "action": "update",
+   "id": "02621681-31c5-43eb-85ae-f4370a4220f4",
+   "position": {
+    "x": 57.023,
+    "y": 121.832
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "89025221-e4c4-408d-a2a5-d281ea708371",
+   "position": {
+    "x": 116.022,
+    "y": 139.832
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "76be4b16-d44d-4d93-8daa-5e93882f766d",
+   "position": {
+    "x": 57.023,
+    "y": 104.332
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "437a856f-75de-4561-96a1-9acba56fd3e6",
+   "position": {
+    "x": 200.146,
+    "y": 43.518
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "063b4229-b95f-49a3-840b-306dcb110ace",
+   "position": {
+    "x": 57.121,
+    "y": 138.5
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "bbef4e60-79eb-4b79-8123-d26b44ed6fd0",
+   "position": {
+    "x": 218.895,
+    "y": 137.447
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "381f4075-307d-425c-b414-bb86d791aab4",
+   "position": {
+    "x": 213.895,
+    "y": 142.503
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "f228be81-ea59-4e7c-9202-c99ab7f3a74c",
+   "position": {
+    "x": 102.888,
+    "y": 110.673
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "d395b12f-2465-4892-a8e4-3b31b8376c0d",
+   "position": {
+    "x": 205.898,
+    "y": 87.953
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "25ec5e01-1dfc-46cd-898b-8f2defe2e7ea",
+   "position": {
+    "x": 135.0,
+    "y": 101.747
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "2ed440b4-70e6-4a43-9811-160fe7cb5137",
+   "position": {
+    "x": 208.133,
+    "y": 69.203
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "4baf29e7-6473-425d-9ff8-a929dfafe1a5",
+   "position": {
+    "x": 231.5,
+    "y": 126.547
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "71537bd7-d947-451f-829d-a2527ccb7262",
+   "position": {
+    "x": 204.525,
+    "y": 50.104
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "46caf0d0-82f9-4f1e-b6e3-643661b06c58",
+   "position": {
+    "x": 216.0,
+    "y": 119.747
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "ca137f37-7f74-4295-a904-c8fa5defdbb9",
+   "visible": false
+  },
+  {
+   "action": "update",
+   "id": "f9d6bbe2-2c67-4d8c-ba79-e6f70c910c1d",
+   "position": {
+    "x": 230.505,
+    "y": 35.709
+   },
+   "rotation": 90,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "016fdbfc-0d20-42e4-89aa-b7788563d082",
+   "position": {
+    "x": 118.602,
+    "y": 142.747
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "81f9c8e5-093d-4d96-b2c6-43ae15b74800",
+   "position": {
+    "x": 108.808,
+    "y": 112.005
+   },
+   "rotation": 90,
+   "sizeMm": 0.7,
+   "widthMm": 0.11
+  },
+  {
+   "action": "update",
+   "id": "e3a57bc5-a620-444d-9b62-9177170db10b",
+   "position": {
+    "x": 209.0,
+    "y": 136.253
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "7797a094-0bca-440c-9f13-5b6b78974101",
+   "position": {
+    "x": 222.232,
+    "y": 88.702
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "c0998ec9-63ce-44e9-88ba-df83b2973e3e",
+   "position": {
+    "x": 99.497,
+    "y": 105.0
+   },
+   "rotation": 90,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "d0b0ed59-d034-48b7-b2dd-bcbb9c4146b5",
+   "position": {
+    "x": 100.232,
+    "y": 121.0
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "6af5aa3d-f669-4cc1-9e04-d5256d15e5f4",
+   "position": {
+    "x": 101.855,
+    "y": 135.092
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "afb563ca-12a8-4470-a84e-0bac796d1172",
+   "position": {
+    "x": 198.497,
+    "y": 47.5
+   },
+   "rotation": 90,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "2ddc01c7-7075-488b-8157-a167bbdde4b7",
+   "position": {
+    "x": 213.273,
+    "y": 119.503
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "b0354014-118f-4489-aa54-405bf5ad641b",
+   "position": {
+    "x": 205.917,
+    "y": 89.155
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "e5e696a8-aa59-4f5f-b925-e53ea73a4c06",
+   "position": {
+    "x": 235.5,
+    "y": 126.547
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "7caf87ec-1f08-4108-ac51-e2df41061271",
+   "position": {
+    "x": 222.408,
+    "y": 133.747
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "5891eddf-582b-4462-b760-01c651a30e20",
+   "position": {
+    "x": 206.232,
+    "y": 90.6
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "5f242051-895b-4262-b21b-e3516977c76d",
+   "position": {
+    "x": 157.877,
+    "y": 65.888
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "d2a1c1da-a643-430c-bc0c-4e86f9594d80",
+   "visible": false
+  },
+  {
+   "action": "update",
+   "id": "20796fcb-bb67-4e52-901f-5de869bfe0c1",
+   "position": {
+    "x": 227.0,
+    "y": 122.747
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "852e89c7-a311-45d9-91df-3df9e26ef8a1",
+   "position": {
+    "x": 212.046,
+    "y": 36.097
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "4c4b10a9-1717-4fc8-8822-609fd43f4fdb",
+   "position": {
+    "x": 203.0,
+    "y": 94.553
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "628c5b18-1cdf-4b0b-89e5-7bfa4144feea",
+   "position": {
+    "x": 191.592,
+    "y": 132.747
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "c4459e87-bb6a-4e0f-b9a7-5bdcbbcac196",
+   "position": {
+    "x": 157.877,
+    "y": 51.888
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "b51c1fdb-16de-47f8-8b67-0ede5929e2f5",
+   "position": {
+    "x": 157.52,
+    "y": 40.138
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "39f4b77b-7f33-4cbb-882f-c09f5fc33bd1",
+   "position": {
+    "x": 171.496,
+    "y": 32.248
+   },
+   "rotation": 90,
+   "sizeMm": 0.7,
+   "widthMm": 0.11
+  },
+  {
+   "action": "update",
+   "id": "38af562d-f859-4b6d-8b7a-b1c7ad449ae1",
+   "position": {
+    "x": 161.592,
+    "y": 132.747
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "a1df62bf-665d-47ab-a29f-315506ed2525",
+   "position": {
+    "x": 219.0,
+    "y": 94.553
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "2f6821f6-cc46-491c-a6d6-c5f3c0cce7e7",
+   "position": {
+    "x": 207.304,
+    "y": 43.45
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "dcb180ea-4381-4de6-abff-e3babbc277e8",
+   "position": {
+    "x": 157.877,
+    "y": 60.362
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "e2dfe636-7d81-412f-a6ce-5125c6f45898",
+   "visible": false
+  },
+  {
+   "action": "update",
+   "id": "166cc65b-8c2e-4514-a85b-01b38b25b66c",
+   "position": {
+    "x": 219.5,
+    "y": 131.747
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "34cf5451-eb25-44fc-95fe-ddf36c9b1857",
+   "position": {
+    "x": 114.993,
+    "y": 119.18
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "e523bb7c-02e9-448a-91db-c56b4d49084f",
+   "position": {
+    "x": 246.527,
+    "y": 99.505
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "03fb9d59-d755-409f-9b0e-2e7564070732",
+   "position": {
+    "x": 143.3,
+    "y": 124.158
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "62b2dad6-17a7-4f0a-a22d-bfdfa958a32a",
+   "position": {
+    "x": 224.497,
+    "y": 126.7
+   },
+   "rotation": 90,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "c9dd71ea-c6b3-42d3-9a5f-6aeb4d18ccda",
+   "position": {
+    "x": 195.472,
+    "y": 45.325
+   },
+   "rotation": 90,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "4eaf6208-7c7e-4764-9a6b-ee42e03c0b28",
+   "position": {
+    "x": 69.0,
+    "y": 39.253
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "af8ab308-8fd9-4301-99e9-389c9bee17d7",
+   "position": {
+    "x": 121.525,
+    "y": 122.178
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "e001379f-3a37-4abe-a86a-7540c203a77b",
+   "position": {
+    "x": 212.405,
+    "y": 34.503
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "ec2005c1-5d06-40a1-9aa7-7135bb211fcf",
+   "position": {
+    "x": 176.0,
+    "y": 117.747
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "ea73c29a-77ad-46e2-bf30-8c52e9f59b87",
+   "position": {
+    "x": 179.0,
+    "y": 136.253
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "524fbadf-c989-48ac-b638-329b497dc3cd",
+   "position": {
+    "x": 222.232,
+    "y": 90.6
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "63351258-de0a-4cd6-ac7a-189ac064ffe7",
+   "position": {
+    "x": 224.908,
+    "y": 87.953
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "131e5080-ba16-4017-a5fb-6e138a7bd072",
+   "position": {
+    "x": 89.88,
+    "y": 90.702
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "283b9c18-5b7b-4c92-896e-b9169e5b276e",
+   "position": {
+    "x": 89.88,
+    "y": 106.298
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "9806f8c3-9b69-473b-88d9-7b7a99d7d61a",
+   "position": {
+    "x": 93.63,
+    "y": 87.952
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "156d0e7e-9b25-4f81-a56a-d4623f428669",
+   "position": {
+    "x": 96.982,
+    "y": 104.795
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "5cc32e39-07f9-41ee-a8dc-56873e1d5cfe",
+   "position": {
+    "x": 86.13,
+    "y": 106.298
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "38e425f0-7005-419d-8fce-97ecf0933970",
+   "visible": false
+  },
+  {
+   "action": "update",
+   "id": "68ff90f2-549b-456d-afd9-407f8a84c24d",
+   "position": {
+    "x": 197.403,
+    "y": 139.775
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "d91e5e39-d50c-4508-8bc8-264f00bf8c2f",
+   "position": {
+    "x": 160.597,
+    "y": 139.775
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "da3060c7-5fc8-4d9f-8de7-e6bf40bbf64e",
+   "position": {
+    "x": 100.5,
+    "y": 146.277
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "853ca73e-8e06-4de1-9632-d6fcc40310db",
+   "position": {
+    "x": 241.5,
+    "y": 69.223
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "49ec0db7-a5af-47ef-9fe2-cf2f3d4c56ae",
+   "position": {
+    "x": 171.0,
+    "y": 80.223
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "8b60dad4-14f8-471a-b2c4-a5d5d61771b9",
+   "position": {
+    "x": 171.0,
+    "y": 66.223
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "2f56eb04-6c24-48cd-a812-e16ec39da189",
+   "position": {
+    "x": 219.5,
+    "y": 24.247
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "633cd83e-d255-48b8-aec2-928e36f2ca9f",
+   "position": {
+    "x": 171.0,
+    "y": 38.223
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "11664de8-a54b-41cf-945d-17948781ff82",
+   "position": {
+    "x": 171.0,
+    "y": 52.223
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "d1d9167a-2622-412f-bc0a-0b96b17635dc",
+   "position": {
+    "x": 78.0,
+    "y": 144.277
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "6a46cebe-f3a1-4c11-a05b-0b2b16c20988",
+   "position": {
+    "x": 91.0,
+    "y": 39.723
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "7d9cb17f-a16a-4603-916f-6507a8bc12be",
+   "position": {
+    "x": 213.826,
+    "y": 40.5
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "7129ef88-ffa6-4b96-b253-17bd000b82bc",
+   "position": {
+    "x": 210.674,
+    "y": 92.225
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "1090c7d5-716f-4716-90f7-e6472534c5a7",
+   "position": {
+    "x": 194.674,
+    "y": 92.225
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "b8842dc3-f64b-40e3-ad96-0b200db203e7",
+   "position": {
+    "x": 212.0,
+    "y": 73.723
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "a0b494b6-4a08-47a1-a849-a42438ee9144",
+   "position": {
+    "x": 215.83,
+    "y": 138.054
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "776a5719-6878-492c-8ff3-8b7211d79ae0",
+   "position": {
+    "x": 114.575,
+    "y": 87.446
+   },
+   "rotation": 0,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "4b14f154-ee17-4500-9652-1b1168b9b355",
+   "position": {
+    "x": 103.596,
+    "y": 90.0
+   },
+   "rotation": 90,
+   "sizeMm": 0.8,
+   "widthMm": 0.12
+  },
+  {
+   "action": "update",
+   "id": "66d9c2b3-2210-48d1-879c-2a2dd2e0399b",
+   "position": {
+    "x": 212.0,
+    "y": 49.723
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "65c43dac-c9b4-4f1e-874f-46eb11f8d74c",
+   "position": {
+    "x": 255.15,
+    "y": 106.368
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "f95178a8-fa97-4795-9d89-a92e9b7b5825",
+   "visible": false
+  },
+  {
+   "action": "update",
+   "id": "096be857-037e-477d-bcc6-a72e452b7b23",
+   "position": {
+    "x": 96.625,
+    "y": 125.998
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "fe743ce0-fe30-4374-9123-bc7dd7d315a0",
+   "position": {
+    "x": 107.07,
+    "y": 117.123
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "79af5c64-57d2-4f84-80cc-457d04cfb7c6",
+   "position": {
+    "x": 85.405,
+    "y": 92.127
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "e36b1005-e0cc-431e-ad3c-bfec8ea65d0f",
+   "position": {
+    "x": 81.83,
+    "y": 95.877
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "172bbf4b-e089-4274-a914-f8ad34066ce6",
+   "position": {
+    "x": 208.923,
+    "y": 121.473
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "e5d47425-f9ec-42b0-bdf9-fb7a34839265",
+   "position": {
+    "x": 201.483,
+    "y": 34.7
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "8a2ca90b-ce27-4899-ae7c-996aa817ebd9",
+   "position": {
+    "x": 151.977,
+    "y": 39.273
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "9f03f374-9122-4dc8-9e34-3c9e3e276250",
+   "position": {
+    "x": 146.49,
+    "y": 122.358
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "340d0199-b617-4b4b-9a78-ff196d1502db",
+   "position": {
+    "x": 104.715,
+    "y": 136.602
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "15a66076-9a98-4a88-b780-f61875ee1783",
+   "position": {
+    "x": 177.15,
+    "y": 40.703
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "ecd68f19-b990-4fd0-b66f-b7bd3a7bffb3",
+   "position": {
+    "x": 163.0,
+    "y": 46.707
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "c8568fa3-14fc-42e4-8e39-416178101fc9",
+   "position": {
+    "x": 201.43,
+    "y": 36.377
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "863b3081-73af-4df9-afa3-7e186f96d6bb",
+   "position": {
+    "x": 231.562,
+    "y": 136.793
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "405bf95f-7e54-4391-b6ff-2ddccfa83954",
+   "position": {
+    "x": 78.022,
+    "y": 100.127
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "102fdabd-105b-4b2e-80c1-33a66ea63513",
+   "position": {
+    "x": 97.0,
+    "y": 92.977
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "ba615f5e-f14f-4e66-923e-fea0575ebf34",
+   "position": {
+    "x": 121.69,
+    "y": 102.777
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "9f69889b-a755-4318-aa46-05ace901c789",
+   "position": {
+    "x": 239.843,
+    "y": 26.328
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "51b32750-d606-4c0f-bce1-2e1b96387fd7",
+   "position": {
+    "x": 200.935,
+    "y": 32.888
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  },
+  {
+   "action": "update",
+   "id": "869b61ba-024d-46c2-92e9-d3b3cbf989ff",
+   "position": {
+    "x": 143.157,
+    "y": 26.672
+   },
+   "rotation": 0,
+   "sizeMm": 1.0,
+   "widthMm": 0.15
+  }
+ ],
+ "report": {
+  "placed": [
+   [
+    "AUX D2 1:3V3 2:IN 3:GND",
+    [
+     39.78,
+     45.59
+    ],
+    90,
+    0.8
+   ],
+   [
+    "AUX D3 1:3V3 2:IN 3:GND",
+    [
+     39.78,
+     65.08
+    ],
+    90,
+    0.8
+   ],
+   [
+    "AUX D4 1:3V3 2:IN 3:GND",
+    [
+     39.78,
+     85.58
+    ],
+    90,
+    0.8
+   ],
+   [
+    "AUX D5 1:3V3 2:IN 3:GND",
+    [
+     39.78,
+     104.08
+    ],
+    90,
+    0.8
+   ],
+   [
+    "AUX D6 1:3V3 2:IN 3:GND",
+    [
+     39.78,
+     121.58
+    ],
+    90,
+    0.8
+   ],
+   [
+    "AUX D7 1:3V3 2:IN 3:GND",
+    [
+     39.78,
+     139.09
+    ],
+    90,
+    0.8
+   ],
+   [
+    "12V DC IN 1:+ 2:GND",
+    [
+     60.55,
+     155.72
+    ],
+    0,
+    0.8
+   ],
+   [
+    "RS-485 ISO 1:A 2:B 3:ISOGND",
+    [
+     77.08,
+     165.72
+    ],
+    0,
+    0.8
+   ],
+   [
+    "485 TERM",
+    [
+     86.0,
+     150.67
+    ],
+    0,
+    0.8
+   ],
+   [
+    "CAN 1:H 2:L 3:GND",
+    [
+     101.08,
+     165.72
+    ],
+    0,
+    0.8
+   ],
+   [
+    "CAN TERM",
+    [
+     109.0,
+     145.88
+    ],
+    0,
+    0.8
+   ],
+   [
+    "SERVO 12V IN 1:+ 2:GND",
+    [
+     118.55,
+     166.15
+    ],
+    0,
+    0.8
+   ],
+   [
+    "SERVO OUT 1:12V 2:GND 3:PWM",
+    [
+     138.34,
+     166.15
+    ],
+    0,
+    0.8
+   ],
+   [
+    "SPEC INT 1:INT 2:GND",
+    [
+     154.79,
+     165.72
+    ],
+    0,
+    0.8
+   ],
+   [
+    "PD4 1:PD 2:GND",
+    [
+     166.54,
+     165.72
+    ],
+    0,
+    0.8
+   ],
+   [
+    "PD3 1:PD 2:GND",
+    [
+     180.54,
+     165.72
+    ],
+    0,
+    0.8
+   ],
+   [
+    "RTD 1:HI 2:GND",
+    [
+     196.54,
+     165.72
+    ],
+    0,
+    0.8
+   ],
+   [
+    "PD1 1:PD 2:GND",
+    [
+     246.83,
+     101.1
+    ],
+    0,
+    0.8
+   ],
+   [
+    "PD2 1:PD 2:GND",
+    [
+     246.83,
+     117.1
+    ],
+    0,
+    0.8
+   ],
+   [
+    "VALVE1 SSR 1:CMD+ 2:RET",
+    [
+     248.83,
+     70.52
+    ],
+    0,
+    0.8
+   ],
+   [
+    "VALVE2 SSR 1:CMD+ 2:RET",
+    [
+     248.83,
+     85.52
+    ],
+    0,
+    0.8
+   ],
+   [
+    "ILLUM 1-4:LED1-4 5-8:GND",
+    [
+     244.4,
+     37.06
+    ],
+    90,
+    0.8
+   ],
+   [
+    "pH BNC 1:GLASS 2:REF",
+    [
+     243.74,
+     133.97
+    ],
+    0,
+    0.8
+   ],
+   [
+    "PUMP1 1:12V 2:CMD 3:RET",
+    [
+     179.74,
+     39.47
+    ],
+    0,
+    0.8
+   ],
+   [
+    "PUMP2 1:12V 2:CMD 3:RET",
+    [
+     192.57,
+     20.77
+    ],
+    0,
+    0.8
+   ],
+   [
+    "PUMP3 1:12V 2:CMD 3:RET",
+    [
+     246.6,
+     20.77
+    ],
+    0,
+    0.8
+   ],
+   [
+    "LEVEL 1:3V3 2:IN 3:GND",
+    [
+     137.24,
+     24.45
+    ],
+    0,
+    0.8
+   ],
+   [
+    "SPEC I2C 1:GND 2:3V3 3:SDA 4:SCL",
+    [
+     196.72,
+     53.75
+    ],
+    90,
+    0.8
+   ],
+   [
+    "CAMERA CSI 3V3 LOGIC",
+    [
+     84.0,
+     22.75
+    ],
+    0,
+    0.8
+   ],
+   [
+    "GIGABIT ETH",
+    [
+     210.86,
+     158.21
+    ],
+    0,
+    0.8
+   ],
+   [
+    "MCU SWD PIN1:VTREF 3V3",
+    [
+     133.78,
+     114.8
+    ],
+    0,
+    0.8
+   ],
+   [
+    "CM4 SOCKET",
+    [
+     111.38,
+     61.48
+    ],
+    0,
+    0.8
+   ],
+   [
+    "STM32 CTRL",
+    [
+     121.69,
+     101.45
+    ],
+    0,
+    0.8
+   ],
+   [
+    "3V3 BUCK",
+    [
+     163.57,
+     91.1
+    ],
+    0,
+    0.8
+   ],
+   [
+    "5V BUCK",
+    [
+     106.81,
+     97.27
+    ],
+    0,
+    0.8
+   ],
+   [
+    "PCB TEMP",
+    [
+     219.2,
+     127.45
+    ],
+    0,
+    0.8
+   ],
+   [
+    "CAL EEPROM",
+    [
+     146.49,
+     114.95
+    ],
+    0,
+    0.8
+   ],
+   [
+    "SSR ISO 12V",
+    [
+     128.0,
+     42.75
+    ],
+    0,
+    0.8
+   ],
+   [
+    "SW-EAC  /  ENGINEERING SAMPLE",
+    [
+     175.0,
+     147.67
+    ],
+    0,
+    0.8
+   ],
+   [
+    "SIMPELLER",
+    [
+     175.0,
+     149.17
+    ],
+    0,
+    0.8
+   ],
+   [
+    "D18",
+    145.5,
+    163.17,
+    0,
+    1.0
+   ],
+   [
+    "R100",
+    145.0,
+    156.17,
+    0,
+    1.0
+   ],
+   [
+    "R34",
+    105.36,
+    83.97,
+    0,
+    1.0
+   ],
+   [
+    "R24",
+    108.0,
+    107.96,
+    90,
+    1.0
+   ],
+   [
+    "R60",
+    145.59,
+    33.47,
+    90,
+    0.8
+   ],
+   [
+    "R120",
+    162.88,
+    81.73,
+    0,
+    1.0
+   ],
+   [
+    "C52",
+    208.88,
+    88.97,
+    0,
+    1.0
+   ],
+   [
+    "R106",
+    156.42,
+    36.0,
+    90,
+    0.6
+   ],
+   [
+    "R119",
+    170.06,
+    71.47,
+    0,
+    1.0
+   ],
+   [
+    "R26",
+    110.86,
+    99.92,
+    0,
+    1.0
+   ],
+   [
+    "C47",
+    192.88,
+    88.97,
+    0,
+    1.0
+   ],
+   [
+    "R114",
+    170.06,
+    57.47,
+    0,
+    1.0
+   ],
+   [
+    "C40",
+    213.44,
+    64.77,
+    0,
+    1.0
+   ],
+   [
+    "C67",
+    196.86,
+    138.18,
+    0,
+    1.0
+   ],
+   [
+    "R124",
+    240.56,
+    60.47,
+    0,
+    1.0
+   ],
+   [
+    "R25",
+    102.95,
+    100.23,
+    0,
+    0.6
+   ],
+   [
+    "C73",
+    166.86,
+    138.18,
+    0,
+    1.0
+   ],
+   [
+    "C64",
+    211.56,
+    138.18,
+    0,
+    1.0
+   ],
+   [
+    "R33",
+    96.88,
+    86.47,
+    0,
+    1.0
+   ],
+   [
+    "C70",
+    181.86,
+    138.18,
+    0,
+    1.0
+   ],
+   [
+    "R94",
+    134.48,
+    149.5,
+    0,
+    1.0
+   ],
+   [
+    "R109",
+    170.36,
+    43.47,
+    0,
+    1.0
+   ],
+   [
+    "R59",
+    147.17,
+    39.98,
+    0,
+    1.0
+   ],
+   [
+    "D11",
+    155.4,
+    32.98,
+    90,
+    0.7
+   ],
+   [
+    "D5",
+    57.02,
+    121.83,
+    0,
+    1.0
+   ],
+   [
+    "D17",
+    116.02,
+    139.83,
+    0,
+    1.0
+   ],
+   [
+    "D4",
+    57.02,
+    104.33,
+    0,
+    1.0
+   ],
+   [
+    "D19",
+    200.15,
+    43.52,
+    90,
+    0.8
+   ],
+   [
+    "D6",
+    57.12,
+    138.5,
+    0,
+    1.0
+   ],
+   [
+    "U12",
+    218.9,
+    137.45,
+    0,
+    1.0
+   ],
+   [
+    "U11",
+    213.9,
+    142.5,
+    0,
+    1.0
+   ],
+   [
+    "C24",
+    102.89,
+    110.67,
+    0,
+    1.0
+   ],
+   [
+    "R51",
+    205.9,
+    87.95,
+    0,
+    1.0
+   ],
+   [
+    "R128",
+    135.0,
+    101.75,
+    0,
+    1.0
+   ],
+   [
+    "C42",
+    208.13,
+    69.2,
+    0,
+    1.0
+   ],
+   [
+    "C93",
+    231.5,
+    126.55,
+    0,
+    1.0
+   ],
+   [
+    "C82",
+    204.53,
+    50.1,
+    0,
+    1.0
+   ],
+   [
+    "C78",
+    216.0,
+    119.75,
+    0,
+    1.0
+   ],
+   [
+    "R127",
+    230.5,
+    35.71,
+    90,
+    1.0
+   ],
+   [
+    "R95",
+    118.6,
+    142.75,
+    0,
+    1.0
+   ],
+   [
+    "C54",
+    108.81,
+    112.0,
+    90,
+    0.7
+   ],
+   [
+    "C62",
+    209.0,
+    136.25,
+    0,
+    1.0
+   ],
+   [
+    "R54",
+    222.23,
+    88.7,
+    0,
+    1.0
+   ],
+   [
+    "C12",
+    99.5,
+    105.0,
+    90,
+    1.0
+   ],
+   [
+    "R83",
+    100.23,
+    121.0,
+    0,
+    1.0
+   ],
+   [
+    "R32",
+    101.86,
+    135.09,
+    0,
+    1.0
+   ],
+   [
+    "R39",
+    198.5,
+    47.5,
+    90,
+    1.0
+   ],
+   [
+    "C7",
+    213.27,
+    119.5,
+    0,
+    1.0
+   ],
+   [
+    "R49",
+    205.92,
+    89.16,
+    0,
+    0.8
+   ],
+   [
+    "C92",
+    235.5,
+    126.55,
+    0,
+    1.0
+   ],
+   [
+    "R69",
+    222.41,
+    133.75,
+    0,
+    1.0
+   ],
+   [
+    "R52",
+    206.23,
+    90.6,
+    0,
+    1.0
+   ],
+   [
+    "R115",
+    157.88,
+    65.89,
+    0,
+    1.0
+   ],
+   [
+    "R132",
+    227.0,
+    122.75,
+    0,
+    1.0
+   ],
+   [
+    "C37",
+    212.05,
+    36.1,
+    0,
+    1.0
+   ],
+   [
+    "R50",
+    203.0,
+    94.55,
+    0,
+    1.0
+   ],
+   [
+    "C65",
+    191.59,
+    132.75,
+    0,
+    1.0
+   ],
+   [
+    "R110",
+    157.88,
+    51.89,
+    0,
+    1.0
+   ],
+   [
+    "R105",
+    157.52,
+    40.14,
+    0,
+    1.0
+   ],
+   [
+    "R104",
+    171.5,
+    32.25,
+    90,
+    0.7
+   ],
+   [
+    "C71",
+    161.59,
+    132.75,
+    0,
+    1.0
+   ],
+   [
+    "R55",
+    219.0,
+    94.55,
+    0,
+    1.0
+   ],
+   [
+    "C38",
+    207.3,
+    43.45,
+    90,
+    0.8
+   ],
+   [
+    "R116",
+    157.88,
+    60.36,
+    0,
+    1.0
+   ],
+   [
+    "R70",
+    219.5,
+    131.75,
+    0,
+    1.0
+   ],
+   [
+    "C88",
+    114.99,
+    119.18,
+    0,
+    1.0
+   ],
+   [
+    "R122",
+    246.53,
+    99.5,
+    0,
+    0.8
+   ],
+   [
+    "C25",
+    143.3,
+    124.16,
+    0,
+    1.0
+   ],
+   [
+    "R131",
+    224.5,
+    126.7,
+    90,
+    1.0
+   ],
+   [
+    "C83",
+    195.47,
+    45.33,
+    90,
+    1.0
+   ],
+   [
+    "R99",
+    69.0,
+    39.25,
+    0,
+    1.0
+   ],
+   [
+    "C89",
+    121.53,
+    122.18,
+    0,
+    1.0
+   ],
+   [
+    "R112",
+    212.41,
+    34.5,
+    0,
+    1.0
+   ],
+   [
+    "R67",
+    176.0,
+    117.75,
+    0,
+    1.0
+   ],
+   [
+    "C68",
+    179.0,
+    136.25,
+    0,
+    1.0
+   ],
+   [
+    "R57",
+    222.23,
+    90.6,
+    0,
+    1.0
+   ],
+   [
+    "R56",
+    224.91,
+    87.95,
+    0,
+    1.0
+   ],
+   [
+    "C18",
+    89.88,
+    90.7,
+    0,
+    1.0
+   ],
+   [
+    "C22",
+    89.88,
+    106.3,
+    0,
+    1.0
+   ],
+   [
+    "C17",
+    93.63,
+    87.95,
+    0,
+    1.0
+   ],
+   [
+    "C21",
+    96.98,
+    104.8,
+    0,
+    1.0
+   ],
+   [
+    "C16",
+    86.13,
+    106.3,
+    0,
+    1.0
+   ],
+   [
+    "J19",
+    197.4,
+    139.78,
+    0,
+    1.0
+   ],
+   [
+    "J23",
+    160.6,
+    139.78,
+    0,
+    1.0
+   ],
+   [
+    "D9",
+    100.5,
+    146.28,
+    0,
+    1.0
+   ],
+   [
+    "Q5",
+    241.5,
+    69.22,
+    0,
+    1.0
+   ],
+   [
+    "Q4",
+    171.0,
+    80.22,
+    0,
+    1.0
+   ],
+   [
+    "Q3",
+    171.0,
+    66.22,
+    0,
+    1.0
+   ],
+   [
+    "R82",
+    219.5,
+    24.25,
+    0,
+    1.0
+   ],
+   [
+    "Q1",
+    171.0,
+    38.22,
+    0,
+    1.0
+   ],
+   [
+    "Q2",
+    171.0,
+    52.22,
+    0,
+    1.0
+   ],
+   [
+    "D16",
+    78.0,
+    144.28,
+    0,
+    1.0
+   ],
+   [
+    "U5",
+    91.0,
+    39.72,
+    0,
+    1.0
+   ],
+   [
+    "U14",
+    213.83,
+    40.5,
+    0,
+    1.0
+   ],
+   [
+    "U19",
+    210.67,
+    92.22,
+    0,
+    1.0
+   ],
+   [
+    "U17",
+    194.67,
+    92.22,
+    0,
+    1.0
+   ],
+   [
+    "U15",
+    212.0,
+    73.72,
+    0,
+    1.0
+   ],
+   [
+    "U22",
+    215.83,
+    138.05,
+    0,
+    0.8
+   ],
+   [
+    "U8",
+    114.58,
+    87.45,
+    0,
+    0.8
+   ],
+   [
+    "U9",
+    103.6,
+    90.0,
+    90,
+    0.8
+   ],
+   [
+    "U13",
+    212.0,
+    49.72,
+    0,
+    1.0
+   ],
+   [
+    "D24",
+    255.15,
+    106.37,
+    0,
+    1.0
+   ],
+   [
+    "C76",
+    96.62,
+    126.0,
+    0,
+    1.0
+   ],
+   [
+    "C14",
+    107.07,
+    117.12,
+    0,
+    1.0
+   ],
+   [
+    "C23",
+    85.41,
+    92.13,
+    0,
+    1.0
+   ],
+   [
+    "C19",
+    81.83,
+    95.88,
+    0,
+    1.0
+   ],
+   [
+    "U37",
+    208.92,
+    121.47,
+    0,
+    1.0
+   ],
+   [
+    "D22",
+    201.48,
+    34.7,
+    0,
+    1.0
+   ],
+   [
+    "D12",
+    151.98,
+    39.27,
+    0,
+    1.0
+   ],
+   [
+    "U3",
+    146.49,
+    122.36,
+    0,
+    1.0
+   ],
+   [
+    "U7",
+    104.72,
+    136.6,
+    0,
+    1.0
+   ],
+   [
+    "R103",
+    177.15,
+    40.7,
+    0,
+    1.0
+   ],
+   [
+    "U31",
+    163.0,
+    46.71,
+    0,
+    1.0
+   ],
+   [
+    "J33",
+    201.43,
+    36.38,
+    0,
+    1.0
+   ],
+   [
+    "U38",
+    231.56,
+    136.79,
+    0,
+    1.0
+   ],
+   [
+    "D15",
+    78.02,
+    100.13,
+    0,
+    1.0
+   ],
+   [
+    "L1",
+    97.0,
+    92.98,
+    0,
+    1.0
+   ],
+   [
+    "U36",
+    121.69,
+    102.78,
+    0,
+    1.0
+   ],
+   [
+    "J26",
+    239.84,
+    26.33,
+    0,
+    1.0
+   ],
+   [
+    "J25",
+    200.94,
+    32.89,
+    0,
+    1.0
+   ],
+   [
+    "J14",
+    143.16,
+    26.67,
+    0,
+    1.0
+   ]
+  ],
+  "hidden": [
+   "D20",
+   "C59",
+   "C46",
+   "C51",
+   "C87",
+   "U29",
+   "C20"
+  ],
+  "failed": []
+ }
+}

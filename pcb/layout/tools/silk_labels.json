@@ -1,0 +1,433 @@
+[
+ {
+  "id": "7d1eb8ff-5892-4d5e-90d6-57bd9baa5b1a",
+  "text": "AUX D2 1:3V3 2:IN 3:GND",
+  "anchor": [
+   "J1"
+  ],
+  "rots": [
+   90,
+   0
+  ]
+ },
+ {
+  "id": "6174f5eb-8b5c-41fa-b148-0b2e471562aa",
+  "text": "AUX D3 1:3V3 2:IN 3:GND",
+  "anchor": [
+   "J2"
+  ],
+  "rots": [
+   90,
+   0
+  ]
+ },
+ {
+  "id": "eb385b66-35ad-41a4-80da-bc3be22da8ae",
+  "text": "AUX D4 1:3V3 2:IN 3:GND",
+  "anchor": [
+   "J3"
+  ],
+  "rots": [
+   90,
+   0
+  ]
+ },
+ {
+  "id": "7046dc2e-aadd-4c1b-b19b-5164308e1391",
+  "text": "AUX D5 1:3V3 2:IN 3:GND",
+  "anchor": [
+   "J4"
+  ],
+  "rots": [
+   90,
+   0
+  ]
+ },
+ {
+  "id": "075e4c1f-f8e8-4aca-9149-766b5fee008b",
+  "text": "AUX D6 1:3V3 2:IN 3:GND",
+  "anchor": [
+   "J5"
+  ],
+  "rots": [
+   90,
+   0
+  ]
+ },
+ {
+  "text": "AUX D7 1:3V3 2:IN 3:GND",
+  "anchor": [
+   "J6"
+  ],
+  "rots": [
+   90,
+   0
+  ]
+ },
+ {
+  "id": "089a01bd-b3eb-4e9c-811a-0d195f9d222c",
+  "text": "12V DC IN 1:+ 2:GND",
+  "anchor": [
+   "J12"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "053af95c-18ca-4991-9a39-b601851cdfa6",
+  "text": "RS-485 ISO 1:A 2:B 3:ISOGND",
+  "anchor": [
+   "J27"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "text": "485 TERM",
+  "anchor": [
+   "J28"
+  ],
+  "rots": [
+   0,
+   90
+  ]
+ },
+ {
+  "id": "db01f542-012e-43d3-979d-6971b72f3a1c",
+  "text": "CAN 1:H 2:L 3:GND",
+  "anchor": [
+   "J8"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "d1fa2ae5-cfcb-40d8-a97a-567969bd44da",
+  "text": "CAN TERM",
+  "anchor": [
+   "J7"
+  ],
+  "rots": [
+   0,
+   90
+  ]
+ },
+ {
+  "id": "8fdac485-c562-4bc7-8748-c258e6cd1c92",
+  "text": "SERVO 12V IN 1:+ 2:GND",
+  "anchor": [
+   "J31"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "94874363-396b-4b67-9703-fe7389929407",
+  "text": "SERVO OUT 1:12V 2:GND 3:PWM",
+  "anchor": [
+   "J30"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "d52476b2-497b-40aa-85e2-f513a935892b",
+  "text": "SPEC INT 1:INT 2:GND",
+  "anchor": [
+   "J32"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "1a2cd3a1-1c74-47f3-becf-3f4b2ac2bd87",
+  "text": "PD4 1:PD 2:GND",
+  "anchor": [
+   "J22"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "66899910-6c2b-41ee-869d-1fa37e8ad0b9",
+  "text": "PD3 1:PD 2:GND",
+  "anchor": [
+   "J20"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "ea9918e6-a290-4396-bcae-09199c9042b6",
+  "text": "RTD 1:HI 2:GND",
+  "anchor": [
+   "J29"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "696684f3-0d67-4f0b-abaa-bd7fc7670a66",
+  "text": "PD1 1:PD 2:GND",
+  "anchor": [
+   "J16"
+  ],
+  "rots": [
+   0,
+   90
+  ]
+ },
+ {
+  "id": "faa123b7-b3ef-4c34-9352-b99e101e369e",
+  "text": "PD2 1:PD 2:GND",
+  "anchor": [
+   "J18"
+  ],
+  "rots": [
+   0,
+   90
+  ]
+ },
+ {
+  "id": "3b60a10b-44d4-4161-869b-7b81a506a197",
+  "text": "VALVE1 SSR 1:CMD+ 2:RET",
+  "anchor": [
+   "J34"
+  ],
+  "rots": [
+   0,
+   90
+  ]
+ },
+ {
+  "id": "172357a5-fc9d-45d8-8970-cd396dab33d2",
+  "text": "VALVE2 SSR 1:CMD+ 2:RET",
+  "anchor": [
+   "J35"
+  ],
+  "rots": [
+   0,
+   90
+  ]
+ },
+ {
+  "id": "8ef94d5d-df9e-4d39-9ba9-77b549efa3c2",
+  "text": "ILLUM 1-4:LED1-4 5-8:GND",
+  "anchor": [
+   "J13"
+  ],
+  "rots": [
+   90,
+   0
+  ]
+ },
+ {
+  "text": "pH BNC 1:GLASS 2:REF",
+  "anchor": [
+   "J36"
+  ],
+  "rots": [
+   0,
+   90
+  ]
+ },
+ {
+  "id": "2925d943-0095-4734-aa0a-4408193dc803",
+  "text": "PUMP1 1:12V 2:CMD 3:RET",
+  "anchor": [
+   "J24"
+  ],
+  "rots": [
+   0,
+   90
+  ],
+  "gap": 10
+ },
+ {
+  "id": "45bde87b-f5a5-40a6-9c04-ab7045133914",
+  "text": "PUMP2 1:12V 2:CMD 3:RET",
+  "anchor": [
+   "J25"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "cbef8388-8d09-4272-a3d3-c1790a0efac2",
+  "text": "PUMP3 1:12V 2:CMD 3:RET",
+  "anchor": [
+   "J26"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "text": "LEVEL 1:3V3 2:IN 3:GND",
+  "anchor": [
+   "J14"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "text": "SPEC I2C 1:GND 2:3V3 3:SDA 4:SCL",
+  "anchor": [
+   "J33"
+  ],
+  "rots": [
+   0,
+   90
+  ],
+  "gap": 8
+ },
+ {
+  "id": "c6a47725-3a4c-421d-a52c-6eb19f4ef288",
+  "text": "CAMERA CSI 3V3 LOGIC",
+  "anchor": [
+   "J11"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "733e31db-43fb-47e9-a37f-8673c72b466f",
+  "text": "GIGABIT ETH",
+  "anchor": [
+   "J9"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "c900b5de-d1ba-43bf-9373-a8bdd11c34df",
+  "text": "MCU SWD PIN1:VTREF 3V3",
+  "anchor": [
+   "J15"
+  ],
+  "rots": [
+   0
+  ]
+ },
+ {
+  "id": "edd4a269-ec89-40e9-b21d-be5a7f10686d",
+  "delete": true
+ },
+ {
+  "id": "b5ad4adf-c3e8-4c3a-95e4-6a696a6b0abc",
+  "text": "CM4 SOCKET",
+  "anchor": [
+   "J10"
+  ],
+  "rots": [
+   0
+  ],
+  "gap": 6
+ },
+ {
+  "id": "fac4671b-3347-4421-a92c-050f8e8180fe",
+  "text": "STM32 CTRL",
+  "anchor": [
+   "U36"
+  ],
+  "rots": [
+   0
+  ],
+  "gap": 4
+ },
+ {
+  "id": "c501a7cf-699f-49f3-affc-ee9a979fe89b",
+  "text": "3V3 BUCK",
+  "anchor": [
+   "U1"
+  ],
+  "rots": [
+   0
+  ],
+  "gap": 4
+ },
+ {
+  "id": "e9303094-a251-4f9a-a7bd-07dcc3f5e577",
+  "text": "5V BUCK",
+  "anchor": [
+   "U2"
+  ],
+  "rots": [
+   0
+  ],
+  "gap": 4
+ },
+ {
+  "text": "PCB TEMP",
+  "anchor": [
+   "U10"
+  ],
+  "rots": [
+   0
+  ],
+  "gap": 4
+ },
+ {
+  "id": "67faad85-f0aa-400d-8c02-96b6db6d6c36",
+  "text": "CAL EEPROM",
+  "anchor": [
+   "U3"
+  ],
+  "rots": [
+   0
+  ],
+  "gap": 4
+ },
+ {
+  "id": "50f2f635-c762-49d4-8257-cd5c149ee15f",
+  "text": "SSR ISO 12V",
+  "anchor": [
+   "U35"
+  ],
+  "rots": [
+   0
+  ],
+  "gap": 4
+ },
+ {
+  "id": "19ffffa8-f82a-4c0e-9bcd-f99c07e5764f",
+  "text": "SW-EAC  /  ENGINEERING SAMPLE",
+  "box": [
+   150,
+   150,
+   200,
+   158
+  ],
+  "rots": [
+   0
+  ],
+  "gap": 20
+ },
+ {
+  "id": "48801cfd-b87d-4d4e-a648-7a351a57738d",
+  "text": "SIMPELLER",
+  "box": [
+   150,
+   150,
+   200,
+   158
+  ],
+  "rots": [
+   0
+  ],
+  "gap": 20
+ }
+]

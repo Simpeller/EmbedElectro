@@ -1,0 +1,25 @@
+{
+  "profile": {
+    "id": "pcbway-standard-4layer-1oz",
+    "revision": "2026-09-26.1",
+    "manufacturer": "PCBWay",
+    "process": "standard-rigid-4layer-1oz"
+  },
+  "fabricatorLimits": {
+    "trackWidthMm": 0.127,
+    "clearanceMm": 0.127,
+    "viaDrillMm": 0.3,
+    "annularRingMm": 0.15,
+    "holeToHoleMm": 0.5,
+    "minSlotWidthMm": 0.8,
+    "copperEdgeMm": 0.3
+  },
+  "limits": {
+    "trackWidthMm": 0.127,
+    "clearanceMm": 0.127,
+    "viaDrillMm": 0.3,
+    "annularRingMm": 0.15,
+    "holeToHoleMm": 0.5,
+    "copperEdgeMm": 0.4
+  }
+}

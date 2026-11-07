@@ -8,7 +8,40 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "edge"))
-from sweac_edge import AnomalyEngine, Reading, prototype_grant_mac, run_advisory_stream
+from sweac_edge import (AnomalyEngine, Reading, install_model, prototype_grant_mac,
+                        rollback_model, run_advisory_stream)
+import tempfile
+
+
+class ModelUploadTests(unittest.TestCase):
+    def _upload(self, root, version, payload, digest=None):
+        model = Path(root) / f"in-{version}.tflite"
+        model.write_bytes(payload)
+        manifest = Path(root) / f"in-{version}.json"
+        manifest.write_text(json.dumps({
+            "name": "turbidity", "version": version, "format": "tflite",
+            "sha256": digest or hashlib.sha256(payload).hexdigest()}))
+        return model, manifest
+
+    def test_install_verify_and_rollback(self):
+        with tempfile.TemporaryDirectory() as root:
+            models = Path(root) / "models"
+            install_model(*self._upload(root, "1", b"model-one"), models)
+            self.assertEqual((models / "current" / "model.tflite").read_bytes(), b"model-one")
+            install_model(*self._upload(root, "2", b"model-two"), models)
+            self.assertEqual((models / "current" / "model.tflite").read_bytes(), b"model-two")
+            self.assertEqual((models / "previous" / "model.tflite").read_bytes(), b"model-one")
+            rollback_model(models)
+            self.assertEqual((models / "current" / "model.tflite").read_bytes(), b"model-one")
+
+    def test_bad_hash_keeps_active_model(self):
+        with tempfile.TemporaryDirectory() as root:
+            models = Path(root) / "models"
+            install_model(*self._upload(root, "1", b"good"), models)
+            with self.assertRaises(ValueError):
+                install_model(*self._upload(root, "2", b"corrupt", "0" * 64), models)
+            self.assertEqual((models / "current" / "model.tflite").read_bytes(), b"good")
+            self.assertFalse(any(p.name.startswith(".stage-") for p in models.iterdir()))
 
 
 class EdgeTests(unittest.TestCase):

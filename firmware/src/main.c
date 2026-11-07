@@ -1,19 +1,34 @@
 /* Bare STM32G474RET6 bring-up image for the current, incomplete PCB.
- * Intentionally commissioning-inhibited: there is no provisioned key, sensor
- * AFE, authenticated MCU/CM4 link, or local-enable input on this revision.
+ * Intentionally commissioning-inhibited: there is no provisioned key,
+ * qualified sensor AFE, authenticated MCU/CM4 link, or local-enable input.
  * Never replace these missing measurements with true in the field.
  */
 #include "stm32g4xx_hal.h"
+#include "sweac_board_pins.h"
 #include "sweac_controller.h"
 #include "sweac_ssr_stm32g474_hal.h"
+#include "sweac_inputs.h"
+#include "sweac_soft_i2c_stm32g474_hal.h"
+#include "sweac_turbidity_stm32g474_hal.h"
+#include "sweac_cm4_stm32g474_hal.h"
+#include "sweac_rtd_stm32g474_hal.h"
 
 static IWDG_HandleTypeDef watchdog;
 static RNG_HandleTypeDef rng;
 static sweac_controller controller;
+static sweac_inputs inputs;
+static sweac_soft_i2c board_i2c;
+static sweac_turbidity_uart turbidity;
+static sweac_cm4_link cm4_link;
+static sweac_rtd water_rtd;
 static uint64_t milliseconds;
 static uint32_t previous_ms;
 
 void SysTick_Handler(void) { HAL_IncTick(); }
+/* AUX J1–J6 have no qualified field receiver. Do not install PA4 EXTI or
+ * report pulses from stale connector copper. The dedicated PC1 level loop
+ * remains separately sampled. Flow/leak safety stays faulted until an
+ * actual qualified independent path and firmware contract are installed. */
 /* HSI16 is the CPU clock; HSI48 supplies the hardware entropy peripheral.
  * No external crystal is present on the PCB. */
 static bool start_hsi16(void) {
@@ -48,9 +63,31 @@ static bool sample(void *unused,sweac_interlocks *out) {
     /* PC5 receives an Ioff-buffered CM4 RUN_PG, which only confirms the
      * module's power/reset state, not that Linux/network is responding. */
     bool cm4_power_good=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_5)==GPIO_PIN_SET;
+    /* Pumps are external SSR-command channels: the board has no onboard
+     * motor driver fault lines (PC13..PC15 are NotConnected in
+     * pcb/main.zen and must never be read as health). The only onboard
+     * actuator fault is the servo eFuse FLT on PF0 (pulled up; LOW=fault). */
+    bool actuators_healthy=
+        HAL_GPIO_ReadPin(GPIOF,SWEAC_GPIO_BIT(SWEAC_SERVO_FAULT_PF_PIN))==GPIO_PIN_SET;
+    uint32_t t=HAL_GetTick();
+    sweac_inputs_sample(&inputs,t,false,
+        HAL_GPIO_ReadPin(GPIOC,SWEAC_GPIO_BIT(SWEAC_IN_LEVEL_PC_PIN))==GPIO_PIN_SET);
+    /* Pumps = channels 0,1,4 (J24, J25, J26); valves 2,3 (J35, J36) alone
+     * require no flow pulse. */
+    sweac_input_status sensed=sweac_inputs_status(&inputs,t,
+                                     (controller.ssr.commanded_mask&SWEAC_SSR_PUMP_MASK)!=0);
     *out=(sweac_interlocks){0};
-    out->supply_ok=cm4_power_good;
-    return true; /* All unimplemented interlocks remain FALSE. */
+    out->supply_ok=cm4_power_good && actuators_healthy;
+    out->levels_safe=sensed.leak_safe && sensed.level_safe;
+    /* TMP102 is ELECTRONICS temperature, not fluid RTD. Pt1000 data is not
+     * valid until the board's measured reference, actual leads and known
+     * standards are integrity-provisioned; none are present on this image. */
+    out->sensors_fresh=sensed.samples_fresh && sensed.flow_present &&
+        sweac_soft_i2c_temperature_fresh(&board_i2c,t) &&
+        sweac_rtd_latest(&water_rtd,t).valid;
+    /* Network, authorizer and local-enable remain FALSE: this build never
+     * energizes an SSR even with closed contact loops and real flow pulses. */
+    return true;
 }
 void HAL_RNG_MspInit(RNG_HandleTypeDef *handle) {
     if (handle->Instance==RNG) __HAL_RCC_RNG_CLK_ENABLE();
@@ -90,19 +127,119 @@ static bool kick(void *unused) {
     (void)unused;
     return HAL_IWDG_Refresh(&watchdog)==HAL_OK;
 }
+/* PA7 TIM3_CH2, PB9 TIM4_CH4 and PB13/PB14 HRTIM1_CHC2/CHD1
+ * drive the four illumination stage PWM inputs (J13 LED1..LED4). No
+ * LED-current/thermal/optical qualification exists: keep all four pins
+ * LOW, never enable timer AF/PWM. PB8 is dedicated BOOT0: leave it as input
+ * with the external pulldown. USART1 ROM bootloader or J15 SWD recover. */
+static void configure_sources_off(void) {
+    const uint32_t pins=SWEAC_LED_BITS|SWEAC_GPIO_BIT(SWEAC_MCU_ALIVE_PB_PIN);
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    HAL_GPIO_WritePin(GPIOB,pins,GPIO_PIN_RESET); /* preload before output mode */
+    GPIO_InitTypeDef led={0};
+    led.Pin=pins;
+    led.Mode=GPIO_MODE_OUTPUT_PP;
+    led.Pull=GPIO_PULLDOWN;
+    led.Speed=GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOB,&led);
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    HAL_GPIO_WritePin(GPIOA,SWEAC_GPIO_BIT(SWEAC_LED1_PA_PIN),GPIO_PIN_RESET);
+    led.Pin=SWEAC_GPIO_BIT(SWEAC_LED1_PA_PIN);
+    HAL_GPIO_Init(GPIOA,&led);
+}
+/* Heartbeat shows only that this MCU loop is alive. It does NOT show field
+ * wiring safety, permission, a running CM4 or a safe-to-power indication. */
+static void pulse_mcu_alive(void) {
+    HAL_GPIO_WritePin(GPIOB,SWEAC_GPIO_BIT(SWEAC_MCU_ALIVE_PB_PIN),
+                      (HAL_GetTick()%500u)<50u ? GPIO_PIN_SET : GPIO_PIN_RESET);
+}
+/* Safe actuator pin configuration: servo PWM (PA15) LOW and its separate
+ * eFuse EN (PB12) LOW; PF0 servo fault input. Pins that are NotConnected
+ * in pcb/main.zen (PC13..PC15, PF1 and reserved PA0..PA3, PB1) are set
+ * to analog mode: never driven and never read. PB15 COND_CS, PB2
+ * COND_RESET_N and PC12 COND_IRQ are assigned to the AD5941, not AUX;
+ * they remain unused until that front end is separately commissioned.
+ * A timed servo pulse generator must be
+ * implemented and tested before commissioning. */
+static void configure_actuators_off(void) {
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    __HAL_RCC_GPIOC_CLK_ENABLE();
+    __HAL_RCC_GPIOF_CLK_ENABLE();
+    HAL_GPIO_WritePin(GPIOA,SWEAC_GPIO_BIT(SWEAC_SERVO_PWM_PA_PIN),GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB,SWEAC_GPIO_BIT(SWEAC_SERVO_EN_PB_PIN),GPIO_PIN_RESET);
+    GPIO_InitTypeDef io={0};
+    io.Mode=GPIO_MODE_OUTPUT_PP;
+    io.Pull=GPIO_PULLDOWN;
+    io.Speed=GPIO_SPEED_FREQ_LOW;
+    io.Pin=SWEAC_GPIO_BIT(SWEAC_SERVO_PWM_PA_PIN);
+    HAL_GPIO_Init(GPIOA,&io);
+    io.Pin=SWEAC_GPIO_BIT(SWEAC_SERVO_EN_PB_PIN);
+    HAL_GPIO_Init(GPIOB,&io);
+    io.Mode=GPIO_MODE_INPUT;
+    io.Pull=GPIO_NOPULL;  /* physical fault pullup on PCB */
+    io.Pin=SWEAC_GPIO_BIT(SWEAC_SERVO_FAULT_PF_PIN);
+    HAL_GPIO_Init(GPIOF,&io);
+    io.Mode=GPIO_MODE_ANALOG;
+    io.Pin=SWEAC_NC_PA_BITS;
+    HAL_GPIO_Init(GPIOA,&io);
+    io.Pin=SWEAC_NC_PB_BITS;
+    HAL_GPIO_Init(GPIOB,&io);
+    io.Pin=SWEAC_NC_PC_BITS;
+    HAL_GPIO_Init(GPIOC,&io);
+    io.Pin=SWEAC_NC_PF_BITS;
+    HAL_GPIO_Init(GPIOF,&io);
+}
 int main(void) {
     HAL_Init();
-    /* Configure PA8 low / PC6..PC9 high BEFORE any potentially failing setup. */
+    sweac_inputs_init(&inputs);
+    /* Preload source outputs OFF and PA8 low / PC6..PC9 and PC0 high
+     * BEFORE any potentially failing clock or peripheral setup. */
+    configure_sources_off();
+    configure_actuators_off();
     sweac_ssr_gpio safe=sweac_ssr_stm32g474_hal_gpio();
     if (!safe.configure_safe(0)) for (;;) { }
     if (!start_hsi16()) for (;;) { }
+    /* PA10 receives bounded advisory frames from CM4; PA9 never transmits.
+     * Parsing does not feed a permission, interlock, field load or watchdog. */
+    sweac_cm4_link_init(&cm4_link);
+    bool cm4_rx_ready=sweac_cm4_stm32g474_start();
+    sweac_cm4_link_io cm4_rx=sweac_cm4_stm32g474_rx_io();
+    /* PB10/PB11 lack I2C2 AF on this G474. A failed GPIO/TIM5 setup leaves
+     * temperature permanently invalid and all control outputs inhibited. */
+    (void)sweac_soft_i2c_stm32g474_start(&board_i2c,HAL_GetTick());
+    /* ADC SPI1 reads only; its unprovisioned RTD is diagnostic, never an
+     * actuator permission. Any ID/SPI/config/cal failure stays invalid. */
+    (void)sweac_rtd_stm32g474_start(&water_rtd,HAL_GetTick());
     if (!start_rng()) for (;;) { }
+    /* Board source now supplies ADM2587EBRWZ VCC from V3V3 rather than V5
+     * (ADI Rev H: VIH=0.7*VCC for DE/RE/TxD; 5V needed >=3.5V HIGH).
+     * PCB synchronization alone is not interface qualification: verify
+     * PC11 RxD voltage, rail budget, isolator power sequence, isolated
+     * field wiring and probe supply before enabling this optional poller.
+     * This define is deliberately absent from platformio.ini; no probe
+     * receives 12..24V field power from this board or firmware. */
+    bool turbidity_ready=false;
+#ifdef SWEAC_TURBIDITY_ELECTRICAL_INTERFACE_VALIDATED
+    turbidity_ready=sweac_turbidity_stm32g474_start(&turbidity,HAL_GetTick());
+#endif
     __HAL_RCC_GPIOC_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
     GPIO_InitTypeDef input={0};
-    input.Pin=GPIO_PIN_5;
+    /* PC1 is the separately wired level contact (J14); PC5 is CM4 RUN_PG.
+     * AUX pins PC2/3/4 and PA4/5/6 are deliberately left analog/Hi-Z. */
+    input.Pin=SWEAC_GPIO_BIT(SWEAC_IN_LEVEL_PC_PIN)|SWEAC_GPIO_BIT(SWEAC_CM4_PG_PC_PIN);
     input.Mode=GPIO_MODE_INPUT;
-    input.Pull=GPIO_NOPULL; /* 100k external pulldown. */
+    input.Pull=GPIO_NOPULL; /* board has independent default-low bias */
     HAL_GPIO_Init(GPIOC,&input);
+    input.Mode=GPIO_MODE_ANALOG;
+    input.Pull=GPIO_NOPULL;
+    input.Pin=SWEAC_GPIO_BIT(SWEAC_IN_D5_PC_PIN)|SWEAC_GPIO_BIT(SWEAC_IN_D6_PC_PIN)|
+              SWEAC_GPIO_BIT(SWEAC_IN_D7_PC_PIN);
+    HAL_GPIO_Init(GPIOC,&input);
+    input.Pin=SWEAC_GPIO_BIT(SWEAC_IN_FLOW_PA_PIN)|SWEAC_GPIO_BIT(SWEAC_IN_LEAK_PA_PIN)|
+              SWEAC_GPIO_BIT(SWEAC_IN_D4_PA_PIN);
+    HAL_GPIO_Init(GPIOA,&input);
     /* 32kHz nominal LSI, /256, reload 125: ~1 s nominal. LSI tolerance
      * and power-off response must be measured, not assumed. Option-byte BOR
      * level must be provisioned with the SWD commissioning procedure. */
@@ -118,12 +255,30 @@ int main(void) {
     hw.load_key=unavailable_key;
     hw.feed_watchdog=kick;
     hw.gpio=safe;
-    /* This revision always fails commissioning. Hardware watchdog resets
-     * continuously; all outputs remain biased OFF between resets. */
-    if (!sweac_controller_start(&controller,hw)) for (;;) { }
+    /* This revision always fails commissioning: never feed the watchdog
+     * here. Safe output latches stay OFF while the optional read-only probe
+     * polls, until the watchdog resets the board. No probe measurement can
+     * make sweac_controller_start succeed or grant actuator authority. */
+    if (!sweac_controller_start(&controller,hw)) for (;;) {
+        pulse_mcu_alive();
+        sweac_soft_i2c_stm32g474_poll(&board_i2c,HAL_GetTick());
+        sweac_rtd_poll(&water_rtd,HAL_GetTick());
+        if (cm4_rx_ready) sweac_cm4_link_poll(&cm4_link,cm4_rx,HAL_GetTick());
+        if (turbidity_ready)
+            sweac_turbidity_uart_poll(&turbidity,HAL_GetTick());
+    }
     for (;;) {
+        pulse_mcu_alive();
         uint64_t t=now_ms(0);
+        /* Safety tick first; the software I2C poll never blocks or executes
+         * within read_interlocks. No measurement grants CM4 authority. */
         if (t-controller.last_tick_ms>=1u && !sweac_controller_tick(&controller))
             for (;;) { } /* Stop feeding watchdog and reset safely. */
+        sweac_soft_i2c_stm32g474_poll(&board_i2c,(uint32_t)t);
+        sweac_rtd_poll(&water_rtd,(uint32_t)t);
+        if (cm4_rx_ready) sweac_cm4_link_poll(&cm4_link,cm4_rx,(uint32_t)t);
+        if (turbidity_ready)
+            sweac_turbidity_uart_poll(&turbidity,(uint32_t)t);
+        /* Never pass turbidity data to sweac_controller authorization. */
     }
 }

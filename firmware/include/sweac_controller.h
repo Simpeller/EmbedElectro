@@ -33,6 +33,10 @@ bool sweac_controller_start(sweac_controller *c, sweac_platform hw);
  * Hardware watchdog must independently reset the MCU on a stalled call.
  * Return true only for a successfully serviced control iteration. */
 bool sweac_controller_tick(sweac_controller *c);
+/* MCU-local validated process demand, never an RPC/CM4 interface. Changing
+ * phases or stopping revokes the signed grant and cuts PA8 immediately.
+ * Caller must verify real measurements, physical enable and process limits. */
+bool sweac_controller_local_request(sweac_controller *c, uint8_t mask);
 /* Link events are not intrinsically authenticated. Production transport must
  * authenticate health and grants; invoke only after verifying the peer. */
 bool sweac_controller_heartbeat(sweac_controller *c, bool sbc, bool network);

@@ -1,0 +1,36 @@
+# ASSET-ONLY mapping fixture for TI ADS8688AIDBTR / DBT0038A.
+# NOT a protected signal front end, NOT connected to J1-J6, NOT safe to power.
+# TI SBAS680 section 6 (38-pin table) and MPDS368A 4220221/A land pattern.
+GND = Ground()
+V5 = Power(voltage="5V")
+V3V3 = Power(voltage="3.3V")
+IN_P = [Net("ADC_AIN%dP" % i) for i in range(8)]
+IN_G = [Net("ADC_AIN%dGND" % i) for i in range(8)]
+SDI = Net("SDI_TEST")
+RST_PD = Net("RST_PD_TEST")
+DAISY = Net("DAISY_TEST")
+REFIO = Net("REFIO_TEST")
+REFCAP = Net("REFCAP_TEST")
+AUX_IN = Net("AUX_IN_TEST")
+ALARM = Net("ALARM_TEST")
+SDO = Net("SDO_TEST")
+SCLK = Net("SCLK_TEST")
+CS = Net("CS_TEST")
+Component(name="ADS8688A_ASSET_PIN_MAPPING_ONLY",
+    part=Part(mpn="ADS8688AIDBTR", manufacturer="Texas Instruments"),
+    symbol=Symbol(library="vendor/ADS8688AIDBTR_CANDIDATE.kicad_sym", name="ADS8688AIDBTR_CANDIDATE"),
+    footprint=File("vendor/AUX_Qualified.pretty/ADS8688A_DBT0038A.kicad_mod"),
+    prefix="U", pins={"SDI": SDI, "RST/PD": RST_PD, "DAISY": DAISY,
+        "REFSEL": GND, "REFIO": REFIO, "REFGND": GND, "REFCAP": REFCAP,
+        "AGND": GND, "AVDD": V5, "AUX_IN": AUX_IN, "AUX_GND": GND,
+        "AIN_0P": IN_P[0], "AIN_0GND": IN_G[0],
+        "AIN_1P": IN_P[1], "AIN_1GND": IN_G[1],
+        "AIN_2P": IN_P[2], "AIN2_GND": IN_G[2],
+        "AIN_3P": IN_P[3], "AIN_3GND": IN_G[3],
+        "AIN_4P": IN_P[4], "AIN_4GND": IN_G[4],
+        "AIN_5P": IN_P[5], "AIN_5GND": IN_G[5],
+        "AIN_6P": IN_P[6], "AIN_6GND": IN_G[6],
+        "AIN_7P": IN_P[7], "AIN_7GND": IN_G[7],
+        "DGND": GND, "DVDD": V3V3, "ALARM": ALARM, "SDO": SDO,
+        "SCLK": SCLK, "CS": CS})
+Board(name="ads8688a-asset-fixture", layout_path="review-fixture", layers=6)

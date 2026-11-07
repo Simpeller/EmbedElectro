@@ -1,0 +1,21 @@
+# ASSET-ONLY validation fixture; NOT the controller schematic, NOT a usable AUX power channel.
+# ADI Rev 1 pins 1..12, EP; manufacturing drawings 90-0397 rev E and 21-0664 rev E.
+V_IN = Power(voltage="12V")
+V_OUT = Power(voltage="12V")
+GND = Ground()
+OVLO_TEST = Net()
+UVLO_TEST = Net()
+EN_TEST = Net()
+CLMODE_TEST = Net()
+SETI_TEST = Net()
+FLAG_TEST = Net()
+UVOV_TEST = Net()
+Component(name="MAX17608_ASSET_PIN_MAPPING_ONLY",
+          part=Part(mpn="MAX17608ATC+T", manufacturer="Analog Devices"),
+          symbol=Symbol(library="vendor/MAX17608ATC_T_CANDIDATE.kicad_sym", name="MAX17608ATC_T_CANDIDATE"),
+          footprint=File("vendor/AUX_Qualified.pretty/MAX17608ATC_TDFN12_TD1233-1C.kicad_mod"),
+          prefix="U", pins={"IN": V_IN, "OUT": V_OUT, "OVLO": OVLO_TEST,
+                           "UVLO": UVLO_TEST, "EN": EN_TEST, "CLMODE": CLMODE_TEST,
+                           "GND": GND, "SETI": SETI_TEST, "FLAG": FLAG_TEST,
+                           "UVOV": UVOV_TEST, "EP": GND})
+Board(name="max17608-asset-fixture", layout_path="review-fixture", layers=6)

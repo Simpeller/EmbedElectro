@@ -1,0 +1,1086 @@
+# embedr:schematic-graphic {"id":"graphic-cf6bc4d6-5abe-4e98-97c7-9443a531baa4","type":"section","x":3283.803850816388,"y":3357.1857094795005,"strokeWidth":1.5,"lineStyle":"solid","width":180,"height":100,"text":"Section","fontSize":24,"bold":true}
+# SW-EAC four-layer electrical design in progress. NOT a functioning controller.
+# See docs/integration-validation.md before ordering or applying power.
+# Verified physical variants: ST STM32G474RET6 LQFP64 and Raspberry Pi
+# CM4102016 module seated in two Hirose DF40C-100DS-0.4V(51) sockets.
+# 24V->5V first-stage power is now present but is NOT a verified powered design.
+# Analogue and most field-interface circuits remain absent; isolated SSR
+# command drivers are now in source, but have not passed physical validation.
+# NotConnected pins represent UNUSED pins IN THIS DRAFT ONLY, not the final
+# controller pin assignment. UART now has powered-off isolation; other required
+# processor peripherals are NOT yet connected. DO NOT ENERGIZE.
+
+GND = Ground()
+V5 = Power(voltage="5V")
+V3V3 = Power(voltage="3.3V")
+AVDD = Power(voltage="3.3V")
+NRST = Net()
+MCU_RX = Net()
+MCU_TX = Net()
+# Distinct rails on either side of three partial-power-down protected buffers.
+# Raspberry Pi CM4 datasheet section 5.1 prohibits back-power before its +5V.
+PI_TX = Net()  # GPIO14 CM4 -> MCU USART1_RX PA10
+PI_RX = Net()  # GPIO15 CM4 <- MCU USART1_TX PA9
+CM4_RUN_PG = Net()
+MCU_CM4_POWER_GOOD = Net()  # PC5 input; NOT a Linux-alive signal.
+SWDIO = Net()
+SWCLK = Net()
+CM4_VREF = Power(voltage="3.3V") # CM4 output; NOT the MCU supply.
+ETH_P = [Net("ETH_TRD%d_P" % i) for i in range(4)]
+ETH_N = [Net("ETH_TRD%d_N" % i) for i in range(4)]
+ETH_CT = Net()
+ETH_GREEN_K = Net()
+ETH_YELLOW_K = Net()
+ETH_LED_SPEED = Net()
+ETH_LED_ACTIVITY = Net()
+ADC_SCLK = Net() # STM32 PB3 SPI1_SCK; firmware driver is NOT implemented.
+ADC_MISO = Net() # PB4 SPI1_MISO/DOUT_RDY; no conversion claim yet.
+ADC_MOSI = Net() # PB5 SPI1_MOSI.
+ADC_CS = Net() # PB6 active-low chip select; external pull-up required.
+ADC_REGCAPD = Net()
+ADC_REGCAPA = Net()
+ADC_REF2V5 = Net()
+RTD_IEXC = Net()
+RTD_HI = Net()
+RTD_SENSE_HI = Net()
+RTD_SENSE_LO = Net()
+VIN_RAW = Net()
+VIN_FUSED = Net()
+VIN_PROTECTED = Power(voltage="24V") # nominal AFTER the reverse-polarity diode
+SW_5V = Net()
+BOOT_5V = Net()
+VCC_5V = Power(voltage="3.3V") # INTERNAL buck bias, not a system supply
+FB_5V = Net()
+BUCK_PGOOD = Net()
+FB_3V3 = Net()
+BUCK_3V3_PGOOD = Net()
+SS_3V3 = Net()
+SSR_V12 = Power(voltage="12V")
+SSR_RETURN = Ground()  # Separate galvanic domain, NEVER tie to logic GND.
+SSR_MASTER_EN = Net()  # PA8 high ONLY for valid MCU interlock/permission.
+SSR_MASTER_GATE = Net()
+SSR_MASTER_MID = Net()
+SSR_LED_SUPPLY = Net()
+SSR_CH_GPIO = [Net("SSR_CH_%d_GPIO" % (i+1)) for i in range(5)]  # PC6..PC9, PC0, active-LOW.
+SSR_LED_A = [Net("SSR_CH_%d_LED_A" % (i+1)) for i in range(5)]
+SSR_GATE = [Net("SSR_CH_%d_GATE" % (i+1)) for i in range(5)]
+SSR_PSW = [Net("SSR_CH_%d_PSW" % (i+1)) for i in range(5)]
+SSR_OUT_POS = [Net("SSR_CH_%d_OUT_POS" % (i+1)) for i in range(5)]
+# Six 3.3V logic inputs D2..D7, plus one CAN and one RS-485 bus = eight
+# external digital interfaces. D8..D13 terminals have been removed.
+AUX_INPUT_MCU = [Net("AUX_D%d_MCU" % (i+2)) for i in range(6)]
+AUX_INPUT_FIELD = [Net("AUX_D%d_FIELD" % (i+2)) for i in range(6)]
+AUX_3V3_FIELD = [Net("AUX_D%d_3V3" % (i+2)) for i in range(6)]
+# The first two existing AUX circuits are assigned to 3.3V-only flow/leak
+# after their actual transducers have been selected; D4..D7 stay spare.
+RS485_TX = Net()
+RS485_RX = Net()
+RS485_DE = Net()
+RS485_A = Net()
+RS485_B = Net()
+RS485_TERM_LINK = Net()
+RS485_ISOGND = Ground() # isolated field-side reference: NOT logic GND/SSR_RETURN
+RS485_VISO_RAW = Power(voltage="3.3V") # ADM2587E integrated converter pin 12
+RS485_VISO = Power(voltage="3.3V") # ADM2587E pin 19 after EMI bead
+CAN_TX = Net()
+CAN_RX = Net()
+CAN_H = Net()
+CAN_L = Net()
+CAN_TERM_LINK = Net()
+I2C2_SCL = Net() # STM32 PB10 I2C2_SCL AF4; onboard temperature.
+I2C2_SDA = Net() # STM32 PB11 I2C2_SDA AF4; onboard temperature.
+BOARD_TEMP_ALERT = Net() # STM32 PB7 GPIO input; open-drain alert, normally high.
+
+# Camera0 is the CM4 two-lane CSI-2 port; no MCU DCMI/USB proxy.
+CAM_D0_N = Net()
+CAM_D0_P = Net()
+CAM_D1_N = Net()
+CAM_D1_P = Net()
+CAM_CLK_N = Net()
+CAM_CLK_P = Net()
+CAM_I2C_SCL = Net()
+CAM_I2C_SDA = Net()
+CAM_ENABLE = Net()  # CM4 Camera_GPIO / camera IO0 / power switch EN.
+CAM_TRIGGER = Net() # CM4 GPIO4 to FPC IO1; camera-specific function must be confirmed.
+CAM_FAULT_N = Net() # CM4 GPIO5 senses camera current limit or short.
+CAM_V3V3_PROTECTED = Power(voltage="3.3V")
+CAM_ILIM = Net() # TPS2553 current threshold resistor pin.
+
+# Onboard optical drive/readout and one external, cable-mated spectrum sensor.
+LED_PWM = [Net("LED_%d_PWM" % (i+1)) for i in range(2)]
+LED_CTRL = [Net("LED_%d_CTRL" % (i+1)) for i in range(2)]
+LED_SET = [Net("LED_%d_SET" % (i+1)) for i in range(2)]
+LED_SW = [Net("LED_%d_SW" % (i+1)) for i in range(2)]
+LED_CATHODE = [Net("LED_%d_CATHODE" % (i+1)) for i in range(2)]
+OPT_BIAS = Net() # ~1.03V divider from AVDD, not a calibrated reference.
+OPT_PD_SUM = [Net("OPT_PD_%d_SUM" % (i+1)) for i in range(4)]
+OPT_OUT = [Net("OPT_PD_%d_OUT" % (i+1)) for i in range(4)]
+OPT_GAIN_LINK = [Net("OPT_PD_%d_GAIN_LINK" % (i+1)) for i in range(4)]
+OPT_ADC = [Net("OPT_PD_%d_ADC" % (i+1)) for i in range(4)]
+SPEC_V3V3 = Power(voltage="3.3V")
+SPEC_ILIM = Net()
+SPEC_SCL = Net() # CM4 GPIO3 I2C1; separate from CSI0 SCL0.
+SPEC_SDA = Net() # CM4 GPIO2 I2C1.
+SPEC_INT_FIELD = Net()
+SPEC_INT_CM4 = Net() # CM4 GPIO6 (AS7341 breakout INT pad).
+SPEC_FAULT_N = Net() # CM4 GPIO7, switch FAULT output.
+
+
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+Resistor = Module("@stdlib/generics/Resistor.zen")
+FerriteBead = Module("@stdlib/generics/FerriteBead.zen")
+PinHeader = Module("@stdlib/generics/PinHeader.zen")
+Tvs = Module("@stdlib/generics/Tvs.zen")
+TWO_N7002LT1G = Module("./components/2n7002/zener/TWO_N7002LT1G.zen")
+TERMINAL_BLOCK_3P_5_08MM = Module("./components/terminal-block-3p-5-08mm/zener/TERMINAL_BLOCK_3P_5_08MM.zen")
+AT24C256C_SSHL_T = Module("./components/at24c256c-sshl-t/zener/AT24C256C_SSHL_T.zen")
+
+# Implemented functions and location (all on this board unless stated):
+# J input + F fuse + D series polarity diode + TVS clamp -> protected 24V;
+# U buck + L + Cin/Cout + FB + boot/BIAS/VCC decoupling -> 5V rail;
+# TPS82130 IC+inductor soldered MicroSiP with divider, SS, Cin/Cout -> 3V3.
+# Off-board: 24V SELV supply, wet probes, five SSR/load assemblies and CM4
+# plug-in compute module; none is replaced by a terminal-only endpoint.
+# Unimplemented on board: most probe AFEs, other IO, CM4 USB;
+# Gigabit Ethernet is added as a schematic path but unrouted/unverified.
+# SSR hardware is schematic-only pending physical barrier/bench validation.
+
+# Onboard electronics temperature: TI TMP102AIDRLR, 6-pin DRL SOT563
+# (SBOS397I §4 pin table, §7.2 5k pullups, 10nF local bypass;
+# TI MPDS159I DRL0006A 0.5mm pitch and 0.67x0.30mm land example).
+# Project-local KiCad SOT-563 has six 0.70x0.34mm lands at 0.5mm row
+# pitch and 1.50mm row separation (TI example 1.48mm), pin 1 top left.
+# This measures PCB temperature, not water; sensor placement must be away
+# from switching power and the CM4 heat source. Firmware I2C/alert pending.
+Component(name="ELECTRONICS_TEMP_TMP102", part=Part(mpn="TMP102AIDRLR", manufacturer="Texas Instruments"),
+          symbol=Symbol(library="vendor/TMP102AIDRLR.kicad_sym", name="TMP102AIDRLR"),
+          footprint=File("vendor/Package_TO_SOT_SMD.pretty/SOT-563.kicad_mod"),
+          prefix="U", pins={"SCL": I2C2_SCL, "GND": GND,
+                            "ALERT": BOARD_TEMP_ALERT, "ADD0": GND,
+                            "V+": V3V3, "SDA": I2C2_SDA})
+for label, net in [("I2C2_SCL_PULLUP", I2C2_SCL),
+                   ("I2C2_SDA_PULLUP", I2C2_SDA),
+                   ("BOARD_TEMP_ALERT_PULLUP", BOARD_TEMP_ALERT)]:
+    Resistor(name=label, value="4.7kohm", package="0603",
+             mpn="RC0603FR-074K7L", manufacturer="YAGEO",
+             P1=V3V3, P2=net)
+Capacitor(name="BOARD_TEMP_LOCAL_BYPASS", value="10nF", voltage="50V",
+          dielectric="X7R", package="0603", mpn="GRM188R71H103KA01D",
+          manufacturer="Murata", P1=V3V3, P2=GND)
+
+# Nonvolatile calibration/config storage, NOT cryptographic key protection.
+# Microchip DS20006042C Table 2-1 SOIC pins 1/2/3 address, 4 ground,
+# 5 data, 6 clock, 7 write-protect, 8 VCC. A0..A2 low => I2C 0x50;
+# WP low allows writes (software must verify CRC, version and commit).
+# Shares STM32 I2C2 with TMP102 at 0x48; physical bus timing/EMI untested.
+AT24C256C_SSHL_T(name="CALIBRATION_EEPROM", A0=GND, A1=GND, A2=GND,
+                  GND=GND, SDA=I2C2_SDA, SCL=I2C2_SCL, WP=GND,
+                  VCC=V3V3)
+Capacitor(name="CALIBRATION_EEPROM_BYPASS", value="100nF", voltage="16V",
+          dielectric="X7R", package="0603", mpn="GRM188R71C104KA01D",
+          manufacturer="Murata", P1=V3V3, P2=GND)
+
+# First onboard analog path: AD7124-8BCPZ (ADI Rev F Table 7, pp15-17,
+# Fig129 p94; CP-32-12 5x5 mm, EP3.6, EP=AVSS). This is only a
+# TWO-WIRE Pt1000 measurement prototype, not the conductivity/turbidity
+# chain or a field-safe probe input. Electrical overstress protection and
+# wet-probe isolation/cable qualification remain design blockers.
+# IOUT0 at AIN0 nominal 250uA -> 4.02kohm 0.1% ref -> RTD+ -> Pt1000
+# -> board ground. Ref1 senses across 4.02k. AIN9/10 measure the RTD.
+# Vref_nom=1.005V, Vpt1000(0..100C)=0.250..0.346V and Pmax=87uW
+# (chosen/derived, not a calibrated metrology claim). Probe lead ohms
+# are included in the 2-wire resistance; no 4-wire accuracy implied.
+Component(name="WATER_ADC", part=Part(mpn="AD7124-8BCPZ", manufacturer="Analog Devices"),
+          symbol=Symbol(library="vendor/AD7124-8BCPZ.kicad_sym", name="AD7124-8BCPZ"),
+          footprint=File("vendor/Package_DFN_QFN.pretty/ADI_CP-32-12_5x5mm_P0.5mm_EP3.6mm.kicad_mod"),
+          prefix="U", pins={
+              "REGCAPD": ADC_REGCAPD, "IOVDD": V3V3, "DGND": GND,
+              "AIN0/IOUT/VBIAS": RTD_IEXC,
+              "AIN1/IOUT/VBIAS": NotConnected(),
+              "AIN2/IOUT/VBIAS/P1": OPT_ADC[0],
+              "AIN3/IOUT/VBIAS/P2": OPT_ADC[1],
+              "AIN4/IOUT/VBIAS/P3": OPT_ADC[2],
+              "AIN5/IOUT/VBIAS/P4": OPT_ADC[3],
+              "AIN6/IOUT/VBIAS": NotConnected(),
+              "AIN7/IOUT/VBIAS": NotConnected(),
+              "REFIN1(+)": RTD_IEXC, "REFIN1(-)": RTD_HI,
+              "AIN8/IOUT/VBIAS": NotConnected(),
+              "AIN9/IOUT/VBIAS": RTD_SENSE_HI,
+              "AIN10/IOUT/VBIAS": RTD_SENSE_LO,
+              "AIN11/IOUT/VBIAS": NotConnected(),
+              "AIN12/IOUT/VBIAS": NotConnected(),
+              "AIN13/IOUT/VBIAS": NotConnected(),
+              "AIN14/IOUT/VBIAS/REFIN2(+)": ADC_REF2V5,
+              "AIN15/IOUT/VBIAS/REFIN2(-)": GND,
+              "REFOUT": ADC_REF2V5, "AVSS": GND,
+              "REGCAPA": ADC_REGCAPA, "PSW": NotConnected(),
+              "AVDD": AVDD, "SYNC": V3V3,
+              "DOUT/RDY": ADC_MISO, "DIN": ADC_MOSI,
+              "SCLK": ADC_SCLK, "CLK": NotConnected(),
+              "CS": ADC_CS, "EP": GND,
+          })
+for label, rail in [
+    ("ADC_IOVDD_BYPASS", V3V3), ("ADC_AVDD_BYPASS", AVDD),
+    ("ADC_REGCAPD_BYPASS", ADC_REGCAPD),
+    ("ADC_REGCAPA_BYPASS", ADC_REGCAPA),
+    ("ADC_REFOUT_BYPASS", ADC_REF2V5),
+]:
+    Capacitor(name=label, value="100nF", voltage="16V", dielectric="X7R",
+              package="0603", mpn="GRM188R71C104KA01D",
+              manufacturer="Murata", P1=rail, P2=GND)
+Resistor(name="ADC_CS_IDLE", value="10kohm", package="0603",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=V3V3, P2=ADC_CS)
+Resistor(name="RTD_RATIOMETRIC_REFERENCE", value="4.02kohm", package="0603",
+         mpn="ERA-3AEB4021V", manufacturer="Panasonic",
+         P1=RTD_IEXC, P2=RTD_HI)
+Component(name="RTD_2WIRE_PROBE", part=Part(mpn="1715721", manufacturer="Phoenix Contact"),
+          symbol=Symbol(library="vendor/FieldParts.kicad_sym", name="FIELD_24V"),
+          footprint=File("vendor/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.kicad_mod"),
+          prefix="J", pins={"VIN+": RTD_HI, "VIN-": GND})
+Resistor(name="RTD_SENSE_HI_FILTER", value="1kohm", package="0603",
+         mpn="RC0603FR-071KL", manufacturer="YAGEO", P1=RTD_HI, P2=RTD_SENSE_HI)
+Resistor(name="RTD_SENSE_LO_FILTER", value="1kohm", package="0603",
+         mpn="RC0603FR-071KL", manufacturer="YAGEO", P1=GND, P2=RTD_SENSE_LO)
+Capacitor(name="RTD_DIFFERENTIAL_FILTER", value="10nF", voltage="50V",
+          dielectric="X7R", package="0603", mpn="GRM188R71H103KA01D",
+          manufacturer="Murata", P1=RTD_SENSE_HI, P2=RTD_SENSE_LO)
+
+# TI SN74AXC1T45 SCES882E: 1 VCCA, 2 GND, 3 A, 4 B, 5 DIR,
+# 6 VCCB. DBV SOT-23-6 variant, 3.3V each side. Its Ioff / VCC-isolation
+# prevents either powered processor's UART from sourcing an unpowered peer.
+# A is always MCU V3V3; B is the CM4's own 3.3V OUTPUT, NOT board V3V3.
+# DIR high = A->B (PA9 TX); low = B->A (GPIO14 TX / RUN_PG).
+for label, a, b, direction in [
+    ("MCU_TO_CM4_UART", MCU_TX, PI_RX, V3V3),
+    ("CM4_TO_MCU_UART", MCU_RX, PI_TX, GND),
+    ("CM4_TO_MCU_PG", MCU_CM4_POWER_GOOD, CM4_RUN_PG, GND),
+]:
+    Component(name=label,
+              part=Part(mpn="SN74AXC1T45DBVR", manufacturer="Texas Instruments"),
+              symbol=Symbol(library="vendor/SN74AXC1T45DBVR.kicad_sym", name="SN74AXC1T45DBVR"),
+              footprint=File("vendor/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod"),
+              prefix="U", pins={"VCCA": V3V3, "GND": GND, "A": a,
+                                "B": b, "DIR": direction, "VCCB": CM4_VREF})
+    Capacitor(name=label+"_CM4_BYPASS", value="100nF", voltage="16V",
+              dielectric="X7R", package="0603", mpn="GRM188R71C104KA01D",
+              manufacturer="Murata", P1=CM4_VREF, P2=GND)
+    Capacitor(name=label+"_MCU_BYPASS", value="100nF", voltage="16V",
+              dielectric="X7R", package="0603", mpn="GRM188R71C104KA01D",
+              manufacturer="Murata", P1=V3V3, P2=GND)
+# CMOS UART idle high, including during isolation. RUN_PG defaults LOW on MCU
+# side until the buffered CM4 RUN_PG asserts; does not imply OS readiness.
+for label, rail, signal in [
+    ("MCU_UART_TX_IDLE", V3V3, MCU_TX),
+    ("MCU_UART_RX_IDLE", V3V3, MCU_RX),
+    ("CM4_UART_TX_IDLE", CM4_VREF, PI_TX),
+    ("CM4_UART_RX_IDLE", CM4_VREF, PI_RX),
+]:
+    Resistor(name=label, value="47kohm", package="0603", mpn="RC0603FR-0747KL",
+             manufacturer="YAGEO", P1=rail, P2=signal)
+Resistor(name="MCU_CM4_PG_DEFAULT_LOW", value="100kohm", package="0603",
+         mpn="RC0603FR-07100KL", manufacturer="YAGEO",
+         P1=MCU_CM4_POWER_GOOD, P2=GND)
+
+# Ethernet PHY is integrated in the socketed CM4. The jack includes four
+# 1000BASE-T magnetics. Official CM4IO pinout/whole-jack footprint are used;
+# purchased tab orientation and 3D/edge fit remain unverified.
+Component(name="CM4_GIGABIT_MAGJACK",
+          part=Part(mpn="TRJG0926HENL", manufacturer="Trxcom"),
+          symbol=Symbol(library="vendor/CM4IO.kicad_sym", name="MagJack-A70-112-331N126"),
+          footprint=File("vendor/CM4IO.pretty/TRJG0926HENL.kicad_mod"),
+          prefix="J", pins={
+              "TRD0+": ETH_P[0], "TRD0-": ETH_N[0],
+              "TRD1+": ETH_P[1], "TRD1-": ETH_N[1],
+              "TRD2+": ETH_P[2], "TRD2-": ETH_N[2],
+              "TRD3+": ETH_P[3], "TRD3-": ETH_N[3],
+              "CT": ETH_CT, "VC1": NotConnected(), "VC2": NotConnected(),
+              "VC3": NotConnected(), "VC4": NotConnected(),
+              "LEDG_A": CM4_VREF, "LEDG_K": ETH_GREEN_K,
+              "LEDY_A": CM4_VREF, "LEDY_K": ETH_YELLOW_K,
+              "SHIELD": GND,
+          })
+Capacitor(name="ETH_PHY_CT_BYPASS", value="100nF", voltage="16V",
+          dielectric="X7R", package="0603", mpn="GRM188R71C104KA01D",
+          manufacturer="Murata", P1=ETH_CT, P2=GND)
+# CM4IO colour assignment: green nLED2 (speed), yellow nLED3 (activity).
+Resistor(name="ETH_GREEN_LED_LIMIT", value="470ohm", package="0603",
+         mpn="RC0603FR-07470RL", manufacturer="YAGEO",
+         P1=ETH_GREEN_K, P2=ETH_LED_SPEED)
+Resistor(name="ETH_YELLOW_LED_LIMIT", value="470ohm", package="0603",
+         mpn="RC0603FR-07470RL", manufacturer="YAGEO",
+         P1=ETH_YELLOW_K, P2=ETH_LED_ACTIVITY)
+for label, a, b, c, d in [
+    ("ETH_ESD_PAIRS_01", ETH_P[1], ETH_N[1], ETH_N[0], ETH_P[0]),
+    ("ETH_ESD_PAIRS_23", ETH_P[3], ETH_N[3], ETH_N[2], ETH_P[2]),
+]:
+    # TI DQA shunt ESD: 1,2,4,5 are clamps, 3,8 GND;
+    # 6,7,9,10 are internally N.C., NOT series signal outputs.
+    Component(name=label, part=Part(mpn="TPD4EUSB30DQAR", manufacturer="Texas Instruments"),
+              symbol=Symbol(library="vendor/TPD4EUSB30DQAR.kicad_sym", name="TPD4EUSB30DQAR"),
+              footprint=File("vendor/Package_SON.pretty/TI_DQA_USON-10_2.5x1.0mm_P0.5mm.kicad_mod"),
+              prefix="U", pins={"D1+": a, "D1-": b, "D2+": c, "D2-": d,
+                                "GND": GND, "NC6": NotConnected(),
+                                "NC7": NotConnected(), "NC9": NotConnected(),
+                                "NC10": NotConnected()})
+Component(name="FIELD_24V_IN", part=Part(mpn="1715721", manufacturer="Phoenix Contact"),
+          symbol=Symbol(library="vendor/FieldParts.kicad_sym", name="FIELD_24V"),
+          footprint=File("vendor/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.kicad_mod"),
+          prefix="J", pins={"VIN+": VIN_RAW, "VIN-": GND})
+Component(name="VIN_FUSE", part=Part(mpn="0451003.MRL", manufacturer="Littelfuse"),
+          symbol=Symbol(library="vendor/FieldParts.kicad_sym", name="FUSE_24V"),
+          footprint=File("vendor/Fuse.pretty/Fuse_451_Nano2_2410.kicad_mod"),
+          prefix="F", pins={"IN": VIN_RAW, "OUT": VIN_FUSED})
+Component(name="REVERSE_POLARITY_DIODE", part=Part(mpn="B560C-13-F", manufacturer="Diodes Incorporated"),
+          symbol=Symbol(library="vendor/FieldParts.kicad_sym", name="DIODE_REVERSE"),
+          footprint=File("vendor/Diode_SMD.pretty/D_SMC.kicad_mod"),
+          prefix="D", pins={"A": VIN_FUSED, "K": VIN_PROTECTED})
+Tvs(name="INPUT_TVS", package="DO-214AA", direction="Unidirectional",
+    reverse_standoff_voltage="33V", reverse_clamping_voltage="53.3V", peak_pulse_power="600W",
+    mpn="SMBJ33A", manufacturer="Littelfuse", K=VIN_PROTECTED, A=GND)
+
+# TI SNVSBK5A rev A Table 8-2, 5V / 400kHz reference configuration.
+# 3A upstream fuse chosen for estimated 25W/0.8/18V = 1.74A input;
+# inrush, fuse I^2t and B560C thermal dissipation still need verification.
+# NC7/NC23 float; NC19/27-30 join heat-spreading GND per TI §5.
+Component(name="BUCK_24_TO_5", part=Part(mpn="LM76005RNPR", manufacturer="Texas Instruments"),
+          symbol=Symbol(library="vendor/LM76005RNPR.kicad_sym", name="LM76005RNPR"),
+          footprint=File("vendor/Package_DFN_QFN.pretty/Texas_RNP0030B_WQFN-30-1EP_4x6mm_P0.5mm_EP1.8x4.5mm.kicad_mod"),
+          prefix="U", pins={
+              "SW": SW_5V, "BOOT": BOOT_5V,
+              "VCC": VCC_5V, "BIAS": V5, "RT": NotConnected(),
+              "SS_TRK": NotConnected(), "FB": FB_5V, "AGND": GND,
+              "PGOOD": BUCK_PGOOD, "SYNC_MODE": GND, "EN": VIN_PROTECTED,
+              "NC19": GND, "PVIN": VIN_PROTECTED,
+              "PGND": GND, "NC27": GND, "NC28": GND, "NC29": GND,
+              "NC30": GND, "DAP": GND,
+          })
+Component(name="BUCK_POWER_INDUCTOR",
+          part=Part(mpn="74437358068", manufacturer="Wurth Elektronik"),
+          symbol=Symbol(library="vendor/74437358068.kicad_sym", name="8040_PW5_74437358068"),
+          footprint=File("vendor/Inductor_Wurth.pretty/L_Wurth_WE-LHMI-8040_PW5.kicad_mod"),
+          prefix="L", pins={"1": SW_5V, "2": V5})
+Capacitor(name="BUCK_BOOT", value="470nF", voltage="10V", dielectric="X7R",
+          mpn="GRM188R71A474KA61D", manufacturer="Murata", P1=BOOT_5V, P2=SW_5V)
+Capacitor(name="BUCK_VCC", value="2.2uF", voltage="10V", package="0805", dielectric="X7R",
+          mpn="GRM21BR71A225KA01L", manufacturer="Murata", P1=VCC_5V, P2=GND)
+Capacitor(name="BUCK_BIAS", value="1uF", voltage="10V", dielectric="X5R",
+          mpn="GRM188R61A105KA61D", manufacturer="Murata", P1=V5, P2=GND)
+for i in range(2):
+    Capacitor(name="BUCK_INPUT_%d" % i, value="4.7uF", package="1210", voltage="100V",
+              dielectric="X7S", mpn="GCJ32DC72A475KE01L", manufacturer="Murata",
+              P1=VIN_PROTECTED, P2=GND)
+Capacitor(name="BUCK_INPUT_HF", value="47nF", package="0603", voltage="100V",
+          dielectric="X7R", mpn="C0603C473K1RACAUTO", manufacturer="KEMET",
+          P1=VIN_PROTECTED, P2=GND)
+for i in range(8):
+    Capacitor(name="BUCK_OUTPUT_%d" % i, value="47uF", package="1210", voltage="16V",
+              dielectric="X5R", mpn="GRM32ER61C476KE15L", manufacturer="Murata",
+              P1=V5, P2=GND)
+Resistor(name="BUCK_FB_HIGH", value="100kohm", mpn="RC0603FR-07100KL",
+         manufacturer="YAGEO", P1=V5, P2=FB_5V)
+Resistor(name="BUCK_FB_LOW", value="24.9kohm", mpn="RC0603FR-0724K9L",
+         manufacturer="YAGEO", P1=FB_5V, P2=GND)
+# PGOOD pulled up to the independently generated 3V3 rail.
+Resistor(name="BUCK_PGOOD_PULLUP", value="10kohm", mpn="RC0603FR-0710KL",
+         manufacturer="YAGEO", P1=V3V3, P2=BUCK_PGOOD)
+
+# TI TPS82130 SLVSCY5F §§5,8: on-board soldered eight-pad 3A buck
+# with integrated inductor, not a plug-in compute/power sub-board.
+# 0.8V reference; 301k/96.5k -> 3.2953V chosen nominal. EN ties to 5V;
+# during undervoltage this rail cannot sustain output independently.
+# Its input/output capacitors need DC-bias-effective-capacitance confirmation.
+Component(name="BUCK_5_TO_3V3",
+          part=Part(mpn="TPS82130SILR", manufacturer="Texas Instruments"),
+          symbol=Symbol(library="vendor/TPS82130SILR.kicad_sym", name="TPS82130SILR"),
+          footprint=File("vendor/Package_LGA.pretty/Texas_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm.kicad_mod"),
+          prefix="U", pins={"EN": V5, "VIN": V5, "GND": GND,
+                            "VOUT": V3V3, "FB": FB_3V3,
+                            "PG": BUCK_3V3_PGOOD, "SS_TR": SS_3V3,
+                            "EP": GND})
+Capacitor(name="3V3_BUCK_INPUT", value="10uF", package="1206", voltage="10V",
+          dielectric="X5R", mpn="GRT31CR61A106KE01L", manufacturer="Murata",
+          P1=V5, P2=GND)
+for i in range(2):
+    Capacitor(name="3V3_BUCK_OUTPUT_%d" % i, value="22uF", package="0805", voltage="10V",
+              dielectric="X7S", mpn="C2012X7S1A226M125AC", manufacturer="TDK",
+              P1=V3V3, P2=GND)
+Capacitor(name="3V3_BUCK_SS", value="3.3nF", package="0603", voltage="50V",
+          dielectric="C0G", mpn="GRM1885C1H332JA01D", manufacturer="Murata",
+          P1=SS_3V3, P2=GND)
+Resistor(name="3V3_BUCK_FB_HIGH", value="301kohm", package="0603",
+         mpn="RC0603FR-07301KL", manufacturer="YAGEO", P1=V3V3, P2=FB_3V3)
+Resistor(name="3V3_BUCK_FB_LOW", value="96.5kohm", package="0603",
+         mpn="RT0603DRE0796K5L", manufacturer="YAGEO", P1=FB_3V3, P2=GND)
+Resistor(name="3V3_BUCK_PGOOD_PULLUP", value="10kohm", package="0603",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=V3V3, P2=BUCK_3V3_PGOOD)
+
+# Five paired low-voltage outputs to EXTERNAL SSR control inputs. The
+# Omron G3NA-210B-UTU DC5-24 is an AC-output candidate with <=7mA DC
+# input, NOT selected for a pump/valve until site load/inrush are known.
+# A DC LOAD instead requires a separately rated external DC-output SSR.
+# VIN_PROTECTED at the 18V site floor can be below 18V after the input diode;
+# therefore use the 9-36V RECOM "Z" 4:1 model, not the 18-36V 2:1 model.
+# Manufacturer REC3-RW(Z) rev 1/2024 pp 1,2,6: /H4/A through-hole,
+# without /CTRL pin 1; 2,3=-Vin; 22,23=+Vin; 14=+Vout; 16=-Vout;
+# pins 9 and 11 are physical NC. Output and input returns stay SEPARATE.
+Component(name="SSR_ISOLATED_12V_SUPPLY",
+          part=Part(mpn="REC3-2412SRWZ/H4/A", manufacturer="RECOM Power"),
+          symbol=Symbol(library="vendor/REC3_2412SRWZ_H4_A.kicad_sym", name="REC3_2412SRWZ_H4_A"),
+          footprint=File("vendor/SSR_Isolation.pretty/REC3_2412SRW_H4_A.kicad_mod"),
+          prefix="U", pins={"+VIN": VIN_PROTECTED, "-VIN": GND,
+                            "+VOUT": SSR_V12, "-VOUT": SSR_RETURN,
+                            "NC9": NotConnected(), "NC11": NotConnected()})
+Capacitor(name="SSR_ISO_INPUT", value="4.7uF", voltage="100V", package="1210",
+          dielectric="X7S", mpn="GCJ32DC72A475KE01L", manufacturer="Murata",
+          P1=VIN_PROTECTED, P2=GND)
+Capacitor(name="SSR_ISO_OUTPUT", value="10uF", voltage="25V", package="1206",
+          dielectric="X7R", mpn="GRM31CR71E106KA12L", manufacturer="Murata",
+          P1=SSR_V12, P2=SSR_RETURN)
+# The converter's regulation is specified for >=20% of 250mA = 50mA.
+# 330 || 680 ohm = 222ohm, ~54mA at nominal 12V and >50mA at -2% Vout
+# and +5% resistor tolerance. ~0.65W constantly; derating/thermal test due.
+Resistor(name="SSR_ISO_MIN_LOAD_A", value="330ohm", package="2512", power="1W",
+         mpn="RC2512JK-07330RL", manufacturer="YAGEO", P1=SSR_V12, P2=SSR_RETURN)
+Resistor(name="SSR_ISO_MIN_LOAD_B", value="680ohm", package="2512", power="1W",
+         mpn="RC2512JK-07680RL", manufacturer="YAGEO", P1=SSR_V12, P2=SSR_RETURN)
+
+# Two series N-MOSFETs implement a hardware AND: 3V3_PGOOD high AND MCU
+# master GPIO high are BOTH required to pull the P-MOS gate low. All three
+# gates have passive default-OFF bias; no MCU pin directly feeds SSR field
+# wiring. Firmware must revoke PA8 on network, SBC, permission, sensor, or
+# interlock failure and prove watchdog/BOR timing. A stuck-high MCU is NOT
+# covered by this circuit alone and requires independent site hazard controls.
+Resistor(name="SSR_MASTER_ENABLE_DEFAULT_OFF", value="100kohm", package="0603",
+         mpn="RC0603FR-07100KL", manufacturer="YAGEO", P1=SSR_MASTER_EN, P2=GND)
+Component(name="SSR_MASTER_PERMISSION_NMOS",
+          part=Part(mpn="2N7002LT1G", manufacturer="onsemi"),
+          symbol=Symbol(library="components/2n7002/assets/2n7002-q_nmos_gsd.kicad_sym", name="Q_NMOS_GSD"),
+          footprint=File("components/2n7002/assets/SOT-23-9.0.3.kicad_mod"),
+          prefix="Q", pins={"G": SSR_MASTER_EN, "S": SSR_MASTER_MID, "D": SSR_MASTER_GATE})
+TWO_N7002LT1G(name="SSR_MASTER_POWER_GOOD_NMOS", GATE=BUCK_3V3_PGOOD,
+               SOURCE=GND, DRAIN=SSR_MASTER_MID)
+Resistor(name="SSR_MASTER_GATE_DEFAULT_OFF", value="100kohm", package="0603",
+         mpn="RC0603FR-07100KL", manufacturer="YAGEO", P1=V3V3, P2=SSR_MASTER_GATE)
+Component(name="SSR_LED_RAIL_SWITCH", part=Part(mpn="AO3401A", manufacturer="Alpha & Omega Semiconductor"),
+          symbol=Symbol(library="vendor/PMOS_GSD_SOT23_AO3401A.kicad_sym", name="PMOS_GSD_SOT23_AO3401A"),
+          footprint=File("components/2n7002/assets/SOT-23-9.0.3.kicad_mod"),
+          prefix="Q", pins={"G": SSR_MASTER_GATE, "S": V3V3, "D": SSR_LED_SUPPLY})
+Resistor(name="SSR_LED_RAIL_DISCHARGE", value="100kohm", package="0603",
+         mpn="RC0603FR-07100KL", manufacturer="YAGEO", P1=SSR_LED_SUPPLY, P2=GND)
+
+for i in range(5):
+    # PC6..PC9 and PC0 sink LED current: 180ohm gives >=8.8mA at
+    # V3V3=3.0V, Vf<=1.4V and R<=181.8ohm. Verify Vf over temperature;
+    # TLP291 rank GB guarantees VCEsat<=0.3V at IF=8mA, IC=2.4mA.
+    # Reset/high-Z is OFF, helped by individual 100kohm pullups to V3V3.
+    Resistor(name="SSR_%d_INPUT_LIMIT" % (i+1), value="180ohm", package="0603",
+             mpn="RC0603FR-07180RL", manufacturer="YAGEO",
+             P1=SSR_LED_SUPPLY, P2=SSR_LED_A[i])
+    Resistor(name="SSR_%d_GPIO_DEFAULT_OFF" % (i+1), value="100kohm", package="0603",
+             mpn="RC0603FR-07100KL", manufacturer="YAGEO",
+             P1=V3V3, P2=SSR_CH_GPIO[i])
+    Component(name="SSR_%d_OPTO" % (i+1),
+              part=Part(mpn="TLP291(GB-TP,SE", manufacturer="Toshiba"),
+              symbol=Symbol(library="vendor/TLP291_GB_TP_SE.kicad_sym", name="TLP291_GB_TP_SE"),
+              footprint=File("vendor/SSR_Isolation.pretty/TLP291_SE_SO4.kicad_mod"),
+              prefix="U", pins={"A": SSR_LED_A[i], "K": SSR_CH_GPIO[i],
+                                "C": SSR_GATE[i], "E": SSR_RETURN})
+    # 10k source pullup biases BSS84 OFF. ON: opto sinks ~1.2mA;
+    # hot opto dark current 50uA gives <=0.5V gate droop at 12V.
+    Resistor(name="SSR_%d_GATE_DEFAULT_OFF" % (i+1), value="10kohm", package="0603",
+             mpn="RC0603FR-0710KL", manufacturer="YAGEO",
+             P1=SSR_V12, P2=SSR_GATE[i])
+    Component(name="SSR_%d_HIGHSIDE_PFET" % (i+1),
+              part=Part(mpn="BSS84-7-F", manufacturer="Diodes Incorporated"),
+              symbol=Symbol(library="vendor/PMOS_GSD_SOT23.kicad_sym", name="PMOS_GSD_SOT23"),
+              footprint=File("components/2n7002/assets/SOT-23-9.0.3.kicad_mod"),
+              prefix="Q", pins={"G": SSR_GATE[i], "S": SSR_V12, "D": SSR_PSW[i]})
+    # 680ohm 1W limits a short at 12.24V to <19mA/~0.22W; at the
+    # Omron's 7mA maximum input current it still supplies >=~7V.
+    Resistor(name="SSR_%d_FIELD_CURRENT_LIMIT" % (i+1), value="680ohm", package="2512", power="1W",
+             mpn="RC2512JK-07680RL", manufacturer="YAGEO",
+             P1=SSR_PSW[i], P2=SSR_OUT_POS[i])
+    Resistor(name="SSR_%d_OUTPUT_DISCHARGE" % (i+1), value="100kohm", package="0603",
+             mpn="RC0603FR-07100KL", manufacturer="YAGEO",
+             P1=SSR_OUT_POS[i], P2=SSR_RETURN)
+    Tvs(name="SSR_%d_FIELD_TVS" % (i+1), package="DO-214AA", direction="Bidirectional",
+        reverse_standoff_voltage="15V", reverse_clamping_voltage="24.4V",
+        peak_pulse_power="600W", mpn="SMBJ15CA", manufacturer="Littelfuse",
+        K=SSR_OUT_POS[i], A=SSR_RETURN)
+    if i < 2 or i == 4:
+        # Pump control connector, NOT motor DC power: pin 1 = isolated 12V
+        # auxiliary control supply, pin 2 = isolated return, pin 3 =
+        # optically commanded, 680R-limited positive SSR signal.
+        # Pin 1 is unswitched; NEVER attach pump/motor power or a load needing
+        # a fail-OFF supply here. 3W converter/shared return and load budget
+        # must be checked against the selected off-board SSR receiver.
+        TERMINAL_BLOCK_3P_5_08MM(name="PUMP_%d_SSR_CONTROL" % (3 if i == 4 else i+1),
+                                 PIN_1=SSR_V12, PIN_2=SSR_RETURN,
+                                 PIN_3=SSR_OUT_POS[i])
+    else:
+        Component(name="VALVE_%d_SSR_CONTROL" % (i-1),
+                  part=Part(mpn="1715721", manufacturer="Phoenix Contact"),
+                   symbol=Symbol(library="vendor/SSR_2WIRE_CONTROL.kicad_sym", name="SSR_2WIRE_CONTROL"),
+                   footprint=File("vendor/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.kicad_mod"),
+                   prefix="J", pins={"SSR_CMD+": SSR_OUT_POS[i], "SSR_RET": SSR_RETURN})
+
+# Six independent AUX digital INPUTS. Phoenix Contact 1715734 is a real
+# 3-position 5.08mm terminal, NOT a placeholder for an external sensor AFE.
+# Pin 1 limited +3.3V, pin 2 3.3V-only sensor/dry-contact signal, pin 3 GND.
+# Every AUX connector has exactly three field positions.
+# 33R/1206 2/3W drops 0.165V at chosen <=5mA sensor budget and dissipates
+# 0.33W under a steady 3.3V-to-GND short (25C nominal). This is not a fuse
+# nor a 24V-input guarantee; qualify resistor temperature and supply faults.
+# ESD clamp at field pad ahead of 1k MCU resistor; 10k biases reset LOW.
+# Nexperia PESD3V3S1UL: 3.3V VRWM, unidirectional SOD882, pin 1 K/2 A
+# (November 2025 manufacturer datasheet). No 24V miswire tolerance claim.
+for i in range(6):
+    label = "AUX_D%d" % (i+2)
+    TERMINAL_BLOCK_3P_5_08MM(name=label+"_TERMINAL",
+                            PIN_1=AUX_3V3_FIELD[i],
+                            PIN_2=AUX_INPUT_FIELD[i], PIN_3=GND)
+    Resistor(name=label+"_SUPPLY_LIMIT", value="33ohm", package="1206",
+             power="0.667W", mpn="ERJ-P08J330V", manufacturer="Panasonic",
+             P1=V3V3, P2=AUX_3V3_FIELD[i])
+    Tvs(name=label+"_ESD", package="SOD-882", direction="Unidirectional",
+        reverse_standoff_voltage="3.3V", peak_pulse_power="150W",
+        mpn="PESD3V3S1UL", manufacturer="Nexperia",
+        K=AUX_INPUT_FIELD[i], A=GND)
+    Resistor(name=label+"_INPUT_SERIES", value="1kohm", package="0603",
+             mpn="RC0603FR-071KL", manufacturer="YAGEO",
+             P1=AUX_INPUT_FIELD[i], P2=AUX_INPUT_MCU[i])
+    Resistor(name=label+"_DEFAULT_LOW", value="10kohm", package="0603",
+             mpn="RC0603FR-0710KL", manufacturer="YAGEO",
+             P1=AUX_INPUT_MCU[i], P2=GND)
+
+# Isolated RS-485: ADI ADM2587EBRWZ Rev H Table 10, RW-20 package.
+# Integrated signal+power barrier: GND1(1,3,9,10) -> MCU ground; GND2
+# (11,14,16,20) -> isolated field return, NEVER logic/SSR ground.
+# Half duplex ties Y13 to A18, Z15 to B17. VISOOUT12 feeds VISOIN19
+# through EMI bead, with local isolated reservoir/bypass. 3.3/5V supply
+# rating is in the datasheet; V5 is the chosen logic-side supply.
+# Isolation and emissions require board creepage/clearance and AN-1349
+# placement/return validation; no chassis/shield connection is yet approved.
+Component(name="RS485_ISOLATED_PHY", part=Part(mpn="ADM2587EBRWZ", manufacturer="Analog Devices"),
+          symbol=Symbol(library="vendor/ADM2587EBRWZ.kicad_sym", name="ADM2587EBRWZ"),
+          footprint=File("vendor/Package_SO.pretty/SOIC-20W_7.5x12.8mm_P1.27mm.kicad_mod"),
+          prefix="U", pins={"GND1": GND, "VCC": V5,
+                            "RxD": RS485_RX, "RE": RS485_DE, "DE": RS485_DE,
+                            "TxD": RS485_TX, "GND2": RS485_ISOGND,
+                            "VISOOUT": RS485_VISO_RAW, "VISOIN": RS485_VISO,
+                            "Y": RS485_A, "A": RS485_A,
+                            "Z": RS485_B, "B": RS485_B})
+FerriteBead(name="RS485_ISO_POWER_EMI", package="0603", value="600ohm",
+            frequency="100MHz", current="500mA", mpn="BLM18AG601SN1D",
+            manufacturer="Murata", P1=RS485_VISO_RAW, P2=RS485_VISO)
+for label, rail, ret, val, mpn in [
+    ("RS485_LOGIC_HF", V5, GND, "100nF", "GRM188R71C104KA01D"),
+    ("RS485_LOGIC_BULK", V5, GND, "10uF", "GRT31CR61A106KE01L"),
+    ("RS485_ISO_RAW_BULK", RS485_VISO_RAW, RS485_ISOGND, "10uF", "GRT31CR61A106KE01L"),
+    ("RS485_ISO_VDD_HF", RS485_VISO, RS485_ISOGND, "100nF", "GRM188R71C104KA01D"),
+]:
+    Capacitor(name=label, value=val, package="1206" if val=="10uF" else "0603",
+              voltage="10V" if val=="10uF" else "16V",
+              dielectric="X5R" if val=="10uF" else "X7R", mpn=mpn,
+              manufacturer="Murata", P1=rail, P2=ret)
+Resistor(name="RS485_DEFAULT_LISTEN", value="10kohm", package="0603",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=RS485_DE, P2=GND)
+Resistor(name="RS485_TX_IDLE_HIGH", value="10kohm", package="0603",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=V3V3, P2=RS485_TX)
+TERMINAL_BLOCK_3P_5_08MM(name="RS485_A_B_ISO_RETURN", PIN_1=RS485_A, PIN_2=RS485_B, PIN_3=RS485_ISOGND)
+# Littelfuse SM712-02HTG (2019 datasheet, SOT23-3): IO pins 1/2
+# to A/B, pin 3 to *isolated* field return. Keep close to terminal;
+# surge/EMC and isolated return geometry still require board validation.
+Component(name="RS485_FIELD_TVS",
+          part=Part(mpn="SM712-02HTG", manufacturer="Littelfuse"),
+          symbol=Symbol(library="vendor/SM712_02HTG.kicad_sym", name="SM712_02HTG"),
+          footprint=File("components/2n7002/assets/SOT-23-9.0.3.kicad_mod"),
+          prefix="D", pins={"IO1": RS485_A, "IO2": RS485_B,
+                            "FIELD_RETURN": RS485_ISOGND})
+# Shunt on header closes termination only when PCB is at a bus end.
+PinHeader(name="RS485_END_TERMINATION", mount="THT", pins=2, rows=1,
+          pitch="2.54mm", orientation="Vertical", gender="Male",
+          mpn="10129378-902002BLF", manufacturer="Amphenol ICC",
+          P1=RS485_A, P2=RS485_TERM_LINK)
+Resistor(name="RS485_TERMINATION", value="120ohm", package="1206", power="0.25W",
+         mpn="RC1206FR-07120RL", manufacturer="YAGEO", P1=RS485_TERM_LINK, P2=RS485_B)
+
+# TI SLLSEQ7F: TCAN332DR SOIC-8 TXD1 GND2 VCC3 RXD4 NC5 CANL6 CANH7 NC8.
+# 10k TXD pullup commands recessive at reset; no standby pin in this variant.
+Component(name="CAN_PHY", part=Part(mpn="TCAN332DR", manufacturer="Texas Instruments"),
+          symbol=Symbol(library="vendor/IndustrialBus.kicad_sym", name="TCAN332DR"),
+          footprint=File("vendor/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod"),
+          prefix="U", pins={"TXD": CAN_TX, "GND": GND, "VCC": V3V3,
+                            "RXD": CAN_RX, "CANL": CAN_L, "CANH": CAN_H})
+Capacitor(name="CAN_LOCAL_BYPASS", value="100nF", package="0603", voltage="16V",
+          dielectric="X7R", mpn="GRM188R71C104KA01D", manufacturer="Murata",
+          P1=V3V3, P2=GND)
+Resistor(name="CAN_TX_DEFAULT_RECESSIVE", value="10kohm", package="0603",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=V3V3, P2=CAN_TX)
+TERMINAL_BLOCK_3P_5_08MM(name="CAN_H_L_GND", PIN_1=CAN_H, PIN_2=CAN_L, PIN_3=GND)
+# TI ESD2CAN24DBZRQ1, SOT-23 DBZ datasheet pin table: 1/2 I/O,
+# 3 GND. This is CAN-line ESD protection, not galvanic isolation.
+Component(name="CAN_FIELD_ESD",
+          part=Part(mpn="ESD2CAN24DBZRQ1", manufacturer="Texas Instruments"),
+          symbol=Symbol(library="vendor/ESD2CAN24DBZRQ1.kicad_sym", name="ESD2CAN24DBZRQ1"),
+          footprint=File("components/2n7002/assets/SOT-23-9.0.3.kicad_mod"),
+          prefix="D", pins={"IO1": CAN_H, "IO2": CAN_L, "GND": GND})
+PinHeader(name="CAN_END_TERMINATION", mount="THT", pins=2, rows=1,
+          pitch="2.54mm", orientation="Vertical", gender="Male",
+          mpn="10129378-902002BLF", manufacturer="Amphenol ICC",
+          P1=CAN_H, P2=CAN_TERM_LINK)
+Resistor(name="CAN_TERMINATION", value="120ohm", package="1206", power="0.25W",
+         mpn="RC1206FR-07120RL", manufacturer="YAGEO", P1=CAN_TERM_LINK, P2=CAN_L)
+
+# Reference: ST MB1367 G474RE D01 MCU_PWR sheet. Four VDD/VSS pairs, analog
+# supply/reference and reset have independent local bypasses. The supply
+# The V3V3 regulator is now present in source but the board is not routed.
+for i in range(4):
+    Capacitor(name="MCU_VDD_%d" % i, value="100nF", voltage="16V", dielectric="X7R",
+              package="0603", mpn="GRM188R71C104KA01D", manufacturer="Murata",
+              P1=V3V3, P2=GND)
+FerriteBead(name="ANALOG_SUPPLY_FILTER", package="0603", value="600ohm",
+            frequency="100MHz", current="500mA", mpn="BLM18AG601SN1D",
+            manufacturer="Murata", P1=V3V3, P2=AVDD)
+for label, rail, val, mpn in [
+    ("VDDA_HF", AVDD, "100nF", "GRM188R71C104KA01D"),
+    ("VDDA_BULK", AVDD, "1uF", "GRM188R61A105KA61D"),
+    ("VREF_HF", AVDD, "100nF", "GRM188R71C104KA01D"),
+    ("VREF_BULK", AVDD, "1uF", "GRM188R61A105KA61D"),
+]:
+    Capacitor(name=label, value=val, package="0603", voltage="16V" if val == "100nF" else "10V",
+              dielectric="X7R" if val == "100nF" else "X5R", mpn=mpn,
+              manufacturer="Murata", P1=rail, P2=GND)
+Resistor(name="MCU_NRST_PULLUP", value="10kohm", package="0603",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=V3V3, P2=NRST)
+Capacitor(name="MCU_NRST_FILTER", value="100nF", package="0603", voltage="16V",
+          dielectric="X7R", mpn="GRM188R71C104KA01D", manufacturer="Murata",
+          P1=NRST, P2=GND)
+
+# Six accessible THT service pins. The mating programmer cable is a separate
+# system purchase; P1/P6=ground, P2=target 3V3, P3/P4=SWD, P5=NRST.
+PinHeader(name="MCU_SWD_SERVICE", mount="THT", pins=6, rows=1,
+          pitch="2.54mm", orientation="Vertical", gender="Male",
+          mpn="10129378-906001BLF", manufacturer="Amphenol ICC",
+          P1=GND, P2=V3V3, P3=SWDIO, P4=SWCLK, P5=NRST, P6=GND)
+
+Component(
+    name="SWC_MCU",
+    part=Part(mpn="STM32G474RET6", manufacturer="STMicroelectronics"),
+    symbol=Symbol(library="vendor/STM32G474RETx.kicad_sym", name="STM32G474RETx"),
+    footprint=File("vendor/Package_QFP.pretty/LQFP-64_10x10mm_P0.5mm.kicad_mod"),
+    prefix="U",
+    pins={
+        'PA0': NotConnected(), # Reserved PA0..PA3; no analogue AUX reassignment.
+        'PA1': NotConnected(),
+        'PA10': MCU_RX,
+        'PA11': CAN_RX, # FDCAN1_RX; PA11 USB is unavailable with CAN here.
+        'PA12': CAN_TX, # FDCAN1_TX; PA12 USB is unavailable with CAN here.
+        'PA13': SWDIO,
+        'PA14': SWCLK,
+        'PA15': NotConnected(),
+        'PA2': NotConnected(), # reserved for future qualified ADC1_IN3 interface
+        'PA3': NotConnected(), # reserved for future qualified ADC1_IN4 interface
+        'PA4': AUX_INPUT_MCU[0],  # D2
+        'PA5': AUX_INPUT_MCU[1],  # D3
+        'PA6': AUX_INPUT_MCU[2],  # D4
+        'PA7': AUX_INPUT_MCU[3],  # D5
+        'PA8': SSR_MASTER_EN,
+        'PA9': MCU_TX,
+        'PB0': AUX_INPUT_MCU[4],  # D6
+        'PB1': AUX_INPUT_MCU[5],  # D7
+        'PB10': I2C2_SCL,
+        'PB11': I2C2_SDA,
+        'PB12': NotConnected(),
+        'PB13': NotConnected(), # removed LED3 stage
+        'PB14': NotConnected(), # removed LED4 stage
+        'PB15': NotConnected(),
+        'PB2': NotConnected(),
+        'PB3': ADC_SCLK, # DS12288 Table 13: SPI1_SCK AF5.
+        'PB4': ADC_MISO, # SPI1_MISO AF5; DOUT/RDY shared, poll or EXTI4.
+        'PB5': ADC_MOSI, # SPI1_MOSI AF5.
+        'PB6': ADC_CS, # GPIO output; 10k pull-up holds ADC deselected at reset.
+        'PB7': BOARD_TEMP_ALERT,
+        'PB8': LED_PWM[0], # TIM4_CH3 AF2; independent emitter 1 PWM.
+        'PB9': LED_PWM[1], # TIM4_CH4 AF2; independent emitter 2 PWM.
+        'PC0': SSR_CH_GPIO[4],  # Pump 3 optocoupler cathode, active LOW; D8 removed.
+        'PC1': NotConnected(), # no separate level terminal in selected schedule.
+        'PC10': RS485_TX, # USART3_TX AF7.
+        'PC11': RS485_RX, # USART3_RX AF7.
+        'PC12': NotConnected(), # D13 removed
+        'PC13': NotConnected(),
+        'PC14': NotConnected(),
+        'PC15': NotConnected(),
+        'PC2': NotConnected(),
+        'PC3': NotConnected(),
+        'PC4': NotConnected(),  # D12 removed
+        'PC5': MCU_CM4_POWER_GOOD,
+        'PC6': SSR_CH_GPIO[0],
+        'PC7': SSR_CH_GPIO[1],
+        'PC8': SSR_CH_GPIO[2],
+        'PC9': SSR_CH_GPIO[3],
+        'PD2': RS485_DE, # GPIO output; 10k default listen.
+        'PF0': NotConnected(),
+        'PF1': NotConnected(),
+        'PG10': NRST, # ST DS12288: PG10-NRST is pin 7, NOT a free GPIO.
+        'VBAT': V3V3,
+        'VDD': V3V3,
+        'VDDA': AVDD,
+        'VREF+': AVDD,
+        'VSS': GND,
+        'VSSA': GND,
+    },
+)
+
+# Raspberry Pi publishes this WHOLE module mating footprint, 200 pads and
+# four mechanical holes; it is not a stand-in pair of generic headers.
+Component(
+    name="EDGE_CM4_SOCKET_PAIR",
+    part=Part(mpn="DF40C-100DS-0.4V(51) x2", manufacturer="Hirose"),
+    symbol=Symbol(library="vendor/CM4IO.kicad_sym", name="ComputeModule4-CM4"),
+    footprint=File("vendor/CM4IO.pretty/Raspberry-Pi-4-Compute-Module.kicad_mod"),
+    prefix="J",
+    pins={
+        '+1.8v_(Output)': NotConnected(),
+        '+3.3v_(Output)': CM4_VREF,
+        '+5v_(Input)': V5,
+        'AnalogIP0': NotConnected(),
+        'AnalogIP1': NotConnected(),
+        'BT_nDisable': NotConnected(),
+        'CAM0_C_N': CAM_CLK_N,
+        'CAM0_C_P': CAM_CLK_P,
+        'CAM0_D0_N': CAM_D0_N,
+        'CAM0_D0_P': CAM_D0_P,
+        'CAM0_D1_N': CAM_D1_N,
+        'CAM0_D1_P': CAM_D1_P,
+        'CAM1_C_N': NotConnected(),
+        'CAM1_C_P': NotConnected(),
+        'CAM1_D0_N': NotConnected(),
+        'CAM1_D0_P': NotConnected(),
+        'CAM1_D1_N': NotConnected(),
+        'CAM1_D1_P': NotConnected(),
+        'CAM1_D2_N': NotConnected(),
+        'CAM1_D2_P': NotConnected(),
+        'CAM1_D3_N': NotConnected(),
+        'CAM1_D3_P': NotConnected(),
+        'Camera_GPIO': CAM_ENABLE,
+        'DSI0_C_N': NotConnected(),
+        'DSI0_C_P': NotConnected(),
+        'DSI0_D0_N': NotConnected(),
+        'DSI0_D0_P': NotConnected(),
+        'DSI0_D1_N': NotConnected(),
+        'DSI0_D1_P': NotConnected(),
+        'DSI1_C_N': NotConnected(),
+        'DSI1_C_P': NotConnected(),
+        'DSI1_D0_N': NotConnected(),
+        'DSI1_D0_P': NotConnected(),
+        'DSI1_D1_N': NotConnected(),
+        'DSI1_D1_P': NotConnected(),
+        'DSI1_D2_N': NotConnected(),
+        'DSI1_D2_P': NotConnected(),
+        'DSI1_D3_N': NotConnected(),
+        'DSI1_D3_P': NotConnected(),
+        'EEPROM_nWP': NotConnected(),
+        'Ethernet_Pair0_N': ETH_N[0],
+        'Ethernet_Pair0_P': ETH_P[0],
+        'Ethernet_Pair1_N': ETH_N[1],
+        'Ethernet_Pair1_P': ETH_P[1],
+        'Ethernet_Pair2_N': ETH_N[2],
+        'Ethernet_Pair2_P': ETH_P[2],
+        'Ethernet_Pair3_N': ETH_N[3],
+        'Ethernet_Pair3_P': ETH_P[3],
+        'Ethernet_SYNC_IN(1.8v)': NotConnected(),
+        'Ethernet_SYNC_OUT(1.8v)': NotConnected(),
+        'Ethernet_nLED1(3.3v)': NotConnected(),
+        'Ethernet_nLED2(3.3v)': ETH_LED_SPEED,
+        'Ethernet_nLED3(3.3v)': ETH_LED_ACTIVITY,
+        'GND': GND,
+        'GPIO10': NotConnected(),
+        'GPIO11': NotConnected(),
+        'GPIO12': NotConnected(),
+        'GPIO13': NotConnected(),
+        'GPIO14': PI_TX,
+        'GPIO15': PI_RX,
+        'GPIO16': NotConnected(),
+        'GPIO17': NotConnected(),
+        'GPIO18': NotConnected(),
+        'GPIO19': NotConnected(),
+        'GPIO2': SPEC_SDA,
+        'GPIO20': NotConnected(),
+        'GPIO21': NotConnected(),
+        'GPIO22': NotConnected(),
+        'GPIO23': NotConnected(),
+        'GPIO24': NotConnected(),
+        'GPIO25': NotConnected(),
+        'GPIO26': NotConnected(),
+        'GPIO27': NotConnected(),
+        'GPIO3': SPEC_SCL,
+        'GPIO4': CAM_TRIGGER,
+        'GPIO5': CAM_FAULT_N,
+        'GPIO6': SPEC_INT_CM4,
+        'GPIO7': SPEC_FAULT_N,
+        'GPIO8': NotConnected(),
+        'GPIO9': NotConnected(),
+        'GPIO_VREF(1.8v/3.3v_Input)': CM4_VREF,
+        'Global_EN': NotConnected(),
+        'HDMI0_CEC': NotConnected(),
+        'HDMI0_CLK_N': NotConnected(),
+        'HDMI0_CLK_P': NotConnected(),
+        'HDMI0_HOTPLUG': NotConnected(),
+        'HDMI0_SCL': NotConnected(),
+        'HDMI0_SDA': NotConnected(),
+        'HDMI0_TX0_N': NotConnected(),
+        'HDMI0_TX0_P': NotConnected(),
+        'HDMI0_TX1_N': NotConnected(),
+        'HDMI0_TX1_P': NotConnected(),
+        'HDMI0_TX2_N': NotConnected(),
+        'HDMI0_TX2_P': NotConnected(),
+        'HDMI1_CEC': NotConnected(),
+        'HDMI1_CLK_N': NotConnected(),
+        'HDMI1_CLK_P': NotConnected(),
+        'HDMI1_HOTPLUG': NotConnected(),
+        'HDMI1_SCL': NotConnected(),
+        'HDMI1_SDA': NotConnected(),
+        'HDMI1_TX0_N': NotConnected(),
+        'HDMI1_TX0_P': NotConnected(),
+        'HDMI1_TX1_N': NotConnected(),
+        'HDMI1_TX1_P': NotConnected(),
+        'HDMI1_TX2_N': NotConnected(),
+        'HDMI1_TX2_P': NotConnected(),
+        'ID_SC': NotConnected(),
+        'ID_SD': NotConnected(),
+        'PCIe_CLK_N': NotConnected(),
+        'PCIe_CLK_P': NotConnected(),
+        'PCIe_CLK_nREQ': NotConnected(),
+        'PCIe_RX_N': NotConnected(),
+        'PCIe_RX_P': NotConnected(),
+        'PCIe_TX_N': NotConnected(),
+        'PCIe_TX_P': NotConnected(),
+        'PCIe_nRST': NotConnected(),
+        'PI_nLED_Activity': NotConnected(),
+        'RUN_PG': CM4_RUN_PG,
+        'Reserved': NotConnected(),
+        'SCL0': CAM_I2C_SCL,
+        'SDA0': CAM_I2C_SDA,
+        'SD_CLK': NotConnected(),
+        'SD_CMD': NotConnected(),
+        'SD_DAT0': NotConnected(),
+        'SD_DAT1': NotConnected(),
+        'SD_DAT2': NotConnected(),
+        'SD_DAT3': NotConnected(),
+        'SD_DAT4': NotConnected(),
+        'SD_DAT5': NotConnected(),
+        'SD_DAT6': NotConnected(),
+        'SD_DAT7': NotConnected(),
+        'SD_PWR_ON': NotConnected(),
+        'SD_VDD_Override': NotConnected(),
+        'USB2_N': NotConnected(),
+        'USB2_P': NotConnected(),
+        'USB_OTG_ID': NotConnected(),
+        'VDAC_COMP': NotConnected(),
+        'WiFi_nDisable': NotConnected(),
+        'nEXTRST': NotConnected(),
+        'nPI_LED_PWR': NotConnected(),
+        'nRPIBOOT': NotConnected(),
+    },
+)
+
+# CAMERA0 / REFRACTION IMAGE PATH (draft). Raspberry Pi 22-way camera pin table;
+# Hirose FH12-22S-0.5SH(55) footprint from official CM4IO KiCad archive.
+# CSI0 has TWO lanes only; pins 11/12/14/15 are NC (four-lane head unsupported).
+# Off-board camera/optical head and matching cable are physical peripherals;
+# the board implements the CM4 CSI receiver interface, not an image sensor.
+# Raspberry Pi CM4 datasheet Table 6: SCL0/SDA0 internally pulled to CM4
+# 3V3; CAM_GPIO 3V3; CM4_VREF 600mA total across two pins. TPS2553 has
+# 49.9k ILIM -> 520mA typical / 565mA max (TI SLVS841F table); field
+# head current, other CM4_VREF loads and cable drop still require review.
+Component(name="CAMERA_CURRENT_LIMIT", part=Part(mpn="TPS2553DBVR", manufacturer="Texas Instruments"),
+          symbol=Symbol(library="vendor/TPS2553DBVR.kicad_sym", name="TPS2553DBVR"),
+          footprint=File("vendor/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod"),
+          prefix="U", pins={"IN": CM4_VREF, "GND": GND, "EN": CAM_ENABLE,
+                            "FAULT": CAM_FAULT_N, "ILIM": CAM_ILIM, "OUT": CAM_V3V3_PROTECTED})
+Resistor(name="CAMERA_CURRENT_LIMIT_SET", value="49.9kohm", package="0603",
+         mpn="RC0603FR-0749K9L", manufacturer="YAGEO", P1=CAM_ILIM, P2=GND)
+Resistor(name="CAMERA_OFF_AT_RESET", value="100kohm", package="0603",
+         mpn="RC0603FR-07100KL", manufacturer="YAGEO", P1=CAM_ENABLE, P2=GND)
+Resistor(name="CAMERA_FAULT_PULLUP", value="10kohm", package="0603",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=CM4_VREF, P2=CAM_FAULT_N)
+Resistor(name="CAMERA_TRIGGER_DEFAULT_LOW", value="100kohm", package="0603",
+         mpn="RC0603FR-07100KL", manufacturer="YAGEO", P1=CAM_TRIGGER, P2=GND)
+for label,rail in [("CAMERA_SWITCH_IN", CM4_VREF),
+                   ("CAMERA_SWITCH_OUT", CAM_V3V3_PROTECTED)]:
+    Capacitor(name=label, value="1uF", voltage="10V", dielectric="X5R",
+              package="0603", mpn="GRM188R61A105KA61D",
+              manufacturer="Murata", P1=rail, P2=GND)
+Component(name="EXTERNAL_CSI_CAMERA", part=Part(mpn="FH12-22S-0.5SH(55)", manufacturer="Hirose"),
+          symbol=Symbol(library="vendor/CM4_CAMERA_FPC22.kicad_sym", name="CM4_CAMERA_FPC22"),
+          footprint=File("vendor/CM4IO.pretty/Hirose_FH12-22S-0.5SH_1x22-1MP_P0.50mm_Horizontal.kicad_mod"),
+          prefix="J", pins={"GND1": GND, "D0_N": CAM_D0_N, "D0_P": CAM_D0_P,
+                            "GND4": GND, "D1_N": CAM_D1_N, "D1_P": CAM_D1_P,
+                            "GND7": GND, "CLK_N": CAM_CLK_N, "CLK_P": CAM_CLK_P,
+                            "GND10": GND, "D2_N": NotConnected(), "D2_P": NotConnected(),
+                            "GND13": GND, "D3_N": NotConnected(), "D3_P": NotConnected(),
+                            "GND16": GND, "IO0": CAM_ENABLE, "IO1": CAM_TRIGGER,
+                            "GND19": GND, "SCL": CAM_I2C_SCL, "SDA": CAM_I2C_SDA,
+                            "V3V3": CAM_V3V3_PROTECTED, "SHIELD": GND})
+# TI TPD4EUSB30 shunt ESD only; route CSI lanes continuously at ~100ohm
+# differential against the final PCBWay stackup, not through NC pads.
+for label,a,b,c,d in [("CAMERA_LANE_ESD", CAM_D0_N,CAM_D0_P,CAM_D1_N,CAM_D1_P),
+                      ("CAMERA_CTRL_ESD", CAM_CLK_N,CAM_CLK_P,CAM_I2C_SCL,CAM_I2C_SDA)]:
+    Component(name=label, part=Part(mpn="TPD4EUSB30DQAR", manufacturer="Texas Instruments"),
+              symbol=Symbol(library="vendor/TPD4EUSB30DQAR.kicad_sym", name="TPD4EUSB30DQAR"),
+              footprint=File("vendor/Package_SON.pretty/TI_DQA_USON-10_2.5x1.0mm_P0.5mm.kicad_mod"),
+              prefix="U", pins={"D1+": a, "D1-": b, "D2+": c, "D2-": d,
+                                "GND": GND, "NC6": NotConnected(),
+                                "NC7": NotConnected(), "NC9": NotConnected(),
+                                "NC10": NotConnected()})
+for label,signal in [("CAMERA_ENABLE_ESD",CAM_ENABLE),
+                     ("CAMERA_TRIGGER_ESD",CAM_TRIGGER)]:
+    Tvs(name=label, package="SOD-882", direction="Unidirectional",
+        reverse_standoff_voltage="3.3V", peak_pulse_power="150W",
+        mpn="PESD3V3S1UL", manufacturer="Nexperia", K=signal, A=GND)
+
+# Four independent constant-current emitter buck stages; optical head remains external.
+# Diodes AL8862SP-13 SO-8EP: SET1 GND2 NC3 VIN4 SW5/6 GND7 CTRL8 EP9.
+# 60V input rating; nominal I_LED ~0.1V/RSET (AL8862 manufacturer datasheet).
+# External emitters are candidates, NOT populated on this PCB:
+# 1 Marktech MTSM2550HSF-UV: 255nm family, 258nm typ @20mA, Vf 5.6V typ.
+# 2 Marktech MTSM280UV1-C3510-25: 275..285nm @100mA, Vf <=6.5V.
+# 3 Marktech MTE4061M3A-UO: visible 610nm @20mA, Vf <=2.4V.
+# 4 Marktech/Optrons LS860N: 856nm @50mA, Vf <=1.6V.
+# RSET 4.99/1/4.99/2ohm sets ~20/100/20/50mA respectively.
+# The 255nm LED data are PRELIMINARY (operating temp unspecified).
+# All LEDs remain OFF in current firmware until thermal/cable/UV safety,
+# switching loops and optical monitoring are qualified.
+for i in range(2):
+    n = "ILLUM_%d" % (i+1)
+    Component(name=n+"_DRIVER", part=Part(mpn="AL8862SP-13", manufacturer="Diodes Incorporated"),
+              symbol=Symbol(library="vendor/AL8862SP-13.kicad_sym", name="AL8862SP-13"),
+              footprint=File("vendor/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm.kicad_mod"),
+              prefix="U", pins={"SET": LED_SET[i], "GND2": GND,
+                                "VIN": VIN_PROTECTED, "SW5": LED_SW[i],
+                                "SW6": LED_SW[i], "GND7": GND,
+                                "CTRL": LED_CTRL[i], "EP": GND})
+    Resistor(name=n+"_SET", package="1206",
+             value=["4.99ohm", "1ohm", "4.99ohm", "2ohm"][i], power="0.25W",
+             mpn=["RC1206FR-074R99L", "RC1206FR-071RL",
+                  "RC1206FR-074R99L", "RC1206FR-072RL"][i],
+             manufacturer="YAGEO", P1=VIN_PROTECTED, P2=LED_SET[i])
+    Component(name=n+"_DIODE", part=Part(mpn="B160-13-F", manufacturer="Diodes Incorporated"),
+              symbol=Symbol(library="vendor/B160-13-F.kicad_sym", name="B160-13-F"),
+              footprint=File("vendor/Diode_SMD.pretty/D_SMA.kicad_mod"),
+              prefix="D", pins={"K": VIN_PROTECTED, "A": LED_SW[i]})
+    Component(name=n+"_L", part=Part(mpn="SRN6045TA-680M", manufacturer="Bourns"),
+              symbol=Symbol(library="vendor/SRN6045TA-680M.kicad_sym", name="SRN6045TA-680M"),
+              footprint=File("vendor/Inductor_SMD.pretty/L_Bourns_SRN6045TA.kicad_mod"),
+              prefix="L", pins={"A": LED_SW[i], "B": LED_CATHODE[i]})
+    Capacitor(name=n+"_VIN", package="1210", value="10uF", voltage="63V",
+              dielectric="X7R", mpn="GRM32ER71J106KA12L", manufacturer="Murata",
+              P1=VIN_PROTECTED, P2=GND)
+    Resistor(name=n+"_PWM", package="0603", value="1kohm", mpn="RC0603FR-071KL",
+             manufacturer="YAGEO", P1=LED_PWM[i], P2=LED_CTRL[i])
+    Resistor(name=n+"_DEFAULT_OFF", package="0603", value="100kohm",
+             mpn="RC0603FR-07100KL", manufacturer="YAGEO", P1=LED_CTRL[i], P2=GND)
+
+# Two screw terminals replace the former four-channel keyed emitter cable.
+# The cathodes are buck outputs, not system ground.
+for i in range(2):
+    Component(name="LED_%d_FIELD" % (i+1),
+              part=Part(mpn="1715721", manufacturer="Phoenix Contact"),
+              symbol=Symbol(library="vendor/FieldParts.kicad_sym", name="FIELD_24V"),
+              footprint=File("vendor/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.kicad_mod"),
+              prefix="J", pins={"VIN+": LED_SET[i], "VIN-": LED_CATHODE[i]})
+
+# Four photodiode amplifiers: scatter and reference plus two PSD electrodes.
+# TI OPA320AIDBVR SOT-23-5, OUT1 V-2 +IN3 -IN4 V+5.
+# 22k/10k AVDD divider gives ~1.03V virtual-ground target (NOT precision).
+# Open jumper: 1Mohm feedback with 22pF (~7.2kHz); closed jumper adds
+# 100kohm feedback in parallel -> ~90.9kohm. ADC filter: 1k/470nF (~339Hz).
+# Positive excursions to 2.5V ADC reference clip at ~1.47uA / ~16uA.
+# Validate photodiode polarity, detector dark current, TIA stability,
+# ADC PGA input common-mode and wet field insulation before acquisition.
+Resistor(name="OPT_BIAS_TOP", package="0603", value="22kohm",
+         mpn="RC0603FR-0722KL", manufacturer="YAGEO", P1=AVDD, P2=OPT_BIAS)
+Resistor(name="OPT_BIAS_BOTTOM", package="0603", value="10kohm",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=OPT_BIAS, P2=GND)
+Capacitor(name="OPT_BIAS_DECOUPLE", package="0603", value="1uF", voltage="10V",
+          dielectric="X5R", mpn="GRM188R61A105KA61D", manufacturer="Murata",
+          P1=OPT_BIAS, P2=GND)
+for i in range(4):
+    n = "OPT_PD_%d" % (i+1)
+    Component(name=n+"_TIA", part=Part(mpn="OPA320AIDBVR", manufacturer="Texas Instruments"),
+              symbol=Symbol(library="vendor/OPA320AIDBVR.kicad_sym", name="OPA320AIDBVR"),
+              footprint=File("vendor/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod"),
+              prefix="U", pins={"OUT": OPT_OUT[i], "V-": GND,
+                                "+IN": OPT_BIAS, "-IN": OPT_PD_SUM[i], "V+": AVDD})
+    Component(name=n+"_DETECTOR", part=Part(mpn="1715721", manufacturer="Phoenix Contact"),
+              symbol=Symbol(library="vendor/PHOTODIODE_2P.kicad_sym", name="PHOTODIODE_2P"),
+              footprint=File("vendor/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.kicad_mod"),
+              prefix="J", pins={"K": OPT_PD_SUM[i], "A": GND})
+    Resistor(name=n+"_HIGH_GAIN", package="0603", value="1Mohm",
+             mpn="RC0603FR-071ML", manufacturer="YAGEO", P1=OPT_OUT[i], P2=OPT_PD_SUM[i])
+    Capacitor(name=n+"_COMP", package="0603", value="22pF", voltage="50V",
+              dielectric="C0G", mpn="GRM1885C1H220JA01D", manufacturer="Murata",
+              P1=OPT_OUT[i], P2=OPT_PD_SUM[i])
+    PinHeader(name=n+"_GAIN_JUMPER", mount="THT", pins=2, rows=1,
+              pitch="2.54mm", orientation="Vertical", gender="Male",
+              mpn="10129378-902002BLF", manufacturer="Amphenol ICC",
+              P1=OPT_OUT[i], P2=OPT_GAIN_LINK[i])
+    Resistor(name=n+"_LOW_GAIN", package="0603", value="100kohm",
+             mpn="RC0603FR-07100KL", manufacturer="YAGEO",
+             P1=OPT_GAIN_LINK[i], P2=OPT_PD_SUM[i])
+    Resistor(name=n+"_FILTER", package="0603", value="1kohm",
+             mpn="RC0603FR-071KL", manufacturer="YAGEO", P1=OPT_OUT[i], P2=OPT_ADC[i])
+    Capacitor(name=n+"_ADC_SHUNT", package="0603", value="470nF", voltage="16V",
+              dielectric="X7R", mpn="GRM188R71C474MA88D", manufacturer="Murata",
+              P1=OPT_ADC[i], P2=GND)
+    Capacitor(name=n+"_VDD", package="0603", value="100nF", voltage="16V",
+              dielectric="X7R", mpn="GRM188R71C104KA01D", manufacturer="Murata",
+              P1=AVDD, P2=GND)
+
+# Adafruit AS7341 breakout 4698, off-board on compatible STEMMA QT cable.
+# JST BM04B SH socket pins 1 GND 2 +3V3 3 SDA 4 SCL (Qwiic contract).
+# Independent CM4 I2C1 GPIO2/3; CM4 GPIO6 receives breakout INT via
+# a SEPARATE 2-wire INT/GND harness to its INT solder pad. Qwiic alone has
+# no timing pin. GPIO7 reports switch FAULT; TI TPS2553 ILIM=100k ~250mA
+# nominal (check worst-case in manufacturer's limit curve before power).
+Component(name="SPEC_PROTECTED_POWER", part=Part(mpn="TPS2553DBVR", manufacturer="Texas Instruments"),
+          symbol=Symbol(library="vendor/TPS2553DBVR.kicad_sym", name="TPS2553DBVR"),
+          footprint=File("vendor/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod"),
+          prefix="U", pins={"IN": V3V3, "GND": GND, "EN": V3V3,
+                            "FAULT": SPEC_FAULT_N, "ILIM": SPEC_ILIM, "OUT": SPEC_V3V3})
+Resistor(name="SPEC_ILIM_SET", value="100kohm", package="0603",
+         mpn="RC0603FR-07100KL", manufacturer="YAGEO", P1=SPEC_ILIM, P2=GND)
+Resistor(name="SPEC_FAULT_PULLUP", value="10kohm", package="0603",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=CM4_VREF, P2=SPEC_FAULT_N)
+for n,rail in [("SPEC_IN_BYPASS", V3V3),("SPEC_OUT_BYPASS", SPEC_V3V3)]:
+    Capacitor(name=n, value="1uF", voltage="10V", dielectric="X5R",
+              package="0603", mpn="GRM188R61A105KA61D", manufacturer="Murata",
+              P1=rail, P2=GND)
+Component(name="SPEC_STEMMA_QT", part=Part(mpn="BM04B-SRSS-TB(LF)(SN)", manufacturer="JST"),
+          symbol=Symbol(library="vendor/SPECTRAL_QWIIC.kicad_sym", name="SPECTRAL_QWIIC"),
+          footprint=File("vendor/Connector_JST.pretty/JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical.kicad_mod"),
+          prefix="J", pins={"GND": GND, "V+": SPEC_V3V3,
+                            "SDA": SPEC_SDA, "SCL": SPEC_SCL, "SHIELD": GND})
+for n,s in [("SPEC_SDA", SPEC_SDA),("SPEC_SCL", SPEC_SCL)]:
+    Resistor(name=n+"_PULLUP", value="4.7kohm", package="0603",
+             mpn="RC0603FR-074K7L", manufacturer="YAGEO", P1=CM4_VREF, P2=s)
+    Tvs(name=n+"_ESD", package="SOD-882", direction="Unidirectional",
+        reverse_standoff_voltage="3.3V", peak_pulse_power="150W",
+        mpn="PESD3V3S1UL", manufacturer="Nexperia", K=s, A=GND)
+Component(name="SPEC_INTERRUPT_HARNESS", part=Part(mpn="1715721", manufacturer="Phoenix Contact"),
+          symbol=Symbol(library="vendor/SPECTRAL_INT_2P.kicad_sym", name="SPECTRAL_INT_2P"),
+          footprint=File("vendor/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.kicad_mod"),
+          prefix="J", pins={"INT": SPEC_INT_FIELD, "GND": GND})
+Resistor(name="SPEC_INT_SERIES", package="0603", value="1kohm",
+         mpn="RC0603FR-071KL", manufacturer="YAGEO", P1=SPEC_INT_FIELD, P2=SPEC_INT_CM4)
+Resistor(name="SPEC_INT_PULLUP", package="0603", value="10kohm",
+         mpn="RC0603FR-0710KL", manufacturer="YAGEO", P1=CM4_VREF, P2=SPEC_INT_CM4)
+Tvs(name="SPEC_INT_ESD", package="SOD-882", direction="Unidirectional",
+    reverse_standoff_voltage="3.3V", peak_pulse_power="150W",
+    mpn="PESD3V3S1UL", manufacturer="Nexperia", K=SPEC_INT_FIELD, A=GND)
+
+# REFRACTION: OPT_PD_3/4 are candidate PSD-electrode frontends only;
+# neither a generic camera connection nor these two TIAs implement precision
+# resonance interrogation without a selected optical instrument and calibration.
+Board(name="main", layout_path="layout", layers=4)

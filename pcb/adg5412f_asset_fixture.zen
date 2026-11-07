@@ -1,0 +1,22 @@
+# ASSET-ONLY, disconnected from live controller. NO ONE-HOT LOGIC OR FAULT CONTRACT.
+GND = Ground()
+V12_TEST = Power(voltage="12V")
+FIELD_SIG_TEST = Net()
+MODE_VOLTAGE_TEST = Net()
+MODE_CURRENT_TEST = Net()
+MODE_DIGITAL_TEST = Net()
+CMD_VOLTAGE_TEST = Net()
+CMD_CURRENT_TEST = Net()
+CMD_DIGITAL_TEST = Net()
+FAULT_TEST = Net()
+Component(name="ADG5412F_PINOUT_FIXTURE",
+    part=Part(mpn="ADG5412FBCPZ-RL7", manufacturer="Analog Devices"),
+    symbol=Symbol(library="vendor/ADG5412FBCPZ_CANDIDATE.kicad_sym", name="ADG5412FBCPZ_CANDIDATE"),
+    footprint=File("vendor/AUX_Qualified.pretty/ADI_CP-16-17_LFCSP-16-1EP_4x4mm_P0.65mm_EP2.6x2.6mm.kicad_mod"),
+    prefix="U", pins={"S1":FIELD_SIG_TEST,"VSS":GND,"GND":GND,
+      "S4":FIELD_SIG_TEST,"D4":NotConnected(),"IN4":GND,
+      "IN3":CMD_DIGITAL_TEST,"D3":MODE_DIGITAL_TEST,
+      "S3":FIELD_SIG_TEST,"FF":FAULT_TEST,"VDD":V12_TEST,
+      "S2":FIELD_SIG_TEST,"D2":MODE_CURRENT_TEST,"IN2":CMD_CURRENT_TEST,
+      "IN1":CMD_VOLTAGE_TEST,"D1":MODE_VOLTAGE_TEST,"EP":GND})
+Board(name="adg5412f-asset-fixture",layout_path="review-fixture",layers=6)

@@ -1,0 +1,16 @@
+# ASSET-ONLY, DISCONNECTED, NEVER POWER or connect to J1-J6.
+# TI TPS2661 Rev C Fig. 6-2 / Table 6-1: TPS26611 pin 7 EN, not TPS26610 VSNS.
+# Reuses project-reviewed TI DDF0008A physical pad geometry; no circuit qualification.
+GND = Ground()
+SUPPLY_TEST = Power(voltage="3.3V")
+FIELD_IN_TEST = Net()
+BURDEN_TEST = Net()
+STATUS_TEST = Net()
+Component(name="TPS26611_ASSET_PIN_MAPPING_ONLY",
+    part=Part(mpn="TPS26611DDFR", manufacturer="Texas Instruments"),
+    symbol=Symbol(library="vendor/TPS26611DDFR_CANDIDATE.kicad_sym", name="TPS26611DDFR_CANDIDATE"),
+    footprint=File("vendor/TPS26610.pretty/TI_DDF0008A.kicad_mod"),
+    prefix="U", pins={"GND": GND, "MODE": GND, "-Vs": GND,
+                      "IN": FIELD_IN_TEST, "OUT": BURDEN_TEST,
+                      "+Vs": SUPPLY_TEST, "EN": GND, "SGOOD": STATUS_TEST})
+Board(name="tps26611-pin-asset-only", layout_path="review-fixture", layers=6)

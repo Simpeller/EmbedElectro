@@ -44,6 +44,21 @@ bool sweac_controller_tick(sweac_controller *c) {
     if (!c->hw.feed_watchdog(c->hw.context)) return stop(c);
     return true;
 }
+bool sweac_controller_local_request(sweac_controller *c,uint8_t mask) {
+    if (!c || !c->started || c->fault) return false;
+    uint64_t now=c->hw.monotonic_ms(c->hw.context);
+    if (now<c->last_tick_ms || now-c->last_tick_ms>10u) return stop(c);
+    if (mask&(uint8_t)~SWEAC_OUTPUT_MASK) {
+        sweac_local_request(&c->policy,0);
+        if (!sweac_ssr_emergency_off(&c->ssr)) return stop(c);
+        return false;
+    }
+    bool changed=mask!=c->policy.local_request_mask;
+    sweac_local_request(&c->policy,mask);
+    if ((changed || !mask) && !sweac_ssr_emergency_off(&c->ssr))
+        return stop(c);
+    return true;
+}
 bool sweac_controller_heartbeat(sweac_controller *c, bool sbc, bool network) {
     if (!c || !c->started || c->fault) return false;
     uint64_t now=c->hw.monotonic_ms(c->hw.context);

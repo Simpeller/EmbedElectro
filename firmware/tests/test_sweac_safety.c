@@ -17,6 +17,8 @@ int main(void) {
     sweac_heartbeat(&s,100,true,true);
     sweac_grant g={.seq=1,.lease_ms=250,.requested_mask=5};
     sweac_grant_mac(key,&g,boot_nonce,g.mac);
+    assert(!sweac_authorize(&s,&g,key,101)); /* No local demand at boot. */
+    sweac_local_request(&s,5);
     assert(sweac_authorize(&s,&g,key,101));
     assert(sweac_step(&s,&i,102)==5);
     assert(!sweac_authorize(&s,&g,key,102)); /* replay */
@@ -58,17 +60,28 @@ int main(void) {
     sweac_heartbeat(&s,800,true,true);
     g.seq++;g.lease_ms=0;sweac_grant_mac(key,&g,boot_nonce,g.mac);
     assert(!sweac_authorize(&s,&g,key,800));
-    g.lease_ms=200;g.requested_mask=0x80;sweac_grant_mac(key,&g,boot_nonce,g.mac);
+    g.lease_ms=200;g.requested_mask=0x20;sweac_grant_mac(key,&g,boot_nonce,g.mac);
     assert(!sweac_authorize(&s,&g,key,800));
     /* A reboot with a fresh entropy-backed challenge invalidates any
        previously captured MAC even when sequence counters restart. */
     const uint8_t next_boot[16]={9,8,7,6,5,4,3,2,1,16,15,14,13,12,11,10};
     sweac_init(&s,next_boot);sweac_heartbeat(&s,900,true,true);
+    sweac_local_request(&s,1);
     g.seq=1;g.lease_ms=200;g.requested_mask=1;
     sweac_grant_mac(key,&g,boot_nonce,g.mac);
     assert(!sweac_authorize(&s,&g,key,900));
     sweac_grant_mac(key,&g,next_boot,g.mac);
     assert(sweac_authorize(&s,&g,key,901));
+    i=healthy();assert(sweac_step(&s,&i,902)==1);
+    sweac_local_request(&s,0);
+    assert(sweac_step(&s,&i,903)==0);
+    sweac_local_request(&s,1);
+    assert(sweac_step(&s,&i,904)==0); /* Re-entry requires a NEW grant. */
+    g.seq=2;g.requested_mask=2;
+    sweac_grant_mac(key,&g,next_boot,g.mac);
+    assert(!sweac_authorize(&s,&g,key,905)); /* Wrong phase mask. */
+    sweac_local_request(&s,0xff);
+    assert(s.local_request_mask==0); /* Invalid bits fail OFF. */
     sweac_init(&s,NULL);sweac_heartbeat(&s,950,true,true);
     assert(!sweac_authorize(&s,&g,key,951));
     /* First 32 bytes of RFC4231 test key, test cross-language RFC message. */

@@ -1,0 +1,12 @@
+(kicad_symbol_lib (version 20211014) (generator "embedr-project-local")
+ (symbol "EEUFR1E471" (in_bom yes) (on_board yes)
+  (property "Reference" "C" (id 0) (at 0 5.08 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "EEU-FR1E471" (id 1) (at 0 -5.08 0) (effects (font (size 1.27 1.27))))
+  (property "Datasheet" "https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/series/83367/model/83716" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "EEUFR1E471_0_1" (polyline (pts (xy -2.54 1.27) (xy 2.54 1.27)) (stroke (width 0.4) (type default)) (fill (type none))) (polyline (pts (xy -2.54 -1.27) (xy 2.54 -1.27)) (stroke (width 0.4) (type default)) (fill (type none))) (text "+" (at 3.81 2.54 0) (effects (font (size 1.27 1.27)))))
+  (symbol "EEUFR1E471_1_1"
+   (pin passive line (at 0 5.08 270) (length 3.81) (name "+" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+   (pin passive line (at 0 -5.08 90) (length 3.81) (name "-" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+  )
+ )
+)

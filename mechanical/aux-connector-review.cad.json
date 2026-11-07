@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "aux-connector-review",
+  "name": "AUX and service connector body review",
+  "description": "Non-production visual review of the current 225 x 150 mm PCB STEP, supplemented by six exact KiCad-library JST GH6 connector bodies absent from the board STEP. J34 PH6 body is present in board STEP. Mated housings, contact insertion, latch operation, harness sweep and board component coverage are not certified.",
+  "source": "mechanical/aux-connector-review.py",
+  "inputs": {
+    "board": {"path": "pcb/layout/main.kicad_pcb"},
+    "files": [
+      "mechanical/imports/latest-board-with-components.step",
+      "mechanical/imports/jst-gh-bm06b-ghs-tbt-6.step"
+    ]
+  },
+  "parameters": {},
+  "assumptions": [
+    {"id":"gh-step-provenance","label":"KiCad GH6 model, not JST certified body CAD","value":"JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.step","confidence":"inferred","source":"KiCad 10 Connector_JST.3dshapes; compare model origin, latch and footprint to JST BM06B official drawing"},
+    {"id":"step-coverage","label":"Current board component coverage incomplete","value":"308 of 365 references in STEP; J1-J6 supplemented here","confidence":"measured","source":"exportPcbBoardStep on current board SHA d23bdbde452de099; does not validate solids or fit"},
+    {"id":"thickness","label":"Finished board thickness and PH header qualification","value":"1.566 mm design; 1.6 mm JST PH applicable maximum","unit":"mm","confidence":"unknown","source":"Board physical stackup and JST PH catalogue; fabricated tolerance unconfirmed"}
+  ],
+  "checks": [
+    {"id":"board-step-valid","label":"Imported current PCB STEP is valid","required":true,"selector":"pcb","operation":"valid","expected":true},
+    {"id":"gh-j1-valid","label":"J1 GH library STEP is valid","required":true,"selector":"j1-gh6","operation":"valid","expected":true},
+    {"id":"gh-j6-valid","label":"J6 GH library STEP is valid","required":true,"selector":"j6-gh6","operation":"valid","expected":true}
+  ]
+}
