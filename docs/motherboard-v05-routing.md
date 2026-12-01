@@ -1,6 +1,6 @@
 # v0.5 routing disposition
 
-Baseline: 29 native KiCad opens. Index below uses baseline order; KiCad may display a different item on the same island after a rerun. Net counts reconcile exactly to the final native report: 27 opens, 137 warnings, no new rule violations.
+Baseline: 29 native KiCad opens. Index below uses baseline order; KiCad may display a different item on the same island after a rerun. Net counts reconcile exactly to the final native report: 26 opens, 137 warnings, no new rule violations.
 
 | # | Net | Baseline endpoints | Class | Disposition |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Baseline: 29 native KiCad opens. Index below uses baseline order; KiCad may disp
 | 23 | `RS485_RX` | Pad 4  of U26 on F.Cu (92.650, 128.905) ↔ Pad 53  of U36 on F.Cu (120.750, 104.825) | RS-485 | Logic-side RX escape pending; preserve isolation boundary and do not cross field return split. |
 | 24 | `ADC_MOSI` | Pad 17  of U42 on F.Cu (183.250, 108.380) ↔ Pad 58  of U36 on F.Cu (118.250, 104.825) | Shared SPI | STM32-to-U42 MOSI trunk and pad escape pending; review alongside SCK and CS. |
 | 25 | `ADC_MOSI` | Pad 29  of U40 on F.Cu (208.750, 115.150) ↔ Pad 17  of U42 on F.Cu (183.250, 108.380) | Shared SPI | MOSI branch to U40 pending; control stub and return before clock qualification. |
-| 26 | `ADC_CS` | Pad 59  of U36 on F.Cu (117.750, 104.825) ↔ Pad 32  of U40 on F.Cu (207.250, 115.150) | ADC SPI | Dedicated U40 CS fanout not yet routed; ADC cannot be validated despite ref repair. |
+| 26 | `ADC_CS` | Pad 59  of U36 on F.Cu (117.750, 104.825) ↔ Pad 32  of U40 on F.Cu (207.250, 115.150) | ADC SPI | Closed: U36.59 and R4.2 reach U40.32 on In3.Cu with two through vias. Both MOSI opens still block ADC bring-up. |
 | 27 | `PH_GLASS` | Pad 5  of U41 on F.Cu (235.863, 132.675) ↔ PTH pad 1  of J37 (246.000, 142.270) | High-impedance pH | Needs driven guard/leakage review and clean routing to J37; ordinary signal path not acceptable. |
 | 28 | `COND_VREF_1V82` | Pad 1  of C111 on F.Cu (173.050, 108.500) ↔ Pad 43  of U42 on F.Cu (183.750, 101.620) | EC reference | Complete local decoupling/reference route without excitation or digital pickup; U42 escape pending. |
 | 29 | `COND_FORCE_M_RETURN` | Pad 45  of U42 on F.Cu (182.750, 101.620) ↔ Pad 1  of R122 on F.Cu (200.675, 101.000) | EC excitation | Force-return escape to R122 pending; review against AC coupling, sense pairs and return geometry. |
