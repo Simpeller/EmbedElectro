@@ -49,6 +49,7 @@ sweac_cm4_link_io sweac_cm4_stm32g474_rx_io(void) {
     return io;
 }
 #ifdef SWEAC_CM4_BENCH_TX_NO_SERVICE
+#include "sweac_adc_bench.h"
 static void tx_pin(bool active) {
     GPIO_InitTypeDef pin={0};
     pin.Pin=GPIO_PIN_9;
@@ -56,11 +57,11 @@ static void tx_pin(bool active) {
     pin.Alternate=GPIO_AF7_USART1;
     HAL_GPIO_Init(GPIOA,&pin);
 }
-void sweac_cm4_stm32g474_bench_tx(uint32_t now, uint64_t uptime, uint32_t raw) {
+void sweac_cm4_stm32g474_bench_tx(uint32_t now, uint64_t uptime, const sweac_rtd *adc) {
     static uint8_t frame[SWEAC_CM4_ACQUISITION_WIRE_BYTES];
     static size_t size, sent;
     static uint32_t last, seq;
-    static uint64_t id;
+    static sweac_adc_bench stream;
     static bool active;
     if (!(GPIOC->IDR & GPIO_PIN_5)) {
         if (active) {
@@ -80,9 +81,7 @@ void sweac_cm4_stm32g474_bench_tx(uint32_t now, uint64_t uptime, uint32_t raw) {
     }
     if (size && (uint32_t)(now-last)>50u) size=sent=0;
     if (!size && (uint32_t)(now-last)>=200u) {
-        const sweac_cm4_acquisition sample={.sensor_id=1,
-            .acquisition_id=++id,.timestamp_ms=uptime,.raw=raw,
-            .flags=1u,.valid=false}; /* schema-local flag 1: unqualified RTD */
+        const sweac_cm4_acquisition sample=sweac_adc_bench_snapshot(&stream,adc,now,uptime);
         size=sweac_cm4_encode_acquisition(frame,sizeof frame,++seq,&sample);
         sent=0;
         last=now;

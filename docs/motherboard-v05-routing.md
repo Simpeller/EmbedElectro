@@ -1,6 +1,6 @@
 # v0.5 routing disposition
 
-Baseline: 29 native KiCad opens. Index below uses baseline order; KiCad may display a different item on the same island after a rerun. Net counts reconcile exactly to the final native report: 26 opens, 137 warnings, no new rule violations.
+Baseline: 29 native KiCad opens. Index below uses baseline order; KiCad may display a different item on the same island after a rerun. The requested `2abd0dd` checkpoint reproduced at 27 opens / 137 warnings. `c0cf938` reduced that to 26; current native KiCad 10.0.3 DRC reports 25 opens / 137 warnings. Compared with `2abd0dd`, exactly one `ADC_CS` and one `ADC_MOSI` open closed, no opens were added, and the warning types and item UUIDs are identical. All 25 errors are opens. No Freerouting or rule changes.
 
 | # | Net | Baseline endpoints | Class | Disposition |
 |---|---|---|---|---|
@@ -27,9 +27,9 @@ Baseline: 29 native KiCad opens. Index below uses baseline order; KiCad may disp
 | 21 | `COND_CS` | Pad 15  of U42 on F.Cu (182.250, 108.380) ↔ Pad 2  of R121 on F.Cu (198.825, 101.000) | EC SPI | U42-to-R121 CS bias branch pending; same chip select as #20, distinct open. |
 | 22 | `MCU_TX` | Track  on B.Cu, length 2.2440 mm (101.101, 85.843) ↔ Pad 43  of U36 on F.Cu (124.675, 109.250) | USART1 TX | Closed: U36.43 reaches U39.7 and R47.2; no new clearance or net errors. |
 | 23 | `RS485_RX` | Pad 4  of U26 on F.Cu (92.650, 128.905) ↔ Pad 53  of U36 on F.Cu (120.750, 104.825) | RS-485 | Logic-side RX escape pending; preserve isolation boundary and do not cross field return split. |
-| 24 | `ADC_MOSI` | Pad 17  of U42 on F.Cu (183.250, 108.380) ↔ Pad 58  of U36 on F.Cu (118.250, 104.825) | Shared SPI | STM32-to-U42 MOSI trunk and pad escape pending; review alongside SCK and CS. |
-| 25 | `ADC_MOSI` | Pad 29  of U40 on F.Cu (208.750, 115.150) ↔ Pad 17  of U42 on F.Cu (183.250, 108.380) | Shared SPI | MOSI branch to U40 pending; control stub and return before clock qualification. |
-| 26 | `ADC_CS` | Pad 59  of U36 on F.Cu (117.750, 104.825) ↔ Pad 32  of U40 on F.Cu (207.250, 115.150) | ADC SPI | Closed: U36.59 and R4.2 reach U40.32 on In3.Cu with two through vias. Both MOSI opens still block ADC bring-up. |
+| 24 | `ADC_MOSI` | Pad 17  of U42 on F.Cu (183.250, 108.380) ↔ Pad 58  of U36 on F.Cu (118.250, 104.825) | Shared SPI | Closed: U36.58 → U42.17 over 0.16 mm In3.Cu with two 0.60/0.30 mm vias. Local U42 `ADC_MISO` fanout and B.Cu `BOARD_TEMP_ALERT` dogleg preserve their connectivity. Shared-bus timing and return path are not qualified. |
+| 25 | `ADC_MOSI` | Pad 29  of U40 on F.Cu (208.750, 115.150) ↔ Pad 17  of U42 on F.Cu (183.250, 108.380) | Shared SPI | Open: U40.29 remains isolated. Rejected previews collided with the adjacent SCLK escape, I/O-rail/AVDD decoupling, existing through vias and the CS trunk. Rework the local U40 escape together with the shared-bus corridor; do not reduce rules or leave shorts. |
+| 26 | `ADC_CS` | Pad 59  of U36 on F.Cu (117.750, 104.825) ↔ Pad 32  of U40 on F.Cu (207.250, 115.150) | ADC SPI | Closed: U36.59 and R4.2 reach U40.32 on In3.Cu with two through vias. The remaining U40 MOSI open still blocks ADC bring-up. |
 | 27 | `PH_GLASS` | Pad 5  of U41 on F.Cu (235.863, 132.675) ↔ PTH pad 1  of J37 (246.000, 142.270) | High-impedance pH | Needs driven guard/leakage review and clean routing to J37; ordinary signal path not acceptable. |
 | 28 | `COND_VREF_1V82` | Pad 1  of C111 on F.Cu (173.050, 108.500) ↔ Pad 43  of U42 on F.Cu (183.750, 101.620) | EC reference | Complete local decoupling/reference route without excitation or digital pickup; U42 escape pending. |
 | 29 | `COND_FORCE_M_RETURN` | Pad 45  of U42 on F.Cu (182.750, 101.620) ↔ Pad 1  of R122 on F.Cu (200.675, 101.000) | EC excitation | Force-return escape to R122 pending; review against AC coupling, sense pairs and return geometry. |

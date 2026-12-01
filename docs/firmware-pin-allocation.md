@@ -31,13 +31,13 @@ Pump mask = 0x13 (needs a flow pulse); valve mask = 0x0C.
 | PA6, PC2, PC3, PC4 | AUX3–AUX6 provisional receiver outputs, J3–J6 SIG currently isolated | Analog/Hi-Z; never sample or drive until six mode-safe analog/digital interfaces and pin budget are verified. |
 | PC1 | Level contact, J14 | Sampled input |
 | PA15 / PB12 / PF0 | Servo PWM (TIM2_CH1) / eFuse EN / eFuse FAULT_N, J30 (supply J31) | PWM and EN LOW; PF0 LOW = fault and revokes permission |
-| PB3–PB6 | AD7124-8 on SPI1 (SCK, MISO/RDY, MOSI, CS); pH AIN6/AIN7 via LMP91200 (J36), Pt1000 RTD AIN9/AIN10 (J29) | Bounded RTD-only SPI/zero-calibration decoder and host tests implemented; default invalid without physical reference, installed lead and known-standard metrology provisioning. No live temperature claim, pH driver or wet-probe protection. See `docs/water-rtd-acquisition.md`. |
+| PB3–PB6 | AD7124-8 on SPI1 (SCK, MISO/RDY, MOSI, CS); pH AIN6/AIN7 via LMP91200 (J37), Pt1000 RTD AIN9/AIN10 (J29) | Bounded RTD-only SPI/zero-calibration decoder and host tests implemented; default invalid without physical reference, installed lead and known-standard metrology provisioning. No live temperature claim, pH driver or wet-probe protection. See `docs/water-rtd-acquisition.md`. |
 | PB10 / PB11 / PB7 | GPIO open-drain software I²C SCL / SDA (TMP102, EEPROM), TEMP_ALERT; legacy nets `I2C2_SCL`/`I2C2_SDA` | STM32 has no hardware I2C2 function on these pins. Nonblocking TIM5 GPIO bus and TMP102 read-only/EEPROM read-only access host-test and STM32 cross-build; electrical rise-time/bus recovery and actual readings remain untested. Not a water temperature sensor. |
 | PA9 / PA10 | USART1 TX / RX ↔ CM4 GPIO15 / GPIO14 | Authenticated link not implemented |
 | PC5 | CM4 RUN_PG (buffered) | Input; not a heartbeat |
 | PA11 / PA12 | FDCAN1 RX / TX, J8 (J7 termination) | Not implemented |
 | PC10 / PC11 / PD2 | USART3 TX / RX (AF7), PD2 **GPIO-controlled** DE (no USART3_DE AF), ADM2587E isolated RS-485, J27 (J28 termination) | Turbidity poller compiled out by default |
-| PB2 / PB15 / PC12 | AD5941 `COND_RESET_N` / `COND_CS` / `COND_IRQ`, respectively (U36 pads 26 / 37 / 54) | Assigned in live Zen and board; **not** AUX or NC. Currently no AD5941 driver/readout; passive reset/CS pullups hold the AFE inactive. Do not reuse these pins. |
+| PB2 / PB15 / PC12 | AD5941 `COND_RESET_N` / `COND_CS` / `COND_IRQ`, respectively (U36 pads 26 / 37 / 54) | Assigned in live Zen and board; **not** AUX or NC. Currently no AD5941 driver/readout; passive reset and CS pull-ups are in the schematic. The two `COND_CS` opens leave U42.15 without proven deselect bias on this layout. Do not reuse these pins. |
 | PA13 / PA14 / NRST | SWD, J15 | Flashing / debug port (below) |
 | PA0–PA3, PB1, PC13–PC15, PF1 | NotConnected | Analog mode, never driven or read. The former pump fault reads on PC13–PC15 were removed: those pins float on this board. |
 

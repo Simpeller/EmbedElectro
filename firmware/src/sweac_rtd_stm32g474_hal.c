@@ -14,7 +14,9 @@ static bool spi_transfer(void *ctx,const uint8_t *tx,uint8_t *rx,size_t n) {
     return result==HAL_OK;
 }
 bool sweac_rtd_stm32g474_start(sweac_rtd *d,uint32_t ms) {
-    if (!d || HAL_RCC_GetPCLK2Freq()!=16000000u) return false;
+    if (!d) return false;
+    if (HAL_RCC_GetPCLK2Freq()!=16000000u)
+        return sweac_rtd_start(d,(sweac_rtd_spi){0},ms);
     __HAL_RCC_GPIOB_CLK_ENABLE();
     __HAL_RCC_SPI1_CLK_ENABLE();
     /* PB6 external 10k pull-up and preloaded-high output isolate the ADC
@@ -49,7 +51,8 @@ bool sweac_rtd_stm32g474_start(sweac_rtd *d,uint32_t ms) {
     adc_spi.Init.CRCCalculation=SPI_CRCCALCULATION_DISABLE;
     adc_spi.Init.CRCPolynomial=7;
     adc_spi.Init.NSSPMode=SPI_NSS_PULSE_DISABLE;
-    if (HAL_SPI_Init(&adc_spi)!=HAL_OK) return false;
+    if (HAL_SPI_Init(&adc_spi)!=HAL_OK)
+        return sweac_rtd_start(d,(sweac_rtd_spi){0},ms);
     return sweac_rtd_start(d,(sweac_rtd_spi){NULL,spi_transfer},ms);
 }
 #endif

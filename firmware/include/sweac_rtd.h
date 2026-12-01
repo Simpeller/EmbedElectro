@@ -74,6 +74,7 @@ typedef struct {
     sweac_rtd_fault fault;
     uint8_t id;
     uint32_t offset;
+    uint32_t conversion_count; /* increments only after a complete DATA read */
     bool saw_cal_busy; /* require RDY high before accepting calibration done */
 } sweac_rtd;
 /* Explicit startup performs chip reset/ID, verified register writes and
