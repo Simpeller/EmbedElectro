@@ -13,10 +13,39 @@ static void reject(sweac_cm4_link *p) {
     p->telemetry_valid=false;
     reset_partial(p);
 }
-static void crc_byte(sweac_cm4_link *p,uint8_t b) {
-    p->crc^=(uint16_t)b<<8;
+static uint16_t crc_step(uint16_t crc,uint8_t b) {
+    crc^=(uint16_t)b<<8;
     for (unsigned i=0;i<8u;i++)
-        p->crc=(uint16_t)((p->crc&0x8000u)?(p->crc<<1)^0x1021u:p->crc<<1);
+        crc=(uint16_t)((crc&0x8000u)?(crc<<1)^0x1021u:crc<<1);
+    return crc;
+}
+static void crc_byte(sweac_cm4_link *p,uint8_t b) {
+    p->crc=crc_step(p->crc,b);
+}
+static void put_le(uint8_t *out, uint64_t n, unsigned size) {
+    for (unsigned i=0;i<size;i++,n>>=8) out[i]=(uint8_t)n;
+}
+size_t sweac_cm4_encode_acquisition(uint8_t *wire, size_t cap,
+    uint32_t seq, const sweac_cm4_acquisition *sample) {
+    if (!wire || !sample || cap<SWEAC_CM4_ACQUISITION_WIRE_BYTES ||
+        !sample->sensor_id || !sample->acquisition_id) return 0;
+    uint8_t *p=wire+9;
+    bool valid=sample->valid && sample->calibration_id!=0;
+    wire[0]=0xa5u; wire[1]=0x5au; wire[2]=1u;
+    wire[3]=SWEAC_CM4_TELEMETRY; wire[4]=SWEAC_CM4_ACQUISITION_PAYLOAD;
+    put_le(wire+5,seq,4);
+    p[0]='A'; p[1]=1u; p[2]=sample->sensor_id; p[3]=valid;
+    put_le(p+4,sample->flags,2);
+    put_le(p+6,sample->acquisition_id,8);
+    put_le(p+14,sample->timestamp_ms,8);
+    put_le(p+22,sample->raw,4);
+    put_le(p+26,sample->calibration_id,4);
+    put_le(p+30,valid?(uint32_t)sample->value_milli:0u,4);
+    uint16_t crc=0xffffu;
+    for (unsigned i=2;i<SWEAC_CM4_ACQUISITION_WIRE_BYTES-2u;i++)
+        crc=crc_step(crc,wire[i]);
+    put_le(p+SWEAC_CM4_ACQUISITION_PAYLOAD,crc,2);
+    return SWEAC_CM4_ACQUISITION_WIRE_BYTES;
 }
 void sweac_cm4_link_init(sweac_cm4_link *p) {
     if (!p) return;

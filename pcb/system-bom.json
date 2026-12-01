@@ -97,9 +97,9 @@
       "id": "flow-sensor",
       "name": "Flow pulse transducer with documented supply, levels and connector",
       "category": "external_module",
-      "quantity": 1,
-      "specification": "SOURCE J1 3.3 V-only D2; use only a qualified native-3.3 V sensor unless a new protected supply and level converter are added",
-      "note": "Candidate Gems FT-110 requires 5\u201324 V and cannot be connected to current J1 without circuit changes."
+      "quantity": 3,
+      "specification": "Three independent protected pulse inputs required; no live field receiver assigned",
+      "note": "J1–J6 are inactive. Decide exact sensor variants, supply, output stage and pulse range before wiring or selecting protection."
     },
     {
       "id": "level-sensor",
@@ -107,14 +107,14 @@
       "category": "external_module",
       "quantity": 1,
       "specification": "SOURCE J14 1 limited 3.3 V, 2 LEVEL_CONTACT_FIELD, 3 logic GND; no disconnected NO cable detection",
-      "note": "Physical unsynchronized board has J15 for level. Exact sensor and failure policy pending."
+      "note": "Live board J14; J15 is SWD. Open NC loop is fault; this circuit cannot diagnose a short across the contact. Exact sensor and failure policy pending."
     },
     {
       "id": "leak-sensor",
       "name": "Independent leak sensor",
       "category": "external_module",
       "quantity": 1,
-      "specification": "J2 1 limited 3.3 V, 2 AUX_D3_FIELD, 3 logic GND",
+      "specification": "No live field receiver assigned; J2 is inactive GH6, not a leak input",
       "note": "Select actual contact or matched protected sensor and disconnected-sensor fault behavior."
     },
     {
@@ -123,7 +123,7 @@
       "category": "external_module",
       "quantity": 1,
       "specification": "SOURCE J30 1 eFuse-limited 12 V, 2 GND, 3 PWM; SOURCE J31 independent nominal 12 V input",
-      "note": "User confirms servo required, but mechanism purpose/model, stall current, PWM timing, mounting, cable and eFuse qualification are open. Physical board still uses J31/J32."
+      "note": "Live board agrees with J30 output and J31 input. Mechanism purpose/model, stall current, PWM timing, mounting, cable and eFuse qualification remain open."
     },
     {
       "id": "pump-ssr",
@@ -205,9 +205,8 @@
     },
     {
       "partId": "flow-sensor",
-      "boardReferences": [
-        "J1"
-      ]
+      "boardReferences": [],
+      "note": "No implemented field connection."
     },
     {
       "partId": "level-sensor",
@@ -218,9 +217,8 @@
     },
     {
       "partId": "leak-sensor",
-      "boardReferences": [
-        "J2"
-      ]
+      "boardReferences": [],
+      "note": "No implemented field connection."
     },
     {
       "partId": "turbidity-transmitter",
@@ -235,7 +233,7 @@
         "J30",
         "J31"
       ],
-      "note": "J30 output, J31 separate input; physical board J31/J32 until sync."
+      "note": "Live J30 output, J31 separate input; J32 is spectral interrupt."
     },
     {
       "partId": "pump-ssr",
