@@ -2,7 +2,7 @@
 
 KiCad 10.0.3, `9473a18` baseline → current board. Coordinates in mm in the KiCad board frame; objects are named as reported by DRC. No rule exceptions were adopted or requested.
 
-## `hole_to_hole` — 6 → 3
+## `hole_to_hole` — 6 → 3 → 1
 
 Coordinate local fanout, paired transitions and drill tolerance; no waiver.
 
@@ -11,9 +11,9 @@ Coordinate local fanout, paired transitions and drill tolerance; no waiver.
 | Via [COND_IRQ] on F.Cu - B.Cu (199.848, 104.182); Via [GND] on F.Cu - B.Cu (199.288, 104.734) | Fixed in CAD |
 | Via [GND] on F.Cu - B.Cu (116.153, 73.674); Via [CM4_RESET_GPIO] on F.Cu - B.Cu (115.928, 74.400) | Fixed in CAD |
 | Via [V3V3] on F.Cu - B.Cu (91.575, 70.282); Via [GND] on F.Cu - B.Cu (91.092, 70.886) | Fixed in CAD |
-| Via [PI_TX] on F.Cu - B.Cu (104.618, 87.916); Via [PI_TX] on F.Cu - B.Cu (104.360, 87.173) | Open |
+| Via [PI_TX] on F.Cu - B.Cu (104.618, 87.916); Via [PI_TX] on F.Cu - B.Cu (104.360, 87.173) | Fixed: moved second via to (104.400, 87.133) |
 | Via [CAM_CLK_P] on F.Cu - B.Cu (102.169, 39.186); Via [CAM_CLK_N] on F.Cu - B.Cu (102.687, 38.668) | Open |
-| Via [COND_VREF_2V5] on F.Cu - B.Cu (179.797, 103.495); Via [COND_IRQ] on F.Cu - B.Cu (179.035, 103.499) | Open |
+| Via [COND_VREF_2V5] on F.Cu - B.Cu (179.797, 103.495); Via [COND_IRQ] on F.Cu - B.Cu (179.035, 103.499) | Fixed: moved IRQ via to (178.975, 103.499) |
 
 ## `silk_over_copper` — 39 → 28
 
