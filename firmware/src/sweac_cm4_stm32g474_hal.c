@@ -3,7 +3,7 @@
 #include "stm32g4xx_hal.h"
 /* Direct register initialization avoids owning HAL_UART_MspInit, which the
  * independent optional USART3 Modbus receiver already implements. 8N1 RX,
- * no DMA/interrupt and no TX: neither PA9 nor USART1 TDR is ever driven. */
+ * no DMA/interrupt. PA9 stays analog unless bench TX is explicitly built. */
 bool sweac_cm4_stm32g474_start(void) {
     __HAL_RCC_GPIOA_CLK_ENABLE();
     GPIO_InitTypeDef pins={0};
@@ -48,4 +48,49 @@ sweac_cm4_link_io sweac_cm4_stm32g474_rx_io(void) {
     sweac_cm4_link_io io={rx,fault,0};
     return io;
 }
+#ifdef SWEAC_CM4_BENCH_TX_NO_SERVICE
+static void tx_pin(bool active) {
+    GPIO_InitTypeDef pin={0};
+    pin.Pin=GPIO_PIN_9;
+    pin.Mode=active?GPIO_MODE_AF_PP:GPIO_MODE_ANALOG;
+    pin.Alternate=GPIO_AF7_USART1;
+    HAL_GPIO_Init(GPIOA,&pin);
+}
+void sweac_cm4_stm32g474_bench_tx(uint32_t now, uint64_t uptime, uint32_t raw) {
+    static uint8_t frame[SWEAC_CM4_ACQUISITION_WIRE_BYTES];
+    static size_t size, sent;
+    static uint32_t last, seq;
+    static uint64_t id;
+    static bool active;
+    if (!(GPIOC->IDR & GPIO_PIN_5)) {
+        if (active) {
+            tx_pin(false);
+            active=false;
+        }
+        CLEAR_BIT(USART1->CR1,USART_CR1_TE);
+        size=sent=0;
+        last=now;
+        return;
+    }
+    if (!active) {
+        SET_BIT(USART1->CR1,USART_CR1_TE);
+        if (!(USART1->ISR & USART_ISR_TEACK)) return;
+        tx_pin(true);
+        active=true;
+    }
+    if (size && (uint32_t)(now-last)>50u) size=sent=0;
+    if (!size && (uint32_t)(now-last)>=200u) {
+        const sweac_cm4_acquisition sample={.sensor_id=1,
+            .acquisition_id=++id,.timestamp_ms=uptime,.raw=raw,
+            .flags=1u,.valid=false}; /* schema-local flag 1: unqualified RTD */
+        size=sweac_cm4_encode_acquisition(frame,sizeof frame,++seq,&sample);
+        sent=0;
+        last=now;
+    }
+    if (sent<size && (USART1->ISR & USART_ISR_TXE_TXFNF)) {
+        USART1->TDR=frame[sent++];
+        if (sent==size) size=sent=0;
+    }
+}
+#endif
 #endif
