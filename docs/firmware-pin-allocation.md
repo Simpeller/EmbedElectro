@@ -37,7 +37,7 @@ Pump mask = 0x13 (needs a flow pulse); valve mask = 0x0C.
 | PC5 | CM4 RUN_PG (buffered) | Input; not a heartbeat |
 | PA11 / PA12 | FDCAN1 RX / TX, J8 (J7 termination) | Not implemented |
 | PC10 / PC11 / PD2 | USART3 TX / RX (AF7), PD2 **GPIO-controlled** DE (no USART3_DE AF), ADM2587E isolated RS-485, J27 (J28 termination) | Turbidity poller compiled out by default |
-| PB2 / PB15 / PC12 | AD5941 `COND_RESET_N` / `COND_CS` / `COND_IRQ`, respectively (U36 pads 26 / 37 / 54) | Assigned in live Zen and board; **not** AUX or NC. Currently no AD5941 driver/readout; passive reset and CS pull-ups are in the schematic. The two `COND_CS` opens leave U42.15 without proven deselect bias on this layout. Do not reuse these pins. |
+| PB2 / PB15 / PC12 | AD5941 `COND_RESET_N` / `COND_CS` / `COND_IRQ`, respectively (U36 pads 26 / 37 / 54) | Assigned in live Zen and board; **not** AUX or NC. Currently no AD5941 driver/readout; passive reset and CS pull-ups are in the schematic. The PCB now connects U36.37, R121.2 and U42.15; physical reset bias and MISO release are not yet verified. Do not reuse these pins. |
 | PA13 / PA14 / NRST | SWD, J15 | Flashing / debug port (below) |
 | PA0–PA3, PB1, PC13–PC15, PF1 | NotConnected | Analog mode, never driven or read. The former pump fault reads on PC13–PC15 were removed: those pins float on this board. |
 

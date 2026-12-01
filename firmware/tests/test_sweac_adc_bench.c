@@ -29,4 +29,16 @@ int main(void) {
     adc.fault=SWEAC_RTD_SPI_FAULT;
     a=sweac_adc_bench_snapshot(&stream,&adc,601,now+599);
     assert(!a.acquisition_id && (a.flags>>8)==SWEAC_RTD_SPI_FAULT && !a.valid);
+    adc.fault=SWEAC_RTD_CAL_FAULT;
+    a=sweac_adc_bench_snapshot(&stream,&adc,602,now+600);
+    assert(a.sensor_id==SWEAC_ADC_BENCH_HEALTH && !a.acquisition_id && !a.valid);
+    assert(a.flags==(SWEAC_ADC_BENCH_UNQUALIFIED|(SWEAC_RTD_CAL_FAULT<<8)));
+    /* A real but invalid full-scale code is not equivalent to a timeout:
+     * it carries an acquisition ID, raw bits and a fault, never validity. */
+    adc.phase=SWEAC_RTD_RUNNING;
+    adc.conversion_count=6;
+    adc.last=(sweac_rtd_result){.code=0xffffffu,.sampled_ms=603,.fault=SWEAC_RTD_OPEN};
+    a=sweac_adc_bench_snapshot(&stream,&adc,603,now+601);
+    assert(a.sensor_id==SWEAC_ADC_BENCH_RTD && a.acquisition_id==6 && a.raw==0xffffffu);
+    assert(a.flags==(3u|(SWEAC_RTD_OPEN<<8)) && !a.valid && !a.calibration_id);
 }
