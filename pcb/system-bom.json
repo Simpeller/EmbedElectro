@@ -2,6 +2,22 @@
   "schemaVersion": 1,
   "parts": [
     {
+      "id": "liquid-rtd",
+      "name": "Liquid Pt1000 probe and harness",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "Candidate standalone two-wire probe for the J29 ratiometric circuit. If using the EC cell three-wire RTD, resolve compensation and wiring before selection.",
+      "note": "Exact probe and harness pending. Verify lead error, process rating, calibration and open/short behavior."
+    },
+    {
+      "id": "turbidity-probe-power",
+      "name": "Protected field power path for turbidity probe",
+      "category": "external_module",
+      "quantity": 1,
+      "specification": "Pending exact probe variant, supply tolerance, running and inrush current, return bonding and fault behavior.",
+      "note": "J27 is data and isolated reference only. Size a separate protected supply and matching harness after probe selection."
+    },
+    {
       "id": "compute-module-4",
       "name": "Wireless Compute Module 4, 2 GB RAM, 16 GB eMMC",
       "category": "external_module",
@@ -19,7 +35,7 @@
       "manufacturer": "Molex",
       "mpn": "43025-0800",
       "sourceUrl": "https://www.molex.com/en-us/products/part-detail/430250800",
-      "note": "For SOURCE-ONLY LED header J13 43045-0800, not compatible with the unsynchronized physical board's old 2-pin J13/J14. Do not purchase a full cable until head, wiring, length and pin face are validated."
+      "note": "J13 uses the 8-way Molex 43045-0800 board header. Harness wire, length and both mating faces require qualification."
     },
     {
       "id": "emitter-contacts",
@@ -37,7 +53,7 @@
       "category": "external_module",
       "quantity": 1,
       "specification": "Four individually driven source/return conductors; 385 nm UV-A and 850 nm NIR positions retained, remaining two visible/source MPNs and wavelengths open; four separate low-leakage detector/shield paths; UV must be contained",
-      "note": "Source has four 20 mA provisional TPS92612-Q1 channels and grouped J13. PCB still has only two circuits and two screw terminals. Head, Vf/current/temperature, photodiode package, shielding, safety and harness are unselected."
+      "note": "Four TPS92612-Q1 channels are present in CAD with a provisional 20 mA setting. LED_1_PWM is open. Select the emitters, a verified 550 nm path, detectors, shielded harness and flow-cell geometry."
     },
     {
       "id": "camera",
@@ -60,8 +76,8 @@
       "name": "BNC-terminated combination pH electrode",
       "category": "external_module",
       "quantity": 1,
-      "specification": "Mates SOURCE J36 Amphenol RF 031-5431-1010 isolated-shell BNC: centre contact = glass/measuring half-cell, shell = reference half-cell driven at 1.65 V by the LMP91200 VCM output",
-      "note": "Source now has the full pH chain: J36 BNC -> LMP91200MTX/NOPB buffer with driven guard -> 1k/100nF differential filter -> AD7124 AIN6/AIN7. OPEN: exact electrode MPN; no BNC electrode found documents the 10 bar gauge envelope (best candidate 6 bar); shell-to-body insulation resistance not published; cable capacitance and wet-side ESD protection unqualified. Never tie the shell to logic GND or a metal panel."
+      "specification": "Mates J37 Amphenol RF 031-5431-1010 isolated-shell BNC: centre contact = glass/measuring half-cell, shell = reference half-cell driven at 1.65 V by the LMP91200 VCM output",
+      "note": "J37 BNC -> LMP91200MTX/NOPB buffer with driven guard -> 1k/100nF differential filter -> AD7124 AIN6/AIN7. OPEN: PH_GLASS routing, driven-guard verification, exact electrode MPN; no BNC electrode found documents the 10 bar gauge envelope (best candidate 6 bar); shell-to-body insulation resistance not published; cable capacitance and wet-side ESD protection unqualified. Never tie the shell to logic GND or a metal panel."
     },
     {
       "id": "ec-cell",
@@ -77,7 +93,7 @@
       "category": "external_module",
       "quantity": 1,
       "specification": "TriOS TTurb-1000 manufacturer-documented male 8-pin M12 fixed cable: 1 A, 2 B, 3\u20136 Ethernet, 7 power/serial return, 8 12\u201324 V power; M12 coding, exact order code, maximum load/inrush and mating female unknown",
-      "note": "SOURCE J27 is RS-485 A/B/isolated reference only, NO protected probe power. Physical unsynchronized board J28 is RS-485. Do not wire M12 or order until coding and female pin-to-harness mapping verified."
+      "note": "J27 carries RS-485 A/B/isolated reference. J28 is the termination link. Protected probe power and the approved probe harness are pending."
     },
     {
       "id": "pressure-transmitter",
@@ -133,7 +149,7 @@
       "manufacturer": "Sensata/Crydom",
       "mpn": "CN100D05",
       "sourceUrl": "https://www.sensata.com/sites/default/files/a/sensata-cn-series-plug-in-pcb-mount-ssr-datasheet.pdf",
-      "specification": "Candidate input 3\u201312 V DC, 450 ohm nominal; external load switching only. SOURCE J24/J25/J26 each 1 independently 680-ohm-limited always-on isolated +12 V auxiliary, 2 switched limited SSR command positive, 3 SSR_RETURN. Actual physical board J25/J26/J27 until sync.",
+      "specification": "Candidate input 3\u201312 V DC, 450 ohm nominal; external load switching only. J24/J25/J26 each 1 independently 680-ohm-limited always-on isolated +12 V auxiliary, 2 switched limited SSR command positive, 3 SSR_RETURN.",
       "note": "CONDITIONAL ONLY: nominal input impedance does not guarantee 3 V must-ON through 680 ohm at all rail/load tolerances. Motor commutation/load supply external. Never connect motor phases to these pins or pin 1 to enable."
     },
     {
@@ -141,7 +157,7 @@
       "name": "External DC-output valve SSR, exact input/coil rating pending",
       "category": "external_module",
       "quantity": 2,
-      "specification": "SOURCE J34/J35 pin 1 switched command, pin 2 SSR_RETURN; current physical board J35/J36. Load power external.",
+      "specification": "J35/J36 pin 1 switched command, pin 2 SSR_RETURN. Load power external.",
       "note": "Valve coil, SSR input threshold/polarity, inductive protection and harness unqualified; do not procure or energize."
     },
     {
@@ -157,6 +173,18 @@
   ],
   "interfaces": [
     {
+      "partId": "liquid-rtd",
+      "boardReferences": [
+        "J29"
+      ],
+      "note": "AD7124-8 nominal 250 microampere excitation and R68 4.02 kilohm reference."
+    },
+    {
+      "partId": "turbidity-probe-power",
+      "boardReferences": [],
+      "note": "No probe power output assigned."
+    },
+    {
       "partId": "compute-module-4",
       "boardReferences": [
         "J10"
@@ -168,7 +196,7 @@
       "boardReferences": [
         "J13"
       ],
-      "note": "SOURCE-only 8-way Molex header: check 1\u20134 anodes and 5\u20138 paired GND returns at both mating faces. Physical board is NOT synced."
+      "note": "J13 fitted in CAD: verify anodes 1\u20134 and paired GND returns 5\u20138 at both mating faces."
     },
     {
       "partId": "emitter-contacts",
@@ -186,7 +214,7 @@
         "J20",
         "J22"
       ],
-      "note": "FOUR_EMITTER_HEAD is source-only. Four raw detector screw blocks are unqualified and need replacement by shielded low-leakage interfaces."
+      "note": "J13 is the four-emitter header; four separate detector paths require a qualified low-leakage shielded harness."
     },
     {
       "partId": "camera",
@@ -244,22 +272,22 @@
         "J25",
         "J26"
       ],
-      "note": "Only pin 2/3 SSR input; pin 1 is always-on limited auxiliary. Physical board J25/J26/J27 until sync."
+      "note": "Pins 2 and 3 connect the SSR input. Pin 1 is always-on limited auxiliary 12 V."
     },
     {
       "partId": "valve-ssr",
       "boardReferences": [
-        "J34",
-        "J35"
+        "J35",
+        "J36"
       ],
-      "note": "Physical board J35/J36 until sync."
+      "note": "J35/J36 carry the two external SSR commands. J34 is service."
     },
     {
       "partId": "ph-electrode",
       "boardReferences": [
-        "J36"
+        "J37"
       ],
-      "note": "SOURCE-only isolated-shell BNC. Not on the physical PCB. Shell is the reference electrode at VREF/2, never logic GND."
+      "note": "J37 is the isolated-shell BNC. Shell is the reference electrode at VREF/2. Keep isolated from chassis and logic GND."
     },
     {
       "partId": "swd-debug-cable",
