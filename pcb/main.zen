@@ -142,6 +142,8 @@ SERVO_PWM_FIELD = Net()
 SERVO_PWM_BUFFERED = Net() # 5V AHCT output; 1k/10k divider below limits connector high to <5V at 5.25V V5.
 # Six-channel AUX staging: MCU inputs remain physically disconnected until the
 # verified protected SIG/mode-selection circuits replace the legacy front ends.
+# Reservation labels only, one MCU pad each. No copper or field connection
+# until the protected receiver is approved; the old AUX routes are retired.
 AUX_INPUT_MCU = [Net("AUX_D%d_MCU" % (i+2)) for i in range(6)]
 AUX_VSEL_FIELD = [Net("AUX_D%d_VSEL_UNPOWERED" % (i+2)) for i in range(6)]
 AUX_SIG_FIELD = [Net("AUX_D%d_SIG_UNCONNECTED" % (i+2)) for i in range(6)]
@@ -972,9 +974,9 @@ Component(
         'PC13': NotConnected(),
         'PC14': NotConnected(),
         'PC15': NotConnected(),
-        'PC2': AUX_INPUT_MCU[3], # D5 protected 3.3V-only AUX.
-        'PC3': AUX_INPUT_MCU[4], # D6 protected 3.3V-only AUX.
-        'PC4': AUX_INPUT_MCU[5], # D7 protected 3.3V-only AUX.
+        'PC2': AUX_INPUT_MCU[3], # D5 reserved; no field receiver.
+        'PC3': AUX_INPUT_MCU[4], # D6 reserved; no field receiver.
+        'PC4': AUX_INPUT_MCU[5], # D7 reserved; no field receiver.
         'PC5': MCU_CM4_POWER_GOOD,
         'PC6': SSR_CH_GPIO[0],
         'PC7': SSR_CH_GPIO[1],

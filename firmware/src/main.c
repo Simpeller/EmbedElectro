@@ -200,7 +200,8 @@ int main(void) {
     sweac_ssr_gpio safe=sweac_ssr_stm32g474_hal_gpio();
     if (!safe.configure_safe(0)) for (;;) { }
     if (!start_hsi16()) for (;;) { }
-    /* PA10 receives bounded advisory frames from CM4; PA9 never transmits.
+    /* PA10 receives bounded advisory frames from CM4; normal firmware
+     * leaves PA9 analog. Bench-only TX emits explicitly invalid samples.
      * Parsing does not feed a permission, interlock, field load or watchdog. */
     sweac_cm4_link_init(&cm4_link);
     bool cm4_rx_ready=sweac_cm4_stm32g474_start();
@@ -208,7 +209,7 @@ int main(void) {
     /* PB10/PB11 lack I2C2 AF on this G474. A failed GPIO/TIM5 setup leaves
      * temperature permanently invalid and all control outputs inhibited. */
     (void)sweac_soft_i2c_stm32g474_start(&board_i2c,HAL_GetTick());
-    /* ADC SPI1 reads only; its unprovisioned RTD is diagnostic, never an
+    /* ADC SPI1 configures and reads U40; its unprovisioned RTD is diagnostic, never an
      * actuator permission. Any ID/SPI/config/cal failure stays invalid. */
     (void)sweac_rtd_stm32g474_start(&water_rtd,HAL_GetTick());
     if (!start_rng()) for (;;) { }
@@ -264,6 +265,12 @@ int main(void) {
         sweac_soft_i2c_stm32g474_poll(&board_i2c,HAL_GetTick());
         sweac_rtd_poll(&water_rtd,HAL_GetTick());
         if (cm4_rx_ready) sweac_cm4_link_poll(&cm4_link,cm4_rx,HAL_GetTick());
+#ifdef SWEAC_CM4_BENCH_TX_NO_SERVICE
+        if (cm4_rx_ready) {
+            uint64_t t=now_ms(0);
+            sweac_cm4_stm32g474_bench_tx((uint32_t)t,t,&water_rtd);
+        }
+#endif
         if (turbidity_ready)
             sweac_turbidity_uart_poll(&turbidity,HAL_GetTick());
     }
@@ -277,6 +284,10 @@ int main(void) {
         sweac_soft_i2c_stm32g474_poll(&board_i2c,(uint32_t)t);
         sweac_rtd_poll(&water_rtd,(uint32_t)t);
         if (cm4_rx_ready) sweac_cm4_link_poll(&cm4_link,cm4_rx,(uint32_t)t);
+#ifdef SWEAC_CM4_BENCH_TX_NO_SERVICE
+        if (cm4_rx_ready)
+            sweac_cm4_stm32g474_bench_tx((uint32_t)t,t,&water_rtd);
+#endif
         if (turbidity_ready)
             sweac_turbidity_uart_poll(&turbidity,(uint32_t)t);
         /* Never pass turbidity data to sweac_controller authorization. */

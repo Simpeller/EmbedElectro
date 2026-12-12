@@ -1,5 +1,9 @@
 # Smart Water Edge AI Controller (SW-EAC)
 
+## Motherboard v0.5 revision decision — ACT-03 override
+
+Keep **exactly two independent solenoid-valve command channels**, J35 and J36. Retain three isolated pump-command channels (J24–J26), one servo interface, four emitter drivers and four detector amplifier stages. Pump operating current remains external. The third valve in ACT-03 is superseded; no third output is added. The [revision audit](../docs/motherboard-v05-review.md) supersedes historical connector and implementation claims below where they disagree with the live CAD. This decision does not authorize energizing the board.
+
 ## 2026-11-06 confirmed interface redesign — authoritative over conflicting historical entries below
 
 The user's terminal schedule supersedes earlier requirements for onboard U/V/W inverters, three protected pump-power inputs, three 4–20 mA receiver channels and their isolated DC-DC converters, and only three AUX inputs. The latest connector redesign restores **at least four independent onboard illumination positions**, superseding the intervening two-source reduction. The explicit **SSR instead of relays** decision supersedes Form C contacts: the three pump connections are +12 V auxiliary, switched SSR-input command and isolated return, NOT COM/NO/NC. Do not interpret older [confirmed] tags below as binding where these newer decisions conflict. The current as-built J pinout is in `docs/connector-schedule.md`; **the controller and layout remain engineering-incomplete**. Do not energize, fabricate or quote it.

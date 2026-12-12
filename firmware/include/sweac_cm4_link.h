@@ -1,10 +1,11 @@
 #ifndef SWEAC_CM4_LINK_H
 #define SWEAC_CM4_LINK_H
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 /* Untrusted, RECEIVE-ONLY CM4 transport. No authenticated commands, output
- * setters, key exchange, grants, or transmit API exist. Even valid frames are
+ * setters, key exchange, grants, or hardware transmit API exist. Even valid frames are
  * advisory data and must never be passed to sweac_controller interlocks.
  * Wire (8N1, 115200): A5 5A | version=01 | kind | length | sequence LE32 |
  * payload[length] | CRC16 CCITT-FALSE LE16. CRC covers version through payload
@@ -22,6 +23,24 @@
 #define SWEAC_CM4_STALE_MS 1000u
 #define SWEAC_CM4_TELEMETRY 1u
 #define SWEAC_CM4_STATUS_REQUEST 2u
+#define SWEAC_CM4_ACQUISITION_PAYLOAD 34u
+#define SWEAC_CM4_ACQUISITION_WIRE_BYTES (11u + SWEAC_CM4_ACQUISITION_PAYLOAD)
+
+typedef struct {
+    uint64_t acquisition_id, timestamp_ms; /* STM32 monotonic, not UTC */
+    uint32_t raw, calibration_id;
+    int32_t value_milli; /* in the documented sensor-specific unit */
+    uint16_t flags;
+    uint8_t sensor_id;
+    bool valid;
+} sweac_cm4_acquisition;
+
+/* Build a v1 telemetry frame without touching UART or accepting commands.
+ * Payload: 'A', schema 1, sensor ID, validity (0/1), flags LE16, acquisition
+ * ID LE64, monotonic ms LE64, raw LE32, calibration ID LE32, milli-value
+ * LE32 (two's complement; zero if invalid or no calibration ID). */
+size_t sweac_cm4_encode_acquisition(uint8_t *wire, size_t capacity,
+    uint32_t sequence, const sweac_cm4_acquisition *sample);
 
 typedef struct {
     uint8_t state, kind, length, index;

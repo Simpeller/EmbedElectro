@@ -2,9 +2,9 @@ manifest_version: 1
 name: controller
 version: 0.1.0
 board:
-  platform: atmelavr
-  board: uno
-  framework: arduino
+  platform: ststm32
+  board: sweac_stm32g474ret6
+  framework: stm32cube
 build:
   build_flags:
   - -DSWEAC_STM32G474_HAL
@@ -20,19 +20,19 @@ capabilities:
   firmware:
     enabled: true
     provider: embedr-cli
-    target_id: uno
+    target_id: sweac_stm32g474ret6
     environment: sweac_g474
-    active_target: uno
+    active_target: sweac_stm32g474ret6
     targets:
-      uno:
-        label: Arduino Uno
+      sweac_stm32g474ret6:
+        label: SW-EAC STM32G474RET6
         provider: embedr-cli
-        target_id: uno
+        target_id: sweac_stm32g474ret6
         environment: sweac_g474
         board:
-          platform: atmelavr
-          board: uno
-          framework: arduino
+          platform: ststm32
+          board: sweac_stm32g474ret6
+          framework: stm32cube
         build:
           build_flags:
           - -DSWEAC_STM32G474_HAL

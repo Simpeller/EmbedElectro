@@ -228,6 +228,7 @@ void sweac_rtd_poll(sweac_rtd *d,uint32_t ms) {
     uint32_t code=0;
     if (!rd(d,RTD_DATA,3,&code)) {fail(d,SWEAC_RTD_SPI_FAULT);return;}
     d->last=sweac_rtd_decode(code,(uint8_t)status,error,ms,ms,d->conversion);
+    ++d->conversion_count;
     d->last_ready_ms=ms;
     /* An RTD disconnection or hard short invalidates this sample without
      * disabling ADC polling, so recovery is possible after reconnecting. */
