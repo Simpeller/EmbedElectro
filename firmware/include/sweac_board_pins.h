@@ -80,6 +80,7 @@
  *   CAN            FDCAN1 PA11 RX, PA12 TX (J8; J7 termination)
  *   RS-485         USART3 PC10 TX, PC11 RX, PD2 DE (ADM2587E, J27; J28 term)
  *   SWD            PA13 SWDIO, PA14 SWCLK, NRST -> J15 Cortex 10-pin */
+#define SWEAC_COND_RESET_N_PB_PIN  2u   /* U42 AD5941 reset, active LOW */
 #define SWEAC_RTD_SPI_SCK_PB_PIN  3u
 #define SWEAC_RTD_SPI_MISO_PB_PIN 4u
 #define SWEAC_RTD_SPI_MOSI_PB_PIN 5u
@@ -93,8 +94,7 @@
 /* ---- Not connected on this revision (configure analog, never drive) -----
  *   PA0 PA1 PA2 PA3 PB1 PC13 PC14 PC15 PF1.
  * PB2=COND_RESET_N, PB15=COND_CS, PC12=COND_IRQ on the live Zen netlist;
- * these are not currently driven/read, but must not be called NC or
- * reassigned to AUX. The AD5941 physical interface remains uncommissioned. */
+ * PB2 holds the AD5941 in reset; PB15 and PC12 remain reserved for EC. */
 
 #ifdef SWEAC_STM32G474_HAL
 #include "stm32g4xx_hal.h"

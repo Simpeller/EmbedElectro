@@ -147,6 +147,20 @@ static void configure_sources_off(void) {
     led.Pin=SWEAC_GPIO_BIT(SWEAC_LED1_PA_PIN);
     HAL_GPIO_Init(GPIOA,&led);
 }
+/* Keep U42 in reset while U40 owns SPI1. PB15/COND_CS remains
+ * deselected by its external pull-up. Do not drive an excitation waveform
+ * until the EC calibration and sense paths have passed bring-up. */
+static void hold_conductivity_in_reset(void) {
+    const uint32_t reset_pin=SWEAC_GPIO_BIT(SWEAC_COND_RESET_N_PB_PIN);
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    HAL_GPIO_WritePin(GPIOB,reset_pin,GPIO_PIN_RESET);
+    GPIO_InitTypeDef reset={0};
+    reset.Pin=reset_pin;
+    reset.Mode=GPIO_MODE_OUTPUT_OD;
+    reset.Pull=GPIO_NOPULL;
+    reset.Speed=GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOB,&reset);
+}
 /* Heartbeat shows only that this MCU loop is alive. It does NOT show field
  * wiring safety, permission, a running CM4 or a safe-to-power indication. */
 static void pulse_mcu_alive(void) {
@@ -158,7 +172,7 @@ static void pulse_mcu_alive(void) {
  * in pcb/main.zen (PC13..PC15, PF1 and reserved PA0..PA3, PB1) are set
  * to analog mode: never driven and never read. PB15 COND_CS, PB2
  * COND_RESET_N and PC12 COND_IRQ are assigned to the AD5941, not AUX;
- * they remain unused until that front end is separately commissioned.
+ * only the active-low reset is driven until EC bring-up.
  * A timed servo pulse generator must be
  * implemented and tested before commissioning. */
 static void configure_actuators_off(void) {
@@ -196,6 +210,7 @@ int main(void) {
     /* Preload source outputs OFF and PA8 low / PC6..PC9 and PC0 high
      * BEFORE any potentially failing clock or peripheral setup. */
     configure_sources_off();
+    hold_conductivity_in_reset();
     configure_actuators_off();
     sweac_ssr_gpio safe=sweac_ssr_stm32g474_hal_gpio();
     if (!safe.configure_safe(0)) for (;;) { }
