@@ -2,6 +2,29 @@
   "schemaVersion": 1,
   "parts": [
     {
+      "id": "cm4-carrier-sockets",
+      "name": "CM4 carrier board sockets for purchasing",
+      "category": "accessory",
+      "quantity": 2,
+      "manufacturer": "Hirose",
+      "mpn": "DF40C-100DS-0.4V(51)",
+      "note": "Two physical components per carrier. This line expands the existing composite PCB placement J10; count it once in purchasing."
+    },
+    {
+      "id": "optical-flow-cell",
+      "name": "Optical flow cell and window assembly",
+      "category": "external_module",
+      "quantity": 1,
+      "note": "Pending sample pressure and temperature, verified 550 nm path length, window transmission, ambient-light exclusion and cleaning access."
+    },
+    {
+      "id": "measurement-reference-kit",
+      "name": "Wet and optical commissioning reference kit",
+      "category": "accessory",
+      "quantity": 1,
+      "note": "One shared bench kit. Select EC standards, pH buffers, turbidity standards, RTD reference, and optical dark and transmission references for the approved ranges."
+    },
+    {
       "id": "liquid-rtd",
       "name": "Liquid Pt1000 probe and harness",
       "category": "external_module",
@@ -172,6 +195,13 @@
     }
   ],
   "interfaces": [
+    {
+      "partId": "cm4-carrier-sockets",
+      "boardReferences": [
+        "J10"
+      ],
+      "note": "Two physical Hirose sockets form one composite PCB placement."
+    },
     {
       "partId": "liquid-rtd",
       "boardReferences": [

@@ -1,8 +1,8 @@
 # Smart Water Edge AI Controller (SW-EAC)
 
-## Motherboard v0.5 revision decision — ACT-03 override
+## Motherboard v0.5 revision decision — ACT-03 and D-01 override
 
-Keep **exactly two independent solenoid-valve command channels**, J35 and J36. Retain three isolated pump-command channels (J24–J26), one servo interface, four emitter drivers and four detector amplifier stages. Pump operating current remains external. The third valve in ACT-03 is superseded; no third output is added. The [revision audit](../docs/motherboard-v05-review.md) supersedes historical connector and implementation claims below where they disagree with the live CAD. This decision does not authorize energizing the board.
+Keep **exactly two independent solenoid-valve command channels**, J35 and J36. Retain three isolated pump-command channels (J24–J26), one servo interface, four emitter drivers and four detector amplifier stages. Pump operating current remains external. ACT-03 and the D-01 actuator count both use two valve outputs for this revision. The [revision audit](../docs/motherboard-v05-review.md) supersedes historical connector and implementation claims below where they disagree with the live CAD. This decision does not authorize energizing the board.
 
 ## 2026-11-06 confirmed interface redesign — authoritative over conflicting historical entries below
 
