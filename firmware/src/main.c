@@ -4,6 +4,7 @@
  * Never replace these missing measurements with true in the field.
  */
 #include "stm32g4xx_hal.h"
+#include <string.h>
 #include "sweac_board_pins.h"
 #include "sweac_controller.h"
 #include "sweac_ssr_stm32g474_hal.h"
@@ -12,6 +13,10 @@
 #include "sweac_turbidity_stm32g474_hal.h"
 #include "sweac_cm4_stm32g474_hal.h"
 #include "sweac_rtd_stm32g474_hal.h"
+#ifdef SWEAC_AUX_POWER_CONTROL
+#include "sweac_aux_power.h"
+#include "sweac_aux_cm4.h"
+#endif
 
 static IWDG_HandleTypeDef watchdog;
 static RNG_HandleTypeDef rng;
@@ -204,6 +209,32 @@ static void configure_actuators_off(void) {
     io.Pin=SWEAC_NC_PF_BITS;
     HAL_GPIO_Init(GPIOF,&io);
 }
+#ifdef SWEAC_AUX_POWER_CONTROL
+static sweac_aux_power aux_power;
+static sweac_aux_cm4 aux_cm4;
+static void aux_cm4_start(void) {
+    uint8_t key[32], nonce[16];
+    /* AUX needs its own provisioned key and a way to export the boot nonce.
+     * This carrier has neither. Keep CM4 power requests disabled. */
+    if (unavailable_key(0,key) && hardware_nonce(0,nonce))
+        (void)sweac_aux_cm4_init(&aux_cm4,key,nonce);
+    memset(key,0,sizeof(key));
+}
+static void aux_reset_asserted(void *ctx,bool asserted) {
+    (void)ctx;
+    HAL_GPIO_WritePin(GPIOF,GPIO_PIN_1,asserted ? GPIO_PIN_RESET : GPIO_PIN_SET);
+}
+static void aux_power_start(void) {
+    aux_reset_asserted(0,true);
+    GPIO_InitTypeDef reset={.Pin=GPIO_PIN_1,.Mode=GPIO_MODE_OUTPUT_PP,
+                           .Pull=GPIO_PULLDOWN,.Speed=GPIO_SPEED_FREQ_LOW};
+    HAL_GPIO_Init(GPIOF,&reset);
+    sweac_aux_power_start(&aux_power,&board_i2c,aux_reset_asserted,0,HAL_GetTick());
+}
+static void aux_power_poll(uint32_t ms) {
+    if (board_i2c.initialized) sweac_aux_power_poll(&aux_power,TIM5->CNT,ms);
+}
+#endif
 int main(void) {
     HAL_Init();
     sweac_inputs_init(&inputs);
@@ -224,10 +255,16 @@ int main(void) {
     /* PB10/PB11 lack I2C2 AF on this G474. A failed GPIO/TIM5 setup leaves
      * temperature permanently invalid and all control outputs inhibited. */
     (void)sweac_soft_i2c_stm32g474_start(&board_i2c,HAL_GetTick());
+#ifdef SWEAC_AUX_POWER_CONTROL
+    aux_power_start();
+#endif
     /* ADC SPI1 configures and reads U40; its unprovisioned RTD is diagnostic, never an
      * actuator permission. Any ID/SPI/config/cal failure stays invalid. */
     (void)sweac_rtd_stm32g474_start(&water_rtd,HAL_GetTick());
     if (!start_rng()) for (;;) { }
+#ifdef SWEAC_AUX_POWER_CONTROL
+    aux_cm4_start();
+#endif
     /* Board source now supplies ADM2587EBRWZ VCC from V3V3 rather than V5
      * (ADI Rev H: VIH=0.7*VCC for DE/RE/TxD; 5V needed >=3.5V HIGH).
      * PCB synchronization alone is not interface qualification: verify
@@ -297,8 +334,16 @@ int main(void) {
         if (t-controller.last_tick_ms>=1u && !sweac_controller_tick(&controller))
             for (;;) { } /* Stop feeding watchdog and reset safely. */
         sweac_soft_i2c_stm32g474_poll(&board_i2c,(uint32_t)t);
+#ifdef SWEAC_AUX_POWER_CONTROL
+        aux_power_poll((uint32_t)t);
+#endif
         sweac_rtd_poll(&water_rtd,(uint32_t)t);
         if (cm4_rx_ready) sweac_cm4_link_poll(&cm4_link,cm4_rx,(uint32_t)t);
+#ifdef SWEAC_AUX_POWER_CONTROL
+        const bool cm4_power_good=cm4_rx_ready &&
+            HAL_GPIO_ReadPin(GPIOC,SWEAC_GPIO_BIT(SWEAC_CM4_PG_PC_PIN))==GPIO_PIN_SET;
+        sweac_aux_cm4_poll(&aux_cm4,&aux_power,&cm4_link,cm4_power_good,(uint32_t)t);
+#endif
 #ifdef SWEAC_CM4_BENCH_TX_NO_SERVICE
         if (cm4_rx_ready)
             sweac_cm4_stm32g474_bench_tx((uint32_t)t,t,&water_rtd);

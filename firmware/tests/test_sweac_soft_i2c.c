@@ -214,7 +214,22 @@ static void timer_rollover(void) {
     assert(b.last_error==SWEAC_I2C_OK && b.temperature_valid);
     assert(b.temperature_milli_c==25000 && f.starts==2u);
 }
+static void aux_expander_write(void) {
+    fake f; sweac_soft_i2c b; setup(&f,&b,0x19u,0x10u);
+    assert(sweac_soft_i2c_aux_write(&b,2u,0u,0u,0u));
+    uint32_t t=until_idle(&f,0u,8000u);
+    assert(b.aux_write_done && b.last_error==SWEAC_I2C_OK);
+    assert(f.starts==1u && f.stops==1u && f.tx_count==3u);
+    assert(f.transmitted[0]==0xe8u && f.transmitted[1]==2u && f.transmitted[2]==0u);
+    assert(!sweac_soft_i2c_aux_write(&b,6u,0xe0u,t,t/1000u));
+    b.aux_write_done=false;
+    f.nack=true;
+    assert(sweac_soft_i2c_aux_write(&b,6u,0xe0u,t,t/1000u));
+    (void)until_idle(&f,t,8000u);
+    assert(b.aux_write_done && b.last_error==SWEAC_I2C_NACK);
+}
 int main(void) {
+    aux_expander_write();
     valid_temperature();valid_eeprom();faults();invalid_or_negative();
     timer_rollover();
     puts("software I2C TMP102/AT24C256C bounded host tests passed");
