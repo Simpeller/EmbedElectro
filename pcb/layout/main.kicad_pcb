@@ -164027,7 +164027,7 @@
   (pad EP smd rect (at 0 0) (size 1.70 2.50) (layers F.Cu F.Paste F.Mask) (net "GND"))
 
 	)
-	(footprint "embedr_controller_vendor_AUX_Qualified:MAX17608ATC_TDFN12_TD1233-1C" (at 40.0 133.0) (uuid "a14509b8-9c0e-44b5-9fcb-84b62b8eb504") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/f416b1c3-5531-405e-a0de-5282b5e01520")
+	(footprint "embedr_controller_vendor_AUX_Qualified:MAX17608ATC_TDFN12_TD1233-1C" (at 47 143) (uuid "a14509b8-9c0e-44b5-9fcb-84b62b8eb504") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/f416b1c3-5531-405e-a0de-5282b5e01520")
   (layer "F.Cu")
   (descr "ADI/MAX17608ATC+T; TD1233+1C; land 90-0397 rev E and outline 21-0664 rev E; candidate not installed")
   (tags "MAX17608 12L TDFN-EP 3x3 0.5mm")
@@ -164058,7 +164058,7 @@
   (pad EP smd rect (at 0 0) (size 1.70 2.50) (layers F.Cu F.Paste F.Mask) (net "RS485_ISOGND"))
 
 	)
-	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_0603_1608Metric" (at 63.5 84.5) (uuid "b2e95d38-c462-45c5-8e61-388ebf44737a") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/3da38379-4a48-4995-9d2f-a51ee7dfa264")
+	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_0603_1608Metric" (at 63.5 85.5) (uuid "b2e95d38-c462-45c5-8e61-388ebf44737a") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/3da38379-4a48-4995-9d2f-a51ee7dfa264")
 
 
 	(layer "F.Cu")
@@ -164310,7 +164310,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_1206_3216Metric" (at 60.0 87.5) (uuid "ad430c7c-5446-40ba-97a6-03649d96c98a") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/66414823-88a6-4978-b915-9f6a1cf0d1ee")
+	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_1206_3216Metric" (at 63 90) (uuid "ad430c7c-5446-40ba-97a6-03649d96c98a") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/66414823-88a6-4978-b915-9f6a1cf0d1ee")
 
 
 	(layer "F.Cu")
@@ -164562,7 +164562,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_0603_1608Metric" (at 40.0 129.5) (uuid "85656ed7-3f02-4b6b-a0f3-980bdd957ed3") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/09d8d3aa-2d06-4d64-83d2-3e80fcbed55b")
+	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_0603_1608Metric" (at 45 147.5) (uuid "85656ed7-3f02-4b6b-a0f3-980bdd957ed3") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/09d8d3aa-2d06-4d64-83d2-3e80fcbed55b")
 
 
 	(layer "F.Cu")
@@ -164814,7 +164814,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_1206_3216Metric" (at 39.5 136.5) (uuid "9fb05fce-fb32-4abf-bf80-4ef103e01e00") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/5faa8ea2-bcf4-4eca-abc6-2b2177f414d4")
+	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_1206_3216Metric" (at 40.5 143) (uuid "9fb05fce-fb32-4abf-bf80-4ef103e01e00") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/5faa8ea2-bcf4-4eca-abc6-2b2177f414d4")
 
 
 	(layer "F.Cu")
@@ -165066,7 +165066,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_1210_3225Metric" (at 72.0 143.5) (uuid "9194ba51-1b19-46eb-bf86-c55851650546") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/923a69a8-8d7c-44f8-8868-6c7e8c17d8cd")
+	(footprint "stdlib_kicad-footprints_Capacitor_SMD:C_1210_3225Metric" (at 72 145) (uuid "9194ba51-1b19-46eb-bf86-c55851650546") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/923a69a8-8d7c-44f8-8868-6c7e8c17d8cd")
 
 
 	(layer "F.Cu")
@@ -165318,7 +165318,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 65.0 90.0) (uuid "40012c55-3c91-4116-a499-f4708bc8a2b1") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/859ad2df-4cac-43e2-87dc-2a08b4daf9e8")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 54 82) (uuid "40012c55-3c91-4116-a499-f4708bc8a2b1") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/859ad2df-4cac-43e2-87dc-2a08b4daf9e8")
 
 
 	(layer "F.Cu")
@@ -165562,7 +165562,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 54.0 82.0) (uuid "527b5418-6a01-4a62-ad00-70f33ae52fa3") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/4bb59cc8-2a1d-44b9-82b5-e52331f05c62")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 56.5 88) (uuid "527b5418-6a01-4a62-ad00-70f33ae52fa3") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/4bb59cc8-2a1d-44b9-82b5-e52331f05c62")
 
 
 	(layer "F.Cu")
@@ -165806,7 +165806,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 61.0 90.5) (uuid "9f21e685-01ea-40ae-b387-436cd81fea88") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/b83e26f8-1176-4548-8ea7-77ff308af34b")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 53.5 78.5) (uuid "9f21e685-01ea-40ae-b387-436cd81fea88") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/b83e26f8-1176-4548-8ea7-77ff308af34b")
 
 
 	(layer "F.Cu")
@@ -166050,7 +166050,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 53.5 79.5) (uuid "cc95793d-720c-4467-870a-f3e6b5a58531") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/addb9132-288d-4a85-8b6c-d34961b8bd7d")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 69.5 90) (uuid "cc95793d-720c-4467-870a-f3e6b5a58531") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/addb9132-288d-4a85-8b6c-d34961b8bd7d")
 
 
 	(layer "F.Cu")
@@ -166294,7 +166294,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 54.0 84.5) (uuid "18b47f99-a9fc-41c8-a8cc-5aff3fb48306") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/f1904a8c-4ee5-46c9-ad56-529e51186e66")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 53.5 75) (uuid "18b47f99-a9fc-41c8-a8cc-5aff3fb48306") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/f1904a8c-4ee5-46c9-ad56-529e51186e66")
 
 
 	(layer "F.Cu")
@@ -166538,7 +166538,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 69.0 90.0) (uuid "f20a5e36-f8ec-41ea-877f-5a6a0053cbab") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/92dbbe03-b170-4e63-baed-3460508a2794")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 56.5 91.5) (uuid "f20a5e36-f8ec-41ea-877f-5a6a0053cbab") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/92dbbe03-b170-4e63-baed-3460508a2794")
 
 
 	(layer "F.Cu")
@@ -166782,7 +166782,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 55.0 87.5) (uuid "7028281b-a038-4863-8c39-a582d3fb3eb0") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/be51d960-0e3f-4dc9-baff-fe815e3d49df")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 63.5 94) (uuid "7028281b-a038-4863-8c39-a582d3fb3eb0") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/be51d960-0e3f-4dc9-baff-fe815e3d49df")
 
 
 	(layer "F.Cu")
@@ -167026,7 +167026,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 53.5 77.0) (uuid "c07a33bc-c6c2-4318-a1f8-5e309a16aacb") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/53442c79-0cae-412e-9ba5-dd5054c5659a")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 53.5 71.5) (uuid "c07a33bc-c6c2-4318-a1f8-5e309a16aacb") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/53442c79-0cae-412e-9ba5-dd5054c5659a")
 
 
 	(layer "F.Cu")
@@ -167270,7 +167270,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 57.0 90.5) (uuid "b559ac8a-58e2-4518-8a2a-b50cfb96e7bf") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/a4704f46-d284-4be3-bf29-6b2ea3781aa2")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 69.5 93.5) (uuid "b559ac8a-58e2-4518-8a2a-b50cfb96e7bf") (path "/bd410429-3af5-4ab5-8f58-6bf4cf2b3e98/a4704f46-d284-4be3-bf29-6b2ea3781aa2")
 
 
 	(layer "F.Cu")
@@ -167514,7 +167514,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 40.0 127.0) (uuid "05bec35d-4496-4cf5-a649-8128e1d8098d") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/60c8960a-4d79-4063-97f3-8d33b7e9cf27")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 52.5 144.5) (uuid "05bec35d-4496-4cf5-a649-8128e1d8098d") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/60c8960a-4d79-4063-97f3-8d33b7e9cf27")
 
 
 	(layer "F.Cu")
@@ -167758,7 +167758,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 40.0 139.5) (uuid "9c59f23e-e40a-4641-a7de-291676654d5c") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/d4a42f0b-4ff1-4e6e-a08d-9e5d5d5ccddc")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 40 139) (uuid "9c59f23e-e40a-4641-a7de-291676654d5c") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/d4a42f0b-4ff1-4e6e-a08d-9e5d5d5ccddc")
 
 
 	(layer "F.Cu")
@@ -168002,7 +168002,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 44.0 126.5) (uuid "e82be305-d888-4c0c-929f-b980b7f0969e") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/32b259ba-e230-4104-8ab4-82c696e65c2b")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 40 147) (uuid "e82be305-d888-4c0c-929f-b980b7f0969e") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/32b259ba-e230-4104-8ab4-82c696e65c2b")
 
 
 	(layer "F.Cu")
@@ -168246,7 +168246,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 40.0 124.5) (uuid "b4cc8722-3d9c-4924-b4f5-09221d39691e") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/b68f3721-bf90-40ee-8712-312b57c600a9")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 45 151) (uuid "b4cc8722-3d9c-4924-b4f5-09221d39691e") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/b68f3721-bf90-40ee-8712-312b57c600a9")
 
 
 	(layer "F.Cu")
@@ -168490,7 +168490,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 40.0 142.0) (uuid "b23cf629-faf6-4a95-8355-e6732c23ab0a") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/57405563-5c64-4951-8dc0-1f04323cf5eb")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 40 135.5) (uuid "b23cf629-faf6-4a95-8355-e6732c23ab0a") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/57405563-5c64-4951-8dc0-1f04323cf5eb")
 
 
 	(layer "F.Cu")
@@ -168734,7 +168734,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 44.0 141.5) (uuid "328c4ce8-b064-4f36-b7fa-18f9971035e7") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/46362c0b-dd65-4553-a794-cdeeee3e8861")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 40 150.5) (uuid "328c4ce8-b064-4f36-b7fa-18f9971035e7") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/46362c0b-dd65-4553-a794-cdeeee3e8861")
 
 
 	(layer "F.Cu")
@@ -168978,7 +168978,7 @@
 	)
 
 	)
-	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 44.0 124.0) (uuid "0433be74-c00f-4eaa-bf31-19f3de1f5b2a") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/469698a4-e308-42e5-9f3d-e4b9657951af")
+	(footprint "stdlib_kicad-footprints_Resistor_SMD:R_0603_1608Metric" (at 44 154.5) (uuid "0433be74-c00f-4eaa-bf31-19f3de1f5b2a") (path "/b460fdd2-421b-4da7-a31b-c583fa48441b/469698a4-e308-42e5-9f3d-e4b9657951af")
 
 
 	(layer "F.Cu")
