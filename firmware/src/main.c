@@ -12,6 +12,9 @@
 #include "sweac_turbidity_stm32g474_hal.h"
 #include "sweac_cm4_stm32g474_hal.h"
 #include "sweac_rtd_stm32g474_hal.h"
+#ifdef SWEAC_AUX_POWER_CONTROL
+#include "sweac_aux_power.h"
+#endif
 
 static IWDG_HandleTypeDef watchdog;
 static RNG_HandleTypeDef rng;
@@ -204,6 +207,23 @@ static void configure_actuators_off(void) {
     io.Pin=SWEAC_NC_PF_BITS;
     HAL_GPIO_Init(GPIOF,&io);
 }
+#ifdef SWEAC_AUX_POWER_CONTROL
+static sweac_aux_power aux_power;
+static void aux_reset_asserted(void *ctx,bool asserted) {
+    (void)ctx;
+    HAL_GPIO_WritePin(GPIOF,GPIO_PIN_1,asserted ? GPIO_PIN_RESET : GPIO_PIN_SET);
+}
+static void aux_power_start(void) {
+    aux_reset_asserted(0,true);
+    GPIO_InitTypeDef reset={.Pin=GPIO_PIN_1,.Mode=GPIO_MODE_OUTPUT_PP,
+                           .Pull=GPIO_PULLDOWN,.Speed=GPIO_SPEED_FREQ_LOW};
+    HAL_GPIO_Init(GPIOF,&reset);
+    sweac_aux_power_start(&aux_power,&board_i2c,aux_reset_asserted,0,HAL_GetTick());
+}
+static void aux_power_poll(uint32_t ms) {
+    if (board_i2c.initialized) sweac_aux_power_poll(&aux_power,TIM5->CNT,ms);
+}
+#endif
 int main(void) {
     HAL_Init();
     sweac_inputs_init(&inputs);
@@ -224,6 +244,9 @@ int main(void) {
     /* PB10/PB11 lack I2C2 AF on this G474. A failed GPIO/TIM5 setup leaves
      * temperature permanently invalid and all control outputs inhibited. */
     (void)sweac_soft_i2c_stm32g474_start(&board_i2c,HAL_GetTick());
+#ifdef SWEAC_AUX_POWER_CONTROL
+    aux_power_start();
+#endif
     /* ADC SPI1 configures and reads U40; its unprovisioned RTD is diagnostic, never an
      * actuator permission. Any ID/SPI/config/cal failure stays invalid. */
     (void)sweac_rtd_stm32g474_start(&water_rtd,HAL_GetTick());
@@ -297,6 +320,9 @@ int main(void) {
         if (t-controller.last_tick_ms>=1u && !sweac_controller_tick(&controller))
             for (;;) { } /* Stop feeding watchdog and reset safely. */
         sweac_soft_i2c_stm32g474_poll(&board_i2c,(uint32_t)t);
+#ifdef SWEAC_AUX_POWER_CONTROL
+        aux_power_poll((uint32_t)t);
+#endif
         sweac_rtd_poll(&water_rtd,(uint32_t)t);
         if (cm4_rx_ready) sweac_cm4_link_poll(&cm4_link,cm4_rx,(uint32_t)t);
 #ifdef SWEAC_CM4_BENCH_TX_NO_SERVICE

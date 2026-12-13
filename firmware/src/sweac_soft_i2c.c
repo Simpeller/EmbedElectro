@@ -33,7 +33,8 @@ static void abort_bus(sweac_soft_i2c *b, sweac_i2c_error why,
     if (b->operation==SWEAC_I2C_TEMP) {
         b->temperature_valid=false;
         b->next_temp_ms=now_ms+TEMP_PERIOD_MS;
-    } else b->eeprom_valid=false;
+    } else if (b->operation==SWEAC_I2C_EEPROM) b->eeprom_valid=false;
+    else b->aux_write_done=true;
 }
 static void stop_begin(sweac_soft_i2c *b) {
     b->phase=SWEAC_BUS_STOP_PREP;
@@ -54,7 +55,7 @@ static void start_operation(sweac_soft_i2c *b,sweac_i2c_operation op,
         b->tx[1]=0u; /* TMP102 temperature pointer, not a config write */
         b->tx[2]=(uint8_t)((SWEAC_TMP102_ADDR_7BIT<<1)|1u);
         b->pre_read_count=2u;b->tx_count=3u;
-    } else {
+    } else if (op==SWEAC_I2C_EEPROM) {
         b->eeprom_valid=false;
         b->eeprom_address=address;
         b->tx[0]=(uint8_t)(SWEAC_AT24C256_ADDR_7BIT<<1);
@@ -86,8 +87,21 @@ bool sweac_soft_i2c_temperature_fresh(const sweac_soft_i2c *b,
 bool sweac_soft_i2c_eeprom_read(sweac_soft_i2c *b,uint16_t address,
                                 uint32_t now_us,uint32_t now_ms) {
     if (!b || !b->initialized || b->phase!=SWEAC_BUS_IDLE ||
-        address>0x7fffu || due(now_ms,b->next_temp_ms)) return false;
+        b->aux_write_done || address>0x7fffu || due(now_ms,b->next_temp_ms)) return false;
     start_operation(b,SWEAC_I2C_EEPROM,address,now_us);
+    return true;
+}
+bool sweac_soft_i2c_aux_write(sweac_soft_i2c *b,uint8_t reg,uint8_t value,
+                              uint32_t now_us,uint32_t now_ms) {
+    if (!b || !b->initialized || b->phase!=SWEAC_BUS_IDLE ||
+        b->aux_write_done || due(now_ms,b->next_temp_ms) || (reg!=2u && reg!=6u)) return false;
+    b->aux_write_done=false;
+    b->tx[0]=0x74u<<1;
+    b->tx[1]=reg;
+    b->tx[2]=value;
+    b->tx_count=3u;
+    b->pre_read_count=0u;
+    start_operation(b,SWEAC_I2C_AUX_WRITE,0u,now_us);
     return true;
 }
 static void finish(sweac_soft_i2c *b,uint32_t now_ms) {
@@ -109,16 +123,16 @@ static void finish(sweac_soft_i2c *b,uint32_t now_ms) {
                 b->last_error=SWEAC_I2C_BAD_SAMPLE;
         }
         b->next_temp_ms=now_ms+TEMP_PERIOD_MS;
-    } else {
+    } else if (b->operation==SWEAC_I2C_EEPROM) {
         b->eeprom_valid=b->last_error==SWEAC_I2C_OK;
         if (b->eeprom_valid) b->eeprom_byte=b->rx[0];
-    }
+    } else b->aux_write_done=true;
     b->phase=SWEAC_BUS_IDLE;
 }
 void sweac_soft_i2c_poll(sweac_soft_i2c *b,uint32_t t,uint32_t ms) {
     if (!b || !b->initialized) return;
     if (b->phase==SWEAC_BUS_IDLE) {
-        if (due(ms,b->next_temp_ms))
+        if (!b->aux_write_done && due(ms,b->next_temp_ms))
             start_operation(b,SWEAC_I2C_TEMP,0u,t);
         return;
     }
@@ -202,6 +216,7 @@ void sweac_soft_i2c_poll(sweac_soft_i2c *b,uint32_t t,uint32_t ms) {
                 b->phase=SWEAC_BUS_RESTART_RELEASE;return;
             }
             if (b->tx_index==b->tx_count) {
+                if (b->operation==SWEAC_I2C_AUX_WRITE) {stop_begin(b);return;}
                 b->reading=true;b->rx_index=0u;b->byte=0u;
             } else b->byte=b->tx[b->tx_index];
         } else {

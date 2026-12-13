@@ -28,7 +28,7 @@ typedef enum {
     SWEAC_I2C_STUCK_SCL, SWEAC_I2C_STUCK_SDA,
     SWEAC_I2C_COLLISION, SWEAC_I2C_DEADLINE, SWEAC_I2C_BAD_SAMPLE
 } sweac_i2c_error;
-typedef enum { SWEAC_I2C_TEMP, SWEAC_I2C_EEPROM } sweac_i2c_operation;
+typedef enum { SWEAC_I2C_TEMP, SWEAC_I2C_EEPROM, SWEAC_I2C_AUX_WRITE } sweac_i2c_operation;
 typedef enum {
     SWEAC_BUS_IDLE, SWEAC_BUS_START_RELEASE, SWEAC_BUS_START_EDGE,
     SWEAC_BUS_START_LOW, SWEAC_BUS_BIT_SETUP, SWEAC_BUS_BIT_RAISE,
@@ -50,7 +50,7 @@ typedef struct {
     uint16_t eeprom_address;
     int32_t temperature_milli_c; /* electronics PCB temperature, NOT water */
     uint8_t eeprom_byte;
-    bool initialized, reading, ack, temperature_valid, eeprom_valid;
+    bool initialized, reading, ack, temperature_valid, eeprom_valid, aux_write_done;
 } sweac_soft_i2c;
 
 /* No measurement at startup. Begin TMP102 read after a 20ms power-on guard
@@ -64,6 +64,10 @@ void sweac_soft_i2c_poll(sweac_soft_i2c *bus, uint32_t now_us,
                          uint32_t now_ms);
 bool sweac_soft_i2c_eeprom_read(sweac_soft_i2c *bus, uint16_t address,
                                 uint32_t now_us, uint32_t now_ms);
+/* TCA9539 port-0 writes share the same nonblocking bus. Completion is
+ * signaled even on failure; last_error is valid when aux_write_done is true. */
+bool sweac_soft_i2c_aux_write(sweac_soft_i2c *bus, uint8_t reg, uint8_t value,
+                              uint32_t now_us, uint32_t now_ms);
 /* Both loss of recent communication and any failed sample fail closed. */
 bool sweac_soft_i2c_temperature_fresh(const sweac_soft_i2c *bus,
                                      uint32_t now_ms);
