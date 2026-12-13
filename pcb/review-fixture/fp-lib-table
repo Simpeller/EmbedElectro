@@ -1,4 +1,8 @@
 (fp_lib_table
   (version 7)
   (lib (name "embedr_controller_vendor_AUX_Qualified") (type "KiCad") (uri "${KIPRJMOD}/../vendor/AUX_Qualified.pretty") (options "") (descr ""))
+  (lib (name "embedr_controller_vendor_Murata_NCM3") (type "KiCad") (uri "${KIPRJMOD}/../vendor/Murata_NCM3.pretty") (options "") (descr ""))
+  (lib (name "embedr_controller_vendor_TerminalBlock_Phoenix") (type "KiCad") (uri "${KIPRJMOD}/../vendor/TerminalBlock_Phoenix.pretty") (options "") (descr ""))
+  (lib (name "stdlib_kicad-footprints_Capacitor_SMD") (type "KiCad") (uri "${KIPRJMOD}/../vendor/PinnedStdlib/Capacitor_SMD.pretty") (options "") (descr ""))
+  (lib (name "stdlib_kicad-footprints_Resistor_SMD") (type "KiCad") (uri "${KIPRJMOD}/../vendor/PinnedStdlib/Resistor_SMD.pretty") (options "") (descr ""))
 )
