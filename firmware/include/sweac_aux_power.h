@@ -24,6 +24,8 @@ void sweac_aux_power_start(sweac_aux_power *power, sweac_soft_i2c *bus,
                            void (*reset_asserted)(void *, bool), void *ctx,
                            uint32_t now_ms);
 void sweac_aux_power_poll(sweac_aux_power *power, uint32_t now_us, uint32_t now_ms);
+/* Assert expander reset and latch off until the next controller restart. */
+void sweac_aux_power_inhibit(sweac_aux_power *power);
 /* Explicit request only. Port 0 is all off; ports 2..6 are independent.
  * One port at a time until the aggregate carrier power budget is qualified. */
 bool sweac_aux_power_request(sweac_aux_power *power, uint8_t port,

@@ -4,6 +4,7 @@
  * Never replace these missing measurements with true in the field.
  */
 #include "stm32g4xx_hal.h"
+#include <string.h>
 #include "sweac_board_pins.h"
 #include "sweac_controller.h"
 #include "sweac_ssr_stm32g474_hal.h"
@@ -14,6 +15,7 @@
 #include "sweac_rtd_stm32g474_hal.h"
 #ifdef SWEAC_AUX_POWER_CONTROL
 #include "sweac_aux_power.h"
+#include "sweac_aux_cm4.h"
 #endif
 
 static IWDG_HandleTypeDef watchdog;
@@ -209,6 +211,15 @@ static void configure_actuators_off(void) {
 }
 #ifdef SWEAC_AUX_POWER_CONTROL
 static sweac_aux_power aux_power;
+static sweac_aux_cm4 aux_cm4;
+static void aux_cm4_start(void) {
+    uint8_t key[32], nonce[16];
+    /* AUX needs its own provisioned key and a way to export the boot nonce.
+     * This carrier has neither. Keep CM4 power requests disabled. */
+    if (unavailable_key(0,key) && hardware_nonce(0,nonce))
+        (void)sweac_aux_cm4_init(&aux_cm4,key,nonce);
+    memset(key,0,sizeof(key));
+}
 static void aux_reset_asserted(void *ctx,bool asserted) {
     (void)ctx;
     HAL_GPIO_WritePin(GPIOF,GPIO_PIN_1,asserted ? GPIO_PIN_RESET : GPIO_PIN_SET);
@@ -251,6 +262,9 @@ int main(void) {
      * actuator permission. Any ID/SPI/config/cal failure stays invalid. */
     (void)sweac_rtd_stm32g474_start(&water_rtd,HAL_GetTick());
     if (!start_rng()) for (;;) { }
+#ifdef SWEAC_AUX_POWER_CONTROL
+    aux_cm4_start();
+#endif
     /* Board source now supplies ADM2587EBRWZ VCC from V3V3 rather than V5
      * (ADI Rev H: VIH=0.7*VCC for DE/RE/TxD; 5V needed >=3.5V HIGH).
      * PCB synchronization alone is not interface qualification: verify
@@ -325,6 +339,11 @@ int main(void) {
 #endif
         sweac_rtd_poll(&water_rtd,(uint32_t)t);
         if (cm4_rx_ready) sweac_cm4_link_poll(&cm4_link,cm4_rx,(uint32_t)t);
+#ifdef SWEAC_AUX_POWER_CONTROL
+        const bool cm4_power_good=cm4_rx_ready &&
+            HAL_GPIO_ReadPin(GPIOC,SWEAC_GPIO_BIT(SWEAC_CM4_PG_PC_PIN))==GPIO_PIN_SET;
+        sweac_aux_cm4_poll(&aux_cm4,&aux_power,&cm4_link,cm4_power_good,(uint32_t)t);
+#endif
 #ifdef SWEAC_CM4_BENCH_TX_NO_SERVICE
         if (cm4_rx_ready)
             sweac_cm4_stm32g474_bench_tx((uint32_t)t,t,&water_rtd);

@@ -5,7 +5,8 @@
 #define CONFIG_ENABLES_OUTPUT 0xe0u
 #define WRITE_DEADLINE_MS 25u
 
-static void fault(sweac_aux_power *p) {
+void sweac_aux_power_inhibit(sweac_aux_power *p) {
+    if (!p || !p->reset_asserted) return;
     p->reset_asserted(p->reset_ctx,true);
     p->enabled_port=0u;
     p->phase=SWEAC_AUX_FAULT;
@@ -45,11 +46,11 @@ void sweac_aux_power_poll(sweac_aux_power *p,uint32_t us,uint32_t ms) {
     }
     if (p->phase==SWEAC_AUX_READY) {
         if (p->enabled_port && !sweac_soft_i2c_temperature_fresh(p->bus,ms))
-            fault(p);
+            sweac_aux_power_inhibit(p);
         return;
     }
     if ((uint32_t)(ms-p->started_ms)>WRITE_DEADLINE_MS) {
-        fault(p);
+        sweac_aux_power_inhibit(p);
         return;
     }
     if (p->phase==SWEAC_AUX_STARTUP) {
@@ -68,7 +69,7 @@ void sweac_aux_power_poll(sweac_aux_power *p,uint32_t us,uint32_t ms) {
     if (!p->bus->aux_write_done) return;
     p->bus->aux_write_done=false;
     p->write_pending=false;
-    if (p->bus->last_error!=SWEAC_I2C_OK) {fault(p); return;}
+    if (p->bus->last_error!=SWEAC_I2C_OK) {sweac_aux_power_inhibit(p); return;}
     if (p->phase==SWEAC_AUX_CLEAR_LATCH) {
         p->phase=SWEAC_AUX_CONFIGURE;
     } else if (p->phase==SWEAC_AUX_UPDATE) {
