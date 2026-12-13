@@ -2,6 +2,15 @@
 
 **Revision status:** engineering-incomplete; `pcb/main.zen` and `pcb/layout/main.kicad_pcb` retain J1–J6 INACTIVE. Do not fit sensor harnesses, energize AUX or use these calculations as commissioned ratings. The buildable firmware deliberately fails closed. This document distinguishes a *required* circuit from an installed circuit.
 
+## AUX data path to the STM32 and CM4
+
+All six AUX ports are intended to deliver sensor data to both the STM32 and the CM4. The STM32 owns the protected field interfaces, power selection, sampling, and fault handling. It forwards port-tagged readings and status to the CM4 over the motherboard transport. The CM4 application consumes these records for storage and analysis. AUX connector signals terminate at the field receivers on the motherboard.
+
+- **J1 pilot.** The current KiCad schematic uses PA2/PA3 for the UART pilot and PA0/PA1 for power and buffer enable. The pilot has open PCB connections and remains uncommissioned.
+- **Six-port expansion.** Account for the four pilot pin assignments before allocating expansion resources. The earlier SPI chip-select proposal below overlaps PA0–PA3. It requires a revised pin and bus allocation, including the mode controls, analog acquisition, and independent UART channels.
+- **CM4 link.** The existing USART1 bench TX path carries explicitly invalid diagnostic records. Production firmware currently operates RX-only on that interface. Production AUX telemetry needs qualified MCU-to-CM4 transmission, verified CM4/service mux ownership, and an SBC receiver. Include port, mode, sequence, acquisition timestamp, validity and faults in each record. Size the transport for simultaneous sensor traffic with framing overhead, or forward bounded measurement records rather than promising transparent forwarding of six full-rate UART streams.
+- **Acceptance.** Exercise each physical port from sensor or fixture through MCU capture and into the CM4 application. Verify mixed-mode concurrency, port attribution, stale or disconnected sensors, overrun reporting, and CM4 restart while the MCU retains control of AUX power.
+
 ## Inspected artifacts and non-negotiable interface
 
 Reviewed current Zener source/netlist (365 components, 427 named nets), `pcb/bom.json` (89 electrical lines / 365 parts), `firmware/src/main.c`, `firmware/include/sweac_board_pins.h`, `platformio.ini`, and the AUX specification. See the dated J34/part addendum below for the superseding physical-board findings. Source connector map is identical on all ports: J1=AUX1 through J6=AUX6, pin 1 GND; 2 VSEL (currently unpowered); 3 GND; 4 SIG (currently isolated); 5 DATA_A (isolated); 6 DATA_B (isolated). Mount pads are GND. Physically: JST BM06B-GHS-TBT(LF)(SN), mating GHR-06V-S, SSHL-002T-P0.2 contacts. JST [GH catalogue](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf) gives 1.25 mm pitch, 1 A with AWG26, 50 V, and nominal top-entry mated height 7.3 mm. Footprint pad-1 drawing, full mating face and 1 m harness strain relief still need comparison/3D proof.
