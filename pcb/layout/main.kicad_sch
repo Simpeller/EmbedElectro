@@ -76470,7 +76470,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid "a69566e6-b4e0-5b62-a225-4a8ed364f76e"))
   (global_label
-    "NC_SWC_MCU_PF1"
+    "AUX_EXP_RESET_N"
     (shape input)
     (at 828.5105 398.71 0)
     (effects
@@ -76776,4 +76776,10 @@
     (property "Sheetname" "AUX6 protected tracking supply - DNP" (at 1310 459 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
     (property "Sheetfile" "../review-fixture/aux6-protected-tracking-supply.kicad_sch" (at 1310 478 0) (effects (font (size 1.27 1.27)) (justify left top)))
     (instances (project "main" (path "/00500818-4080-5ca0-998d-ced006a2f5e7" (page "9")))))
+  (sheet (at 1310 493) (size 100 15)
+    (stroke (width 0.254) (type default)) (fill (color 0 0 0 0))
+    (uuid "d93bacbd-5a76-4571-9356-cc17bd82942a")
+    (property "Sheetname" "AUX expansion power control - DNP" (at 1310 491 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "../review-fixture/aux-expansion-power-control.kicad_sch" (at 1310 510 0) (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "main" (path "/00500818-4080-5ca0-998d-ced006a2f5e7" (page "10")))))
 )
