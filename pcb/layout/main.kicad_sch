@@ -32337,7 +32337,7 @@
   )
   (symbol
     (lib_id "D_Zener_Small")
-    (at 200.4845 532.06  90)
+    (at 200.4845 532.06 270)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -32469,7 +32469,7 @@
   )
   (symbol
     (lib_id "D_Zener_Small")
-    (at 180.9045 539.68  90)
+    (at 180.9045 539.68 270)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
