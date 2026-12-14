@@ -81,7 +81,7 @@
 
 ### Six programmable digital inputs, first implementation stage
 
-For the digital bring-up, J1–J6 pin 4 is one field input per port. Pins 1 and 3 are returns and pin 2 is the protected nominal-12 V tracking output. Pins 5 and 6 are reserved for the existing optional serial design. Qualify dry contacts and open-drain sensors with a suitable bias and qualify driven 12 V signals with a protected Schmitt receiver. The connector assignment does not qualify 3.3/5 V supply selection or a field input voltage, current, or transient rating.
+For the digital bring-up, J1–J6 pin 4 is one field input per port. Pins 1 and 3 are returns and pin 2 is the protected nominal-12 V tracking output. Pins 5 and 6 are reserved for future serial expansion. Qualify dry contacts and open-drain sensors with a suitable bias and qualify driven 12 V signals with a protected Schmitt receiver. The connector assignment does not qualify 3.3/5 V supply selection or a field input voltage, current, or transient rating.
 
 The existing STM32 receiver reservations are J1/PA4, J2/PA5, J3/PA6, J4/PC2, J5/PC3 and J6/PC4. PA4 and PC4 share an EXTI line number. Do not assign both as independent EXTI4 sources. Periodic sampling can support slow switches once receivers are installed. Audit the selected timer input and pulse width before advertising capture on any port. Keep the receiver GPIOs high impedance until the physical channels are qualified. The existing camera trigger net runs from CM4 GPIO4 to camera FPC IO1. A direct STM32 timer trigger needs a separately allocated and electrically matched output. Do not drive the existing net from both processors.
 
@@ -93,6 +93,8 @@ PCB release still requires receiver placement and routing, the remaining protect
 
 AUX-01 and AUX-08 retain the six identical connector positions J1–J6 as an expansion objective. The carrier does not release any AUX operating profile before the pin/peripheral, sensor, and power audit. The mode matrix above records design objectives. AUX-06 makes I²C and UART conditional, including simultaneous link counts.
 
-The six field-powered ISO1211 draft receiver chains were removed from the carrier schematic and PCB. Their standalone fixture remains available for evaluation. This defers the 12 V-only receiver design while the audit prioritizes contact, open-collector and pulse sensing for the required flow, level and leak channels under AUX-03 and SNS-06. Keep field enable and trigger dispatch inhibited until there is a qualified electrical path.
+The carrier uses three DNP ISO1212DBQR receiver blocks for J1/J2, J3/J4 and J5/J6 pin 4. Each channel has its own TVS, 330 Ω threshold resistor, 562 Ω current-setting resistor and 1 nF filter. Both field returns are tied to the AUX return, and the logic side runs from V3V3. SUB1 and SUB2 remain separate and floating. See TI SLLSEY7G §§4, 8.2 and 8.4. Verify the input threshold and protection under sensor voltage tolerance and miswire before releasing assembly. The candidate circuit targets driven nominal-12 V signals and suitable contacts wired to protected VSEL. Open-drain sensors require qualified wetting or bias. Keep firmware field enable and trigger dispatch inhibited until there is a qualified electrical path.
+
+The AUX1 photonic UART pilot is retired from the carrier. Pins 5 and 6 remain reserved. Keep analogue acquisition on the designated protected ADC front ends until a shared-pin selector with suitable powered-off isolation is qualified.
 
 Existing protected power and service circuitry remain in the CAD. Keep the candidate powered turbidity harness until the isolated RS-485 topology and protected probe supply under SNS-04 are reconciled. Preserve two valve commands and three isolated pump commands per the current board scope.
