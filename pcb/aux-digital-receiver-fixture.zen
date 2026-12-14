@@ -1,58 +1,39 @@
-# Six receiver review circuits. No carrier links or manufacturing outputs.
-# Pin 4 signal and pin 2 bias references are per-channel fixture nets.
+# Review fixture for J1–J6 pin 4. The carrier remains uncommissioned.
+# TI SLLSEY7G §4 and §8.2.1, with VIN referenced to the field return.
 Resistor = Module("@stdlib/generics/Resistor.zen")
 Capacitor = Module("@stdlib/generics/Capacitor.zen")
 Tvs = Module("@stdlib/generics/Tvs.zen")
 
 GND = Ground()
-V5 = Power(voltage="5V")
 V3V3 = Power(voltage="3.3V")
 FIELD = [Net("J%d_PIN4_TEST" % i) for i in range(1, 7)]
-CONTACT_BIAS = [Net("J%d_OPTIONAL_12V_BIAS_TEST" % i) for i in range(1, 7)]
-BIAS_DIODE = [Net("AUX%d_BIAS_DIODE" % i) for i in range(1, 7)]
+RETURN = [Net("J%d_RETURN_TEST" % i) for i in range(1, 7)]
 MCU = [Net("AUX_D%d_MCU_TEST" % i) for i in range(2, 8)]
-MID = [Net("AUX%d_DIV_MID" % i) for i in range(1, 7)]
-SENSE = [Net("AUX%d_DIGITAL_SENSE" % i) for i in range(1, 7)]
-THRESH = [Net("AUX%d_DIGITAL_THRESHOLD" % i) for i in range(1, 7)]
+SENSE = [Net("AUX%d_SENSE" % i) for i in range(1, 7)]
+CURRENT = [Net("AUX%d_INPUT_CURRENT" % i) for i in range(1, 7)]
+SUB = [Net("AUX%d_FLOATING_SUB" % i) for i in range(1, 7)]
 
 for i in range(6):
     label = "AUX%d" % (i + 1)
     Tvs(name=label+"_FIELD_TRANSIENT", package="DO-214AA",
         direction="Bidirectional", reverse_standoff_voltage="33V",
-        mpn="SMBJ33CA", manufacturer="Littelfuse", K=FIELD[i], A=GND)
-    Component(name=label+"_NEGATIVE_CLAMP",
-              part=Part(mpn="B160-13-F", manufacturer="Diodes Incorporated"),
-              symbol=Symbol(library="vendor/B160-13-F.kicad_sym", name="B160-13-F"),
-              footprint=File("vendor/Diode_SMD.pretty/D_SMA.kicad_mod"),
-              prefix="D", pins={"A": GND, "K": SENSE[i]})
-    Component(name=label+"_CONTACT_BIAS_BLOCK",
-              part=Part(mpn="B160-13-F", manufacturer="Diodes Incorporated"),
-              symbol=Symbol(library="vendor/B160-13-F.kicad_sym", name="B160-13-F"),
-              footprint=File("vendor/Diode_SMD.pretty/D_SMA.kicad_mod"),
-              prefix="D", pins={"A": CONTACT_BIAS[i], "K": BIAS_DIODE[i]})
-    Resistor(name=label+"_CONTACT_BIAS_LIMIT", value="10kohm", package="0603",
-             P1=BIAS_DIODE[i], P2=FIELD[i])
-    Resistor(name=label+"_SERIES_HIGH", value="41.2kohm", package="0603",
-             P1=FIELD[i], P2=MID[i])
-    Resistor(name=label+"_SERIES_LOW", value="41.2kohm", package="0603",
-             P1=MID[i], P2=SENSE[i])
-    Resistor(name=label+"_INPUT_BIAS_LOW", value="15kohm", package="0603",
-             P1=SENSE[i], P2=GND)
-    Resistor(name=label+"_THRESHOLD_HIGH", value="40.2kohm", package="0603",
-             P1=V5, P2=THRESH[i])
-    Resistor(name=label+"_THRESHOLD_LOW", value="10kohm", package="0603",
-             P1=THRESH[i], P2=GND)
-    Resistor(name=label+"_HYSTERESIS", value="1Mohm", package="0603",
-             P1=MCU[i], P2=SENSE[i])
-    Resistor(name=label+"_LOGIC_PULLUP", value="10kohm", package="0603",
-             P1=V3V3, P2=MCU[i])
-    Capacitor(name=label+"_SUPPLY_BYPASS", value="100nF", voltage="16V",
-              dielectric="X7R", package="0603", P1=V5, P2=GND)
-    Component(name=label+"_DIGITAL_COMPARATOR",
-              part=Part(mpn="TLV1701DBVR", manufacturer="Texas Instruments"),
-              symbol=Symbol(library="vendor/TLV1701DBVR.kicad_sym", name="TLV1701DBVR"),
-              footprint=File("vendor/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod"),
-              prefix="U", pins={"IN+": SENSE[i], "V-": GND, "IN-": THRESH[i],
-                                "OUT": MCU[i], "V+": V5})
+        mpn="SMBJ33CA", manufacturer="Littelfuse", K=FIELD[i], A=RETURN[i])
+    Resistor(name=label+"_THRESHOLD", value="330ohm", package="1206",
+             P1=FIELD[i], P2=SENSE[i])
+    Resistor(name=label+"_CURRENT_LIMIT", value="562ohm", package="0603",
+             P1=SENSE[i], P2=CURRENT[i])
+    Capacitor(name=label+"_FIELD_FILTER", value="1nF", voltage="100V",
+              dielectric="C0G", package="0603", P1=SENSE[i], P2=RETURN[i])
+    Capacitor(name=label+"_LOGIC_BYPASS", value="100nF", voltage="16V",
+              dielectric="X7R", package="0603", P1=V3V3, P2=GND)
+    Resistor(name=label+"_OUTPUT_IDLE_LOW", value="100kohm", package="0603",
+             P1=MCU[i], P2=GND)
+    Component(name=label+"_DIGITAL_RECEIVER",
+              part=Part(mpn="ISO1211DR", manufacturer="Texas Instruments"),
+              symbol=Symbol(library="vendor/ISO1211DR.kicad_sym", name="ISO1211DR"),
+              footprint=File("vendor/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod"),
+              prefix="U", pins={"VCC1": V3V3, "EN": V3V3, "OUT": MCU[i],
+                                "GND1": GND, "SUB": SUB[i], "FGND": RETURN[i],
+                                "IN": CURRENT[i], "SENSE": SENSE[i]})
 
 Board(name="aux-digital-receiver-review", layout_path="review-fixture", layers=6)
