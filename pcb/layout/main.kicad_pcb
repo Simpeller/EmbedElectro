@@ -1506,7 +1506,7 @@
 			(uuid "fb6f9eea-2540-4b75-8857-eaae27ee47d9")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -45633,7 +45633,7 @@
 			(uuid "0ae19753-4c13-4094-bc74-3fadafb90e37")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -59658,7 +59658,7 @@
 			(uuid "e8d47ded-f64c-4e1f-b57a-ca5480785d16")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -68950,7 +68950,7 @@
 			(uuid "ff128410-e9b9-4909-b6be-0f1d8771313b")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -89623,7 +89623,7 @@
 			(uuid "2f159185-115b-4b89-b63a-9fbdc8051309")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -106754,7 +106754,7 @@
 			(uuid "7e9a255f-19e3-4919-80a4-47c2fcae9300")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
