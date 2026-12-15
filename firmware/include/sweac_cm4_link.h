@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "sweac_aux_trigger.h"
 
 /* Untrusted, RECEIVE-ONLY CM4 transport. No authenticated commands, output
  * setters, key exchange, grants, or hardware transmit API exist. Even valid frames are
@@ -41,6 +42,14 @@ typedef struct {
  * LE32 (two's complement; zero if invalid or no calibration ID). */
 size_t sweac_cm4_encode_acquisition(uint8_t *wire, size_t capacity,
     uint32_t sequence, const sweac_cm4_acquisition *sample);
+
+#define SWEAC_CM4_AUX_EVENT_PAYLOAD 21u
+#define SWEAC_CM4_AUX_EVENT_WIRE_BYTES (11u + SWEAC_CM4_AUX_EVENT_PAYLOAD)
+
+/* Telemetry payload 'E', schema 1, port, logical edge, destinations,
+ * event ID LE64, and STM32 monotonic edge timestamp LE64. */
+size_t sweac_cm4_encode_aux_event(uint8_t *wire, size_t capacity,
+    uint32_t sequence, const sweac_aux_trigger_event *event);
 
 typedef struct {
     uint8_t state, kind, length, index;

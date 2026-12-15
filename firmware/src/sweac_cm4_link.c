@@ -47,6 +47,35 @@ size_t sweac_cm4_encode_acquisition(uint8_t *wire, size_t cap,
     put_le(p+SWEAC_CM4_ACQUISITION_PAYLOAD,crc,2);
     return SWEAC_CM4_ACQUISITION_WIRE_BYTES;
 }
+size_t sweac_cm4_encode_aux_event(uint8_t *wire, size_t cap,
+    uint32_t seq, const sweac_aux_trigger_event *event) {
+    if (!wire || !event || cap < SWEAC_CM4_AUX_EVENT_WIRE_BYTES ||
+        !event->event_id || !event->port || event->port > SWEAC_AUX_INPUT_COUNT ||
+        (event->edge != SWEAC_AUX_EDGE_RISING && event->edge != SWEAC_AUX_EDGE_FALLING) ||
+        !(event->destinations & SWEAC_AUX_TO_CM4) ||
+        (event->destinations & ~(SWEAC_AUX_TO_CAMERA | SWEAC_AUX_TO_OUTPUT | SWEAC_AUX_TO_CM4)))
+        return 0;
+    wire[0] = 0xa5u;
+    wire[1] = 0x5au;
+    wire[2] = 1u;
+    wire[3] = SWEAC_CM4_TELEMETRY;
+    wire[4] = SWEAC_CM4_AUX_EVENT_PAYLOAD;
+    put_le(wire + 5, seq, 4);
+    uint8_t *payload = wire + 9;
+    payload[0] = 'E';
+    payload[1] = 1u;
+    payload[2] = event->port;
+    payload[3] = event->edge;
+    payload[4] = event->destinations;
+    put_le(payload + 5, event->event_id, 8);
+    put_le(payload + 13, event->timestamp_ms, 8);
+    uint16_t crc = 0xffffu;
+    for (size_t i = 2; i < SWEAC_CM4_AUX_EVENT_WIRE_BYTES - 2u; ++i)
+        crc = crc_step(crc, wire[i]);
+    put_le(payload + SWEAC_CM4_AUX_EVENT_PAYLOAD, crc, 2);
+    return SWEAC_CM4_AUX_EVENT_WIRE_BYTES;
+}
+
 void sweac_cm4_link_init(sweac_cm4_link *p) {
     if (!p) return;
     memset(p,0,sizeof(*p));
