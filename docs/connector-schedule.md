@@ -12,6 +12,14 @@ Distinct returns are **not** interchangeable: logic `GND`, isolated `SSR_RETURN`
 
 ---
 
+### Servo supply and output
+
+J31 pin 1 takes externally regulated 4–12 V DC as a design range. J31 pin 2 is ground. Set the supply to the servo's rated voltage before connecting it. The eFuse switches the input voltage through to J30.
+
+J30 uses Phoenix Contact MKDS 3/3-5.08 (1711738). Pin 1 is protected servo power, pin 2 is ground, and pin 3 is position PWM. For the AGFRC B53BHP V2, use 6 V as the initial setpoint within its 4.8–8.4 V rating. Reserve 12 V for an actuator rated for that supply and compatible with position PWM.
+
+Bench qualification is pending for the full input range, servo inrush and peak current, PWM threshold, and output behavior with servo power disabled. The eFuse's nominal overvoltage threshold protects the upper end of the board's range. Correct supply selection is required for lower-voltage servos.
+
 ## 1. Authoritative source connector schedule
 
 | Reference | Function | Board connector MPN | Mating connector / cable MPN | Numbered pinout (source nets) | Voltage / current | Shield / ground | Location | Population option |
@@ -45,8 +53,8 @@ Distinct returns are **not** interchangeable: logic `GND`, isolated `SSR_RETURN`
 | J27 | Isolated RS-485 | T3 | **OPEN** — twisted pair, shield and field-powered probe interface | 1 RS485_A; 2 RS485_B; 3 RS485_ISOGND | ADM2587E bus; **no probe supply** on this connector | `RS485_ISOGND` isolated; no direct tie to logic GND | PCB (72, 159.5), left-bottom (placement inspection) | Optional bus population |
 | J28 | RS-485 120 Ω termination link | H2 | Shunt **OPEN** | 1 RS485_A; 2 RS485_TERM_LINK → 120 Ω → B | Passive, isolated domain | Isolated | PCB (234, 140.5) | Optional termination |
 | J29 | Fluid RTD, two-wire prototype | T2 | **Prototype candidate only:** Evosensors P2A-NPT4-250-PK-4-PFXX-12-STWL, Class A Pt1000 with 1 ft bare two-wire leads; **10 bar rating and installed harness unverified** | 1 RTD_HI; 2 GND | AD7124-8 readout; installed-lead calibration, wet-probe protection and pressure qualification **OPEN**; see `docs/water-rtd-acquisition.md` | Logic GND | PCB (194, 159.5), verified pads | Required; silkscreen now `RTD TEMP`; do not wet-connect |
-| J30 | Optical-trigger positioning servo output (assumed role) | S3 | **OPEN** — actuator and cable not selected | 1 SERVO_PROTECTED_12V; 2 GND; 3 SERVO_PWM_FIELD | Separate 12 V eFuse (TPS25947); servo model, stall current, PWM timing and eFuse coordination **OPEN** | Logic GND | PCB (130, 159.5), verified pads. **Conflicts with top-level J31-output/J32-supply reference; hold wiring.** | Required by user; assume one positioning servo, not a motor/valve power driver; qualify before purchase |
-| J31 | Servo supply input | S2 | **OPEN** — keyed 12 V supply mate | 1 SERVO_INPUT_12V; 2 GND | Independent 12 V nominal; must not be confused with J12 or the RTD | Logic GND | PCB (116, 159.5), verified pads; **conflicts with top-level J31-output/J32-supply reference; hold wiring** | Required; silkscreen now `SERVO 12V IN` |
+| J30 | Optical-trigger positioning servo output (assumed role) | S3 | **OPEN** — actuator and cable not selected | 1 SERVO_PROTECTED_12V; 2 GND; 3 SERVO_PWM_FIELD | Externally selected 4–12 V design range through TPS25947; peak current, PWM compatibility and eFuse coordination **OPEN** | Logic GND | PCB (130, 159.5), verified pads. **Conflicts with top-level J31-output/J32-supply reference; hold wiring.** | Required by user; assume one positioning servo, not a motor/valve power driver; qualify before purchase |
+| J31 | Servo supply input | S2 | **OPEN** — keyed adjustable-voltage supply mate | 1 SERVO_INPUT_12V; 2 GND | Independent regulated 4–12 V DC design range | Logic GND | PCB (116, 159.5), verified pads; **conflicts with top-level J31-output/J32-supply reference; hold wiring** | Required; silkscreen `SERVO IN 4-12V` |
 | J32 | Spectral interrupt — **present ref, reserved for future servo supply** | T2 | **OPEN** | 1 SPEC_INT_FIELD; 2 GND | 3.3 V logic | Logic GND | PCB (150, 159.5), verified anchor; **do not apply future servo-supply numbering to this pad** | Conditional on selected module |
 | J33 | Spectral I²C | JST **BM04B-SRSS-TB(LF)(SN)** | SH04 housing/contacts **OPEN**; **not** a verified Qwiic/STEMMA QT cable | 1 GND; 2 SPEC_V3V3; 3 SPEC_SDA; 4 SPEC_SCL | Protected 3.3 V; 1.0 mm top entry | GND | PCB (203, 40) | Conditional |
 | J34 | **STM32 service/programming, not a valve** | JST B6B-PH-K-S(LF)(SN), six-pin PH **2.0 mm through-hole** | PHR-6 housing and SPH-002T-P0.5S contacts; externally powered 3.3 V adapter only | 1 GND; 2 SERVICE_ID (strap to 1 on service adapter); 3 SERVICE_TX; 4 SERVICE_RX; 5 SERVICE_BOOT; 6 SERVICE_RESET_OD | UART/BOOT/NRST via TMUX1574; adapter must not drive unpowered board | Logic GND | PCB candidate pad 1 (59, 26); physically different family from J1–J6 GH6; latch/enclosure fit **OPEN** | User approved incompatible connector; unqualified electrical service path remains INHIBITED |

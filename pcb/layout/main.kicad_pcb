@@ -109511,7 +109511,7 @@
 			)
 		)
 	)
-	(gr_text "SERVO 12V IN 1:+ 2:GND"
+	(gr_text "SERVO IN 4-12V +/GND"
 		(at 118.55 166.15 0)
 		(layer "F.SilkS")
 		(uuid "8fdac485-c562-4bc7-8748-c258e6cd1c92")
@@ -109566,7 +109566,7 @@
 			)
 		)
 	)
-	(gr_text "SERVO OUT 1:12V 2:GND 3:PWM"
+	(gr_text "SERVO OUT 1:V+ 2:GND 3:PWM"
 		(at 138.35 166.15 0)
 		(layer "F.SilkS")
 		(uuid "94874363-396b-4b67-9703-fe7389929407")

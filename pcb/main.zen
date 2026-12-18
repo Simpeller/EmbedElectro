@@ -702,8 +702,10 @@ for i in range(5):
                   prefix="J", pins={"SSR_CMD+": SSR_OUT_POS[i], "SSR_RET": SSR_RETURN})
 
 
-# Dedicated externally supplied servo rail: TPS259470ARPWR onboard eFuse
-# with MCU-power disable, default OFF, adjustable OVLO (~13.2V nominal) and
+# Dedicated servo supply. J31 accepts an externally regulated 4–12 V DC
+# design range. J30 pin 1 tracks that input through the TPS259470ARPWR eFuse.
+# Select the voltage for the connected servo before applying power.
+# MCU power enable defaults off. Adjustable OVLO is nominally ~13.2 V with
 # ~4.45A nominal current limit (RILM=3334 ohm A/4.45A, TI SLVSFC9C).
 # KST X20-12-M-820-* candidate: 9-13V, 3.25A stall, 3.3-5V PWM-high;
 # final order suffix/stock, inrush and connector harness are unverified.
